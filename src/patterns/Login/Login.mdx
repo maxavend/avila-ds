@@ -1,0 +1,149 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Controls } from '../../docs/NativeControls';
+import { DocHeader } from '../../docs/DocHeader';
+import { DocTabs, DocPanel } from '../../docs/DocTabs';
+import { DocTable } from '../../docs/DocTable';
+import * as Stories from './Login.stories';
+
+<Meta of={Stories} />
+
+<DocHeader category="Patterns" kind="Pattern" title="Login" description="Un formulario de acceso con correo, contraseña y recuperación de cuenta." />
+
+<DocTabs>
+<DocPanel id="overview" label="Overview">
+
+## Uso
+
+Usa Login para acceder con correo y contraseña. Combina TextInput, PasswordInput, Checkbox, Button y HelpText en una columna. En pantallas amplias agrega un panel de contexto.
+
+Pasa `onRequestPasswordReset` para habilitar la recuperación. Desde ahí se pueden pedir instrucciones y volver al acceso. La contraseña se borra al cambiar de vista o completar el acceso.
+
+### Separa la interacción de la autenticación
+
+El formulario comprueba los campos obligatorios y el formato del correo con validación HTML. Mientras espera, bloquea envíos repetidos. Conecta `onSubmit` para verificar las credenciales y crear la sesión. «Mantener la sesión» entrega el valor `remember`; tu aplicación decide cómo usarlo.
+
+Prueba las stories con datos ficticios. No verifican credenciales, crean sesiones ni envían correos.
+
+## Ejemplos
+
+### Acceso
+
+Completa los campos con datos ficticios y envía el formulario. PasswordInput permite mostrar u ocultar la contraseña y el botón indica la operación en curso.
+
+<Canvas of={Stories.Playground} />
+
+### Error recuperable
+
+El formulario conserva los datos ante un fallo y ofrece un mensaje general sin indicar si existe la cuenta. Puedes volver a intentar el envío.
+
+<Canvas of={Stories.WithError} />
+
+### Durante la solicitud
+
+Los campos, el cambio de vista y el envío quedan bloqueados mientras hay una operación pendiente.
+
+<Canvas of={Stories.Loading} />
+
+### Resultado satisfactorio
+
+Completa el envío para ver la confirmación local. En una aplicación, el callback puede navegar al destino una vez validado el acceso.
+
+<Canvas of={Stories.Success} />
+
+### Recuperación de contraseña
+
+El servicio de la aplicación recibe únicamente el correo. La confirmación mantiene el mismo texto tanto si existe la cuenta como si no.
+
+<Canvas of={Stories.Recovery} />
+
+## Anatomía
+
+- **Panel de contexto:** acompaña la vista en pantallas amplias con un relieve del símbolo de Avila. El arte cubre toda la tarjeta; un velo oscuro mantiene el contraste del texto superpuesto; la ilustración no contiene instrucciones imprescindibles.
+- **Encabezado:** identifica el paso y explica lo que se solicita.
+- **Campos:** correo y contraseña en acceso; solo correo en recuperación.
+- **Preferencia de sesión:** Checkbox controlado por la composición.
+- **Acciones:** enviar el paso actual o cambiar de vista.
+- **Mensajes:** error mediante HelpText y progreso o resultado mediante una región de estado.
+
+</DocPanel>
+<DocPanel id="accessibility" label="Accessibility">
+
+El relieve usa SVG y gradientes del tema, con un movimiento lento de 18 segundos. Con `prefers-reduced-motion: reduce` se presenta estático; la lectura y el flujo de acceso permanecen disponibles.
+
+## Accesibilidad
+
+El formulario se relaciona con su título e introducción mediante identificadores únicos. Los campos tienen etiquetas persistentes, `required` y propósito de autocompletado: `username` para el correo y `current-password` para la contraseña. El patrón permite pegar valores y utilizar gestores de contraseñas.
+
+`Tab` y `Mayús + Tab` recorren los controles. `Espacio` alterna la casilla; `Enter` envía el formulario desde un campo. El control de visibilidad de PasswordInput se llama «Mostrar contraseña» u «Ocultar contraseña» según su estado.
+
+Al cambiar de vista, el foco se lleva al encabezado del nuevo paso. Un rechazo del callback se muestra con `role="alert"` y recibe foco para facilitar la corrección. Los mensajes de progreso y resultado se anuncian mediante `role="status"`, fuera del formulario marcado como ocupado.
+
+Un error de autenticación se presenta a nivel de formulario: el patrón no atribuye el fallo al correo o la contraseña por separado. Si tu servicio usa verificación adicional, incorpora ese paso en el flujo de la aplicación.
+
+</DocPanel>
+<DocPanel id="implementation" label="Implementation">
+
+## Implementación
+
+`LoginPattern` es una composición local del repositorio. Importa sus estilos compartidos automáticamente. Conecta los callbacks a los servicios de tu aplicación: el patrón no contiene una URL, una petición ni un mecanismo de almacenamiento.
+
+```tsx
+import { LoginPattern, type LoginValues } from './src/patterns/Login/Login';
+
+export function Acceso({ authenticate, requestRecovery }: {
+  authenticate: (values: LoginValues) => Promise<void>;
+  requestRecovery: (email: string) => Promise<void>;
+}) {
+  return (
+    <LoginPattern
+      onSubmit={authenticate}
+      onRequestPasswordReset={requestRecovery}
+    />
+  );
+}
+```
+
+### Contrato de integración
+
+<DocTable codeColumns={[0]}
+  label="Propiedades de LoginPattern"
+  columns={['Propiedad', 'Responsabilidad']}
+  rows={[
+    [<code>onSubmit</code>, 'Recibe { email, password, remember }. Devuelve una promesa para mantener la carga hasta completar el acceso.'],
+    [<code>onRequestPasswordReset</code>, 'Opcional. Recibe email y habilita la vista de recuperación.'],
+    [<code>loading</code>, 'Bloqueo externo adicional. No cancela ni desbloquea un callback interno pendiente.'],
+    [<code>error</code>, 'Mensaje externo apto para mostrarse a la persona. La aplicación debe retirarlo cuando deje de aplicar.'],
+    [<code>initialEmail</code>, 'Correo inicial; los cambios posteriores de esta prop no sustituyen lo que está escribiendo la persona.'],
+    [<code>initialView</code>, 'login o recovery. Solo se aplica al montar; recovery requiere el callback de recuperación.'],
+  ]}
+/>
+
+El callback resuelto confirma el paso; un rechazo muestra un mensaje genérico. No se muestran los detalles técnicos de la excepción. Para un mensaje específico, utiliza `error` con texto destinado a la persona. Este mensaje permanece hasta que la aplicación lo retire, incluso si se editan los campos. Al fallar una solicitud, los datos se conservan para reintentar.
+
+La aplicación decide la duración de la sesión y la navegación posterior. No registres el objeto de credenciales en logs. La recuperación debe responder de manera uniforme para evitar revelar si existe una cuenta. Ningún callback de las stories se conecta a un servicio real.
+
+### API & Props
+
+Ajusta las propiedades en la vista previa. Para probar la promesa interna, deja `loading` desactivado y envía el formulario.
+
+<Canvas of={Stories.Playground} story={{ __primary: true }} />
+
+<Controls of={Stories.Playground} />
+
+</DocPanel>
+<DocPanel id="resources" label="Resources">
+
+## Relacionados
+
+- [TextInput](?path=/docs/components-forms-textinput--docs): captura del correo y validación HTML.
+- [PasswordInput](?path=/docs/components-forms-passwordinput--docs): contraseña y control de visibilidad.
+- [Checkbox](?path=/docs/components-forms-checkbox--docs): preferencia de sesión.
+- [Button](?path=/docs/components-actions-button--docs): acciones y estado de carga.
+- [HelpText](?path=/docs/components-forms-helptext--docs): mensaje de error.
+
+## Referencia
+
+La implementación reutilizable está en `src/patterns/Login/Login.tsx`; las stories de esta página muestran la misma composición. Consulta las referencias Figma de los componentes relacionados para revisar sus piezas visuales.
+
+</DocPanel>
+</DocTabs>

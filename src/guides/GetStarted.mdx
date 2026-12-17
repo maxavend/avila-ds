@@ -1,0 +1,44 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { DocHeader } from '../docs/DocHeader';
+import { DocTable } from '../docs/DocTable';
+
+<Meta title="Get started/Overview" />
+
+<DocHeader category="Get started" kind="Guide" title="Overview" description="Empieza por la guía de diseño, desarrollo o contenido, según lo que necesites hacer." />
+
+## Elige por dónde empezar
+
+Ávila incluye 32 componentes React, sus tokens y cuatro ejemplos de pantalla: Login, Home, App Shell y Dashboard. Aquí puedes probarlos, copiar el código y revisar qué necesitas conectar en tu aplicación.
+
+<div className="avila-doc-grid">
+  <a className="avila-doc-card" href="./?path=/docs/get-started-for-designers--docs" target="_top"><h3>For designers</h3><p>Elige componentes y tokens, define los estados y prepara la entrega a desarrollo.</p></a>
+  <a className="avila-doc-card" href="./?path=/docs/get-started-for-developers--docs" target="_top"><h3>For developers</h3><p>Ejecuta Storybook, usa los componentes desde el código fuente e integra comportamiento y servicios.</p></a>
+  <a className="avila-doc-card" href="./?path=/docs/get-started-for-content-designers--docs" target="_top"><h3>For content designers</h3><p>Escribe etiquetas, instrucciones y mensajes que ayuden a completar cada tarea.</p></a>
+</div>
+
+## Haz un primer recorrido
+
+1. Lee [Welcome](?path=/story/get-started-welcome--bienvenida) y [Principles](?path=/docs/get-started-principles--docs) para entender las decisiones que comparten las interfaces.
+2. Abre [Foundations](?path=/docs/foundations-overview--docs) para elegir una guía de [Colors](?path=/docs/foundations-colors--docs), [Typography](?path=/docs/foundations-typography--docs) o [Spacing](?path=/docs/foundations-spacing--docs). Consulta [Design tokens](?path=/docs/foundations-design-tokens--docs) para la integración y los temas.
+3. Busca una pieza en [Components](?path=/docs/components-overview--docs). Compara su propósito con las alternativas y prueba una variante.
+4. Consulta [Patterns](?path=/docs/patterns-overview--docs) para ver cómo se conectan componentes en tareas completas.
+5. Revisa [Accessibility](?path=/docs/resources-accessibility--docs) antes de integrar el flujo en tu producto.
+
+El selector de tema de Storybook cambia entre Avila, Base y sus modos oscuros. Úsalo para comprobar el contenido en las superficies que utilizará tu aplicación.
+
+## Qué hay en cada pestaña
+
+<DocTable label="Cómo leer una página de componente" columns={['Pestaña', 'Qué puedes resolver']} rows={[
+  ['Overview', 'Cuándo usar el componente, qué alternativa elegir y cómo reconocer sus partes y estados.'],
+  ['Accessibility', 'Qué interacción y semántica aporta la pieza y qué debe completar la integración.'],
+  ['Implementation', 'Cómo integrar la API y copiar un ejemplo TSX. Para modificar propiedades, usa el Playground de Overview.'],
+  ['Resources', 'Qué componentes relacionados conviene consultar y dónde está la referencia en Figma.'],
+]} />
+
+Los títulos separan las palabras para facilitar la lectura: Icon Toggle Button corresponde a `IconToggleButton` en el código. Los nombres de las propiedades son los mismos que en la API.
+
+## Pasa del ejemplo al producto
+
+Las stories funcionan con estado local. Para usarlas en un producto, conecta los callbacks a tus servicios y rutas. Las confirmaciones del ejemplo no crean sesiones ni guardan datos en un servidor.
+
+Si cambias un componente o agregas un caso de uso, actualiza también sus ejemplos y documentación. La guía [Contributing](?path=/docs/resources-contributing--docs) explica qué incluir y cómo comprobarlo.

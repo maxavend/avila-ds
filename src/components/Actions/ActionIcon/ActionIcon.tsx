@@ -54,39 +54,39 @@ const ICON_CONTAINER_CLASSES: Record<ActionIconSize, string> = {
 const VARIANT_STYLES: Record<ActionIconVariant, string> = {
   Neutral: cn(
     "text-neutral-text-default",
-    "hover:bg-neutral-bg-action-soft-hover",
-    "active:bg-neutral-bg-action-soft-pressed"
+    "hover:bg-neutral-background-subtle",
+    "active:bg-neutral-background-soft"
   ),
   Theme: cn(
     "text-primary-text-default",
-    "hover:bg-primary-bg-action-soft-hover",
-    "active:bg-primary-bg-action-soft-pressed"
+    "hover:bg-primary-background-subtle",
+    "active:bg-primary-background-soft"
   ),
   Danger: cn(
     "text-danger-text-default",
-    "hover:bg-danger-bg-action-soft-hover",
-    "active:bg-danger-bg-action-soft-pressed"
+    "hover:bg-danger-background-subtle",
+    "active:bg-danger-background-soft"
   ),
 };
 
 const STATE_STYLES: Record<ActionIconVariant, Record<ActionIconState, string>> = {
   Neutral: {
     Default: "bg-transparent text-neutral-text-default",
-    Hover: "bg-neutral-bg-action-soft-hover text-neutral-text-default",
-    Pressed: "bg-neutral-bg-action-soft-pressed text-neutral-text-default",
-    Disabled: "bg-transparent text-neutral-text-action-disabled",
+    Hover: "bg-neutral-background-subtle text-neutral-text-default",
+    Pressed: "bg-neutral-background-soft text-neutral-text-default",
+    Disabled: "bg-transparent text-neutral-text-state-disabled",
   },
   Theme: {
     Default: "bg-transparent text-primary-text-default",
-    Hover: "bg-primary-bg-action-soft-hover text-primary-text-default",
-    Pressed: "bg-primary-bg-action-soft-pressed text-primary-text-default",
-    Disabled: "bg-transparent text-neutral-text-action-disabled",
+    Hover: "bg-primary-background-subtle text-primary-text-default",
+    Pressed: "bg-primary-background-soft text-primary-text-default",
+    Disabled: "bg-transparent text-neutral-text-state-disabled",
   },
   Danger: {
     Default: "bg-transparent text-danger-text-default",
-    Hover: "bg-danger-bg-action-soft-hover text-danger-text-default",
-    Pressed: "bg-danger-bg-action-soft-pressed text-danger-text-default",
-    Disabled: "bg-transparent text-neutral-text-action-disabled",
+    Hover: "bg-danger-background-subtle text-danger-text-default",
+    Pressed: "bg-danger-background-soft text-danger-text-default",
+    Disabled: "bg-transparent text-neutral-text-state-disabled",
   },
 };
 
@@ -121,8 +121,8 @@ export const ActionIcon = React.memo(({
       className={cn(
         // Base
         "inline-flex items-center justify-center shrink-0 relative t-control-colors",
-        "rounded-icon-button-sm cursor-pointer border-none bg-transparent outline-none",
-        "focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-focus-primary disabled:transition-none",
+        "rounded-small cursor-pointer border-none bg-transparent outline-none",
+        "focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-effect-focus disabled:transition-none",
         
         // Sizing
         SIZE_STYLES[size],
@@ -131,7 +131,7 @@ export const ActionIcon = React.memo(({
         state ? STATE_STYLES[variant][state] : VARIANT_STYLES[variant],
         
         // Disabled
-        isInactive && !state && "opacity-100 text-neutral-text-action-disabled cursor-not-allowed pointer-events-none",
+        isInactive && !state && "opacity-100 text-neutral-text-state-disabled cursor-not-allowed pointer-events-none",
         
         className
       )}

@@ -1,0 +1,137 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Controls } from '../../../docs/NativeControls';
+import { DocHeader } from '../../../docs/DocHeader';
+import { DocTabs, DocPanel } from '../../../docs/DocTabs';
+import { DocTable } from '../../../docs/DocTable';
+import * as Stories from './Tooltip.stories';
+
+<Meta of={Stories} />
+
+<DocHeader category="Presentación de datos" title="Tooltip" description="Una aclaración breve para información que no necesita estar siempre visible." figmaUrl="https://www.figma.com/design/RVWrmLTShZ3UuEg2nzmqrg/?node-id=19989-422" />
+
+<DocTabs>
+<DocPanel id="overview" label="Overview">
+
+## Uso
+
+Usa Tooltip para una aclaración corta y opcional. Si la información es necesaria para completar la tarea, déjala visible con HelpText u otro texto de apoyo. El botón con icono necesita un nombre accesible propio.
+
+Tooltip solo dibuja el aviso. Tu aplicación debe agregar el elemento que lo abre y controlar la apertura, el cierre y la interacción con teclado y puntero.
+
+### Contenido breve y complementario
+
+Explica una consecuencia o un detalle que no cabe en el contexto, por ejemplo «Guarda los cambios del documento». No repitas exactamente el nombre del disparador ni añadas párrafos extensos. El título permanece en una sola línea y puede truncarse; reserva `bodyText` para una aclaración breve que necesite varias líneas.
+
+No coloques enlaces, botones, errores que deban corregirse ni instrucciones obligatorias dentro de Tooltip. En pantallas táctiles, la información necesaria también debe estar disponible sin hover.
+
+### Variantes y comportamiento
+
+<DocTable codeColumns={[0]}
+  label="Variantes y comportamiento de Tooltip"
+  columns={["Propiedad", "Opciones", "Alcance"]}
+  rows={[["position", "Top, Bottom, Left o Right", "Ubicación solicitada respecto al contenedor. No resuelve colisiones."], ["align", "Start, Center o End", "Alineación de la superficie y la flecha."], ["open", "Booleano controlado", "La aplicación lo actualiza con foco, puntero y Escape."], ["defaultOpen", "Valor usado al omitir open", "No crea estado de apertura ni un disparador."]]}
+/>
+
+## Ejemplos
+
+### Prueba las variantes
+
+El ejemplo presenta la superficie abierta junto a un disparador estático. Usa los controles para inspeccionar contenido, posición y alineación.
+
+<Canvas of={Stories.Playground} />
+
+#### API & Props
+
+Inspecciona `position`, `align`, `title` y `bodyText` con la superficie abierta. Para evaluar interacción, usa «Con disparador»: modificar `open` en una muestra estática no sustituye la gestión de foco y puntero.
+
+<Controls of={Stories.Playground} />
+
+### Con disparador
+
+El ejemplo enlaza el texto al botón y abre la superficie con foco o puntero. Escape la cierra.
+
+<Canvas of={Stories.WithTrigger} />
+
+## Anatomía
+
+- **Superficie:** contenedor con `role="tooltip"`.
+- **Título opcional:** texto breve de una línea.
+- **Cuerpo opcional:** aclaración adicional.
+- **Flecha:** señala el punto de relación con el disparador.
+- **Disparador externo:** control proporcionado por la aplicación.
+
+</DocPanel>
+<DocPanel id="accessibility" label="Accessibility">
+
+## Accesibilidad
+
+Relaciona el disparador con el tooltip mediante `aria-describedby` y un `id` único. El control debe tener su propio nombre accesible. Abre con foco y con puntero; permite cerrar con Escape y mantener la ayuda visible mientras el puntero esté sobre ella.
+
+El componente no implementa esos manejadores ni gestiona el foco. No incluyas controles interactivos dentro de esta superficie y no hagas depender instrucciones necesarias de un control deshabilitado.
+
+### Teclado y permanencia
+
+- **Tab:** enfoca el disparador y debe mostrar la misma aclaración disponible con puntero.
+- **Escape:** cierra la ayuda conservando el foco en el disparador; no debe reabrirse hasta iniciar una nueva interacción.
+- **Salida del puntero:** no debe cerrar la ayuda mientras el disparador siga enfocado.
+- **Puntero sobre la ayuda:** debe permitir leerla sin desaparecer por abandonar el área del botón.
+
+El ejemplo administra foco y puntero por separado y mantiene el tooltip dentro de la misma región de interacción. Prueba también contenedores con scroll y límites de viewport, porque el posicionamiento y el cierre por desplazamiento forman parte de esta implementación.
+
+</DocPanel>
+<DocPanel id="implementation" label="Implementation">
+
+## Implementación
+
+Coloca la superficie dentro de un contenedor con `position: relative`. `position` admite `Top`, `Bottom`, `Left` y `Right`; `align` admite `Start`, `Center` y `End`. La implementación no evita automáticamente las colisiones con los bordes de la pantalla.
+
+Usa `open` para controlar su visibilidad. `defaultOpen` solo agrega el valor cuando se omite `open`; no crea un disparador ni alterna el estado. El tooltip se oculta al desplazar la página. Para mostrarlo otra vez, debe cerrarse y abrirse el estado; además, el bloqueo de desplazamiento se libera al mover el puntero o enfocar un elemento. Comprueba la recuperación tanto con teclado como con puntero.
+
+```tsx
+import { useId, useState } from 'react';
+import { Tooltip } from './src/components';
+
+export function AyudaDeGuardado() {
+  const id = useId();
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [dismissed, setDismissed] = useState(false);
+  const open = (hovered || focused) && !dismissed;
+  return (
+    <span
+      style={{ position: 'relative', display: 'inline-flex' }}
+      onPointerEnter={() => { setHovered(true); setDismissed(false); }}
+      onPointerLeave={() => setHovered(false)}
+      onKeyDown={event => { if (event.key === 'Escape') setDismissed(true); }}
+    >
+      <button
+        type="button"
+        aria-describedby={open ? id : undefined}
+        onFocus={() => { setFocused(true); setDismissed(false); }}
+        onBlur={() => setFocused(false)}
+      >
+        Guardar
+      </button>
+      <Tooltip id={id} open={open} position="Bottom" align="Center" title="Guarda los cambios del documento" />
+    </span>
+  );
+}
+```
+
+La aparición combina opacidad y escala con un breve retardo. El cierre comienza de inmediato y los cambios por scroll mantienen el comportamiento de descarte. Las transiciones respetan la preferencia de movimiento reducido. Consulta [Motion](?path=/docs/foundations-motion--docs).
+
+</DocPanel>
+<DocPanel id="resources" label="Resources">
+
+## Relacionados
+
+- [HelpText](?path=/docs/components-forms-helptext--docs): para instrucciones persistentes.
+- [IconButton](?path=/docs/components-actions-iconbutton--docs): para acciones que necesitan su propio nombre accesible.
+- [Toast](?path=/docs/components-feedback-toast--docs): para resultados de una acción.
+
+## Referencia
+
+[Ver Tooltip en Figma](https://www.figma.com/design/RVWrmLTShZ3UuEg2nzmqrg/?node-id=19989-422).
+
+</DocPanel>
+</DocTabs>

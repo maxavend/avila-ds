@@ -68,10 +68,10 @@ export const Checkbox = React.memo(({
     <label className={cn(
       "inline-flex items-center gap-3 select-none group/checkbox",
       // Use relative positioning and block size to prevent layout shifts
-      "relative min-h-6 rounded-container-sm  ",
+      "relative min-h-6 rounded-small  ",
       finalDisabled ? "cursor-not-allowed" : "cursor-pointer",
       // Hover background (Ávila DS interaction area)
-      !finalDisabled && "hover:bg-neutral-bg-subtle/50",
+      !finalDisabled && "hover:bg-neutral-background-subtle/50",
       className
     )}>
       <div className="flex items-center justify-center p-0.5 shrink-0">
@@ -95,9 +95,9 @@ export const Checkbox = React.memo(({
 
       {hasLabel && (
         <span className={cn(
-          "font-sans font-normal text-base leading-5  ",
+          "font-sans font-regular text-body-base leading-5  ",
           "text-neutral-text-default",
-          finalDisabled && "text-neutral-text-action-disabled"
+          finalDisabled && "text-neutral-text-state-disabled"
         )} onClick={handleLabelContentClick}>
           {label}
         </span>

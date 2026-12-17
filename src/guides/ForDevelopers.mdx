@@ -1,0 +1,72 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { DocHeader } from '../docs/DocHeader';
+import { DocTable } from '../docs/DocTable';
+
+<Meta title="Get started/For developers" />
+
+<DocHeader category="Get started" kind="Guide" title="For developers" description="Cómo ejecutar Storybook, importar componentes y conectarlos a tu aplicación." />
+
+## Ejecuta el proyecto
+
+Usa Node.js 20.19 o superior en la rama 20, o 22.12 o superior. Desde la raíz del repositorio:
+
+```bash
+npm ci
+npm run storybook
+```
+
+Abre `http://localhost:6006`. La configuración carga las stories y páginas MDX de `src/`; los ejemplos usan los componentes reales.
+
+## Importa los componentes
+
+El paquete `@maxavend/avila-ds` es privado y todavía no está en npm. Importa los 32 componentes desde `src/components/index.ts` y carga `src/index.css` para incluir estilos y tokens. Las rutas del ejemplo parten de la raíz del repositorio; ajústalas a tu aplicación.
+
+```tsx
+import './src/index.css';
+import { Button, TextInput } from './src/components';
+
+export function FormularioDeCorreo() {
+  return (
+    <form onSubmit={event => event.preventDefault()}>
+      <TextInput name="email" label="Correo electrónico" type="email" required />
+      <Button type="submit" label="Continuar" />
+    </form>
+  );
+}
+```
+
+El ejemplo usa validación nativa y evita el envío. Para guardar datos, conecta `onSubmit` a tu servicio y muestra el resultado cuando responda.
+
+## Selecciona un tema
+
+Agrega ambos atributos a la raíz de la aplicación o al contenedor que deba usar otro tema:
+
+```html
+<div data-brand="avila" data-appearance="light">...</div>
+```
+
+`data-brand` admite `avila` o `base`; `data-appearance` admite `light` o `dark`. Sin una selección explícita se aplica Avila claro. En Storybook, usa el selector de la barra superior para comparar los cuatro modos.
+
+Elige utilidades semánticas, como `bg-neutral-background-surface-level-0`, `text-neutral-text-default` y `rounded-medium`. Consulta [Design tokens](?path=/docs/foundations-design-tokens--docs) antes de introducir estilos propios. Los CSS de tokens son generados: los cambios de valores se realizan en la fuente de Figma y se sincronizan con el repositorio.
+
+## Integra el comportamiento
+
+1. Encuentra la pieza en [Components](?path=/docs/components-overview--docs) y lee Overview para comparar sus alternativas.
+2. Prueba el Playground y sus controles API & Props en Overview. Abre Implementation para copiar el ejemplo TSX con sus imports y conserva los nombres de API, como `IconToggleButton`.
+3. Conecta valores y callbacks con el estado de la aplicación. Un botón de selección controlado necesita que actualices su valor; una operación asíncrona necesita que mantengas la carga hasta completarse.
+4. Completa los nombres accesibles, las relaciones entre campos y mensajes, y la interacción descrita en Accessibility.
+5. Verifica el flujo completo con datos reales, texto largo, un ancho estrecho y los temas admitidos por tu producto.
+
+En [Patterns](?path=/docs/patterns-overview--docs) puedes probar Login, Home, App Shell y Dashboard. Los datos son locales; cada página explica qué callbacks conectar para agregar servicios, rutas y guardado.
+
+## Valida antes de integrar
+
+<DocTable label="Comandos de validación" codeColumns={[0]} columns={['Comando', 'Qué comprueba']} rows={[
+  ['npm run check:tokens', 'Coherencia del snapshot, CSS generado y nombres de tokens utilizados.'],
+  ['npm run check:docs', 'Estructura de documentación, ejemplos TSX y destinos internos de la documentación.'],
+  ['npm run typecheck', 'Tipos de componentes, ejemplos y configuración.'],
+  ['npm test', 'Pruebas automatizadas presentes en el repositorio.'],
+  ['npm run check', 'Tokens, documentación, tipos, pruebas, compilación de Storybook y enlaces del índice generado.'],
+]} />
+
+Además de ejecutar estos comandos, prueba teclado, foco y anuncios con la guía [Accessibility](?path=/docs/resources-accessibility--docs). Si cambias un componente, sigue [Contributing](?path=/docs/resources-contributing--docs) para actualizar también sus stories y documentación.

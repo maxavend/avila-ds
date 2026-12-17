@@ -1,0 +1,53 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { DocHeader } from '../docs/DocHeader';
+import { DocTable } from '../docs/DocTable';
+import { TypographySpecimen } from '../docs/foundations/FoundationSamples';
+
+<Meta title="Foundations/Typography" />
+
+<DocHeader category="Foundations" kind="Guide" title="Typography" description="Familias, tamaños y pesos para organizar el texto de la interfaz." />
+
+## Familias y pesos
+
+**Poppins** es la familia principal. Los estilos compuestos del snapshot incluyen Regular (400), Medium (500) y Semibold (600). Las iniciales de Avatar utilizan **Nunito Bold** (700), según su rol específico.
+
+El marco editorial carga Poppins localmente, incluido Light (300) para las introducciones secundarias de la portada. Light es un tratamiento editorial y no un estilo compuesto `Body/*/Light` del snapshot. La presencia de otras familias o pesos en Primitive no los convierte en estilos de UI publicados.
+
+## Type scale
+
+Escribe una muestra y cambia el peso para comparar los estilos reales. El tamaño no se reduce para encajar: las muestras largas se truncan con puntos suspensivos. El texto completo permanece en el campo de edición y al posar el cursor sobre la muestra. Los estilos de Avatar mantienen su peso Nunito 700.
+
+<TypographySpecimen />
+
+Los valores junto a cada muestra indican tamaño e interlineado resueltos. Los nombres `UI/Avatar/*` y `UI/Micro` son roles específicos; no sustituyen al texto de lectura.
+
+## Jerarquía y contenido
+
+<DocTable label="Elegir un estilo de texto" columns={['Rol', 'Cuándo usarlo', 'Qué conservar']} rows={[
+  ['Display', 'Títulos de portada o mensajes de alto énfasis.', 'Texto breve y una adaptación que permita leerlo sin recortes.'],
+  ['Headline', 'Encabezados de página, sección y agrupación.', 'Orden HTML coherente: el tamaño visual no define el nivel h1, h2 o h3.'],
+  ['Body / Base', 'Contenido de lectura y texto de la interfaz.', 'Flujo natural, zoom y espacio para traducciones o valores largos.'],
+  ['Body / Small y Caption', 'Ayudas y contexto secundario.', 'Legibilidad sobre el fondo real; no ocultar instrucciones necesarias con poco contraste.'],
+  ['UI', 'Iniciales y detalles específicos de un componente.', 'El contexto del componente que define ese rol.'],
+]} />
+
+Usa mayúscula inicial en textos y etiquetas: «Proyectos recientes». Mantén los nombres técnicos en inglés. En títulos puedes separar las palabras, como Icon Toggle Button; en código conserva `IconToggleButton`.
+
+## Implementación
+
+Con Tailwind, combina el rol visual y el peso: `text-headline-h2 font-medium` o `text-body-base font-regular`. El componente [Text](?path=/docs/components-data-display-text--docs) permite seleccionar el elemento con `as` sin cambiar esa decisión visual.
+
+```css
+.contenido {
+  font: var(--avila-text-body-base-regular);
+}
+.titulo {
+  font: var(--avila-text-headline-h2-medium);
+}
+```
+
+Aplica las variables `--avila-text-*` a `font`: incluyen más que el tamaño. Carga las fuentes antes de revisar el layout, porque una fuente de respaldo puede cambiar el ancho y los saltos de línea.
+
+## Comprueba la lectura
+
+Revisa zoom, palabras largas, etiquetas de campos y mensajes de error. Evita alturas fijas que recorten el contenido. Conserva la jerarquía al apilar columnas y revisa el contraste con los roles de [Colors](?path=/docs/foundations-colors--docs).

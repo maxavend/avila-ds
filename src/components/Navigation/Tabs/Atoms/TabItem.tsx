@@ -29,20 +29,20 @@ export interface TabItemProps extends React.ButtonHTMLAttributes<HTMLButtonEleme
 const UNDERLINE_STYLES = {
   active: {
     Primary: 'border-transparent text-primary-text-default',
-    Secondary: 'border-transparent text-secondary-text-default',
+    Secondary: 'border-transparent text-primary-text-default',
   },
   inactive: 'border-transparent text-neutral-text-default hover:text-neutral-text-headline',
-  disabled: 'border-neutral-border-action-disabled text-neutral-text-action-disabled cursor-not-allowed',
+  disabled: 'border-neutral-border-state-disabled text-neutral-text-state-disabled cursor-not-allowed',
 };
 
 // Estilos específicos para la variante Contained
 const CONTAINED_STYLES = {
   active: {
     Primary: 'bg-transparent text-primary-text-default hover:text-primary-text-strong',
-    Secondary: 'bg-transparent text-secondary-text-strong',
+    Secondary: 'bg-transparent text-primary-text-strong',
   },
-  inactive: 'bg-neutral-bg-subtle text-neutral-text-default hover:bg-neutral-bg-soft hover:text-neutral-text-headline',
-  disabled: 'bg-neutral-bg-action-disabled text-neutral-text-action-disabled cursor-not-allowed',
+  inactive: 'bg-neutral-background-subtle text-neutral-text-default hover:bg-neutral-background-soft hover:text-neutral-text-headline',
+  disabled: 'bg-neutral-background-state-disabled text-neutral-text-state-disabled cursor-not-allowed',
 };
 
 // ============================================================================
@@ -111,12 +111,12 @@ export const TabItem = ({
       className={cn(
         // Base de diseño del botón
         'relative flex items-center justify-center gap-2 px-4 pt-3 pb-2.5',
-        'font-sans text-base/[20px] font-medium    select-none',
+        'font-sans text-body-base/[20px] font-medium    select-none',
         'cursor-pointer focus:outline-none',
         // Anillo de foco (accesibilidad): normal para Underline, inset para Contained para evitar cortes por overflow-hidden
         styleType === 'Underline'
-          ? 'focus-visible:ring-2 focus-visible:ring-focus-primary focus-visible:ring-offset-1'
-          : 'focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-focus-primary',
+          ? 'focus-visible:ring-2 focus-visible:ring-effect-focus focus-visible:ring-offset-1'
+          : 'focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-effect-focus',
         // Estilos estructurales por variante
         styleType === 'Underline' ? '-mb-px border-b-2' : 'rounded-full overflow-hidden',
         styleType === 'Contained' && [

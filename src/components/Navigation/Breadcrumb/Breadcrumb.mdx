@@ -1,0 +1,112 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Controls } from '../../../docs/NativeControls';
+import { DocHeader } from '../../../docs/DocHeader';
+import { DocTabs, DocPanel } from '../../../docs/DocTabs';
+import { DocTable } from '../../../docs/DocTable';
+import * as Stories from './Breadcrumb.stories';
+
+<Meta of={Stories} />
+
+<DocHeader category="Navegación" title="Breadcrumb" description="La ruta hasta la página actual, con enlaces para volver a los niveles anteriores." figmaUrl="https://www.figma.com/design/RVWrmLTShZ3UuEg2nzmqrg/?node-id=19989-417" />
+
+<DocTabs>
+<DocPanel id="overview" label="Overview">
+
+## Uso
+
+Usa Breadcrumb para mostrar dónde está la página dentro de una estructura, como Inicio, Biblioteca y Documento. Ordena `items` de lo general a lo particular. La ruta representa esa estructura, no el historial de páginas visitadas.
+
+Agrega destinos reales para los niveles superiores. La página actual puede mostrarse sin `href` y debe identificarse con `aria-current="page"`.
+
+### Nombres de destino
+
+Usa el nombre de cada página y conserva el mismo término que aparece en su título. «Biblioteca» orienta mejor que una instrucción como «Volver». Incluye solo niveles que expliquen la jerarquía; una búsqueda o filtro temporal no es necesariamente un nivel nuevo.
+
+Marca una sola página actual y sitúala al final. Los enlaces de los niveles superiores deben conducir a esos niveles incluso si la persona llegó desde otro lugar.
+
+### Variantes y comportamiento
+
+<DocTable codeColumns={[1]}
+  label="Variantes y comportamiento de Breadcrumb"
+  columns={["Elemento", "Propiedades", "Resultado"]}
+  rows={[["Nivel navegable", "label y href", "Enlace nativo al nivel superior."], ["Página actual", "isActive y aria-current=\"page\"", "Estilo actual y anuncio semántico aportados por separado."], ["Icono inicial", "leftIcon", "Apoyo visual opcional; conserva la etiqueta textual."], ["Colección vacía", "items=[]", "No renderiza la ruta."]]}
+/>
+
+## Ejemplos
+
+### Ruta jerárquica
+
+Cada nivel superior tiene un destino y el último identifica la página actual.
+
+<Canvas of={Stories.Playground} />
+
+#### API & Props
+
+Edita `items` para definir la ruta completa. `isActive` solo controla el estilo; establece también `aria-current="page"` y omite `href` para el último elemento cuando no deba ser navegable.
+
+<Controls of={Stories.Playground} />
+
+### Ruta breve
+
+Incluye solo los niveles necesarios para orientar a la persona.
+
+<Canvas of={Stories.Short} />
+
+## Anatomía
+
+- Contenedor de navegación: agrupa los niveles.
+- Elemento: etiqueta, destino e icono inicial opcional.
+- Separador visual: diferencia niveles y se omite después del último.
+- Página actual: último elemento marcado explícitamente.
+
+</DocPanel>
+<DocPanel id="accessibility" label="Accessibility">
+
+## Accesibilidad
+
+El contenedor utiliza `nav` con nombre predeterminado «Breadcrumb»; puedes traducirlo con `aria-label="Ruta de navegación"`. `isActive` solo cambia el estilo: añade `aria-current="page"` en el elemento actual.
+
+Los niveles navegables usan enlaces nativos cuando reciben `href`. Los separadores no aportan información esencial. Usa nombres de páginas reconocibles y comprueba que las etiquetas largas permitan entender el destino pese al truncado visual.
+
+### Teclado y ubicación
+
+Tab recorre los niveles que tienen `href` y Enter activa el enlace. La página actual sin `href` no se añade al recorrido de Tab. No uses `isActive` como sustituto de `aria-current` ni mantengas un `href` en la página actual para simular que no es interactiva: su estilo bloquea el puntero, pero no deshabilita la activación por teclado.
+
+Si proporcionas iconos decorativos en `leftIcon`, ocúltalos con `aria-hidden="true"`.
+
+</DocPanel>
+<DocPanel id="implementation" label="Implementation">
+
+## Implementación
+
+Cada elemento admite las props de un enlace, además de `label`, `isActive` y `leftIcon`. Una colección vacía no renderiza contenido. El componente no detecta automáticamente la página actual ni se integra por sí solo con el enrutador.
+
+```tsx
+import { Breadcrumb } from './src/components';
+
+<Breadcrumb
+  aria-label="Ruta de navegación"
+  items={[
+    { label: 'Inicio', href: '/' },
+    { label: 'Biblioteca', href: '/biblioteca' },
+    { label: 'Documento', isActive: true, 'aria-current': 'page' },
+  ]}
+/>
+```
+
+Los enlaces suavizan los cambios de color sin mover el texto ni los separadores. Las transiciones respetan la preferencia de movimiento reducido. Consulta [Motion](?path=/docs/foundations-motion--docs).
+
+</DocPanel>
+<DocPanel id="resources" label="Resources">
+
+## Relacionados
+
+- [BottomNavbar](?path=/docs/components-navigation-bottomnavbar--docs): para accesos a destinos principales.
+- [Tabs](?path=/docs/components-navigation-tabs--docs): para cambiar entre vistas del mismo contexto.
+
+## Referencia
+
+[Ver Breadcrumb en Figma](https://www.figma.com/design/RVWrmLTShZ3UuEg2nzmqrg/?node-id=19989-417).
+
+</DocPanel>
+</DocTabs>

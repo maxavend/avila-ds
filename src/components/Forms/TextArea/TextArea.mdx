@@ -1,0 +1,126 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Controls } from '../../../docs/NativeControls';
+import { DocTable } from '../../../docs/DocTable';
+import { DocHeader } from '../../../docs/DocHeader';
+import { DocTabs, DocPanel } from '../../../docs/DocTabs';
+import * as Stories from './TextArea.stories';
+
+<Meta of={Stories} />
+
+<DocHeader category="Formularios" title="TextArea" description="Un campo de varias líneas para comentarios, descripciones y otras respuestas largas." figmaUrl="https://www.figma.com/design/RVWrmLTShZ3UuEg2nzmqrg/?node-id=19989-1798" />
+
+<DocTabs>
+<DocPanel id="overview" label="Overview">
+
+## Uso
+
+Usa TextArea para respuestas que puedan ocupar varias frases o párrafos. Para un nombre, correo u otro dato de una línea, usa TextInput.
+
+Explica qué debe incluir la respuesta. Si hay un límite de caracteres, muéstralo antes de que se alcance. Al superarlo, indica cuánto hay que reducir.
+
+## Ejemplos
+
+### Playground
+
+La altura inicial se ajusta con rows.
+
+<Canvas of={Stories.Playground} />
+
+#### API & Props
+
+Ajusta las props y prueba el resultado.
+
+<Controls of={Stories.Playground} />
+
+### With Counter
+
+maxLength define la referencia para el contador y el estado de exceso.
+
+<Canvas of={Stories.WithCounter} />
+
+### With Error
+
+Usa un mensaje concreto, además del cambio de color.
+
+<Canvas of={Stories.Error} />
+
+### Over Limit
+
+El valor supera el umbral y se muestra el exceso sin truncarlo.
+
+<Canvas of={Stories.OverLimit} />
+
+### Controlled
+
+El valor del estado React determina tanto el texto como el contador.
+
+<Canvas of={Stories.Controlled} />
+
+## Anatomía
+
+- **Etiqueta:** nombra la respuesta esperada.
+- **Área de texto:** permite escribir y desplazarse por el contenido.
+- **Pie:** contiene ayuda y un contador opcional.
+
+</DocPanel>
+<DocPanel id="accessibility" label="Accessibility">
+
+## Accesibilidad
+
+La etiqueta se asocia al textarea y la ayuda se conecta mediante `aria-describedby`. El estado de error establece `aria-invalid`.
+
+`isMandatory` muestra un asterisco; añade `required` para exigir el dato. El contador no sustituye una explicación del límite ni el mensaje de error.
+
+### Keyboard
+
+Tab enfoca el área; Enter añade una nueva línea. Conserva ese comportamiento y usa un botón separado para enviar. El texto puede desplazarse por teclado aunque la barra de desplazamiento tenga una presentación personalizada. El contador no es una región viva automática.
+
+</DocPanel>
+<DocPanel id="implementation" label="Implementation">
+
+## Implementación
+
+Usa `value` y `onChange` para controlar el texto, o `defaultValue` para un valor inicial. `showCounter` solo muestra el contador si existe `maxLength`. En esta implementación, `maxLength` permite seguir escribiendo y activa el error al exceder el límite; la aplicación debe impedir un envío inválido.
+
+### States & Content
+
+<DocTable codeColumns={[0]}
+  label="TextArea — opciones de implementación"
+  columns={["Prop", "Valores y uso"]}
+  rows={[
+    [<><code>rows</code></>, <><code>3</code> por defecto; ajusta la altura inicial al tipo de respuesta.</>],
+    [<><code>maxLength</code></>, "Umbral para el contador y el estado de exceso; no bloquea la escritura."],
+    [<><code>showCounter</code></>, <><code>true</code> por defecto; requiere <code>maxLength</code> para mostrar el contador.</>],
+    [<><code>state</code></>, <><code>Default</code>, <code>Error</code> o <code>Disabled</code>; hover y foco deben responder a la interacción real.</>],
+    [<><code>readOnly</code></>, "Atributo nativo para impedir edición sin retirar el campo del recorrido de foco."],
+  ]}
+/>
+
+No hay tamaños `L` o `M`: ajusta el espacio con `rows` y el contenedor. Si se excede `maxLength`, el campo pasa a error aunque no se haya proporcionado `state="Error"`; actualiza también el mensaje para explicar cómo corregirlo. Los estados heredados `Hover` y `Pressed` no son el mecanismo para validar.
+
+```tsx
+import { TextArea } from './src/components';
+
+export function ProjectDescription() {
+  return <TextArea label="Descripción del proyecto" name="description" rows={4}
+    maxLength={120} helpText="Resume el propósito en un máximo de 120 caracteres."
+    isMandatory required />;
+}
+```
+
+El mensaje de ayuda despliega su altura y conserva el texto durante el cierre. Las transiciones respetan la preferencia de movimiento reducido. Consulta [Motion](?path=/docs/foundations-motion--docs).
+
+</DocPanel>
+<DocPanel id="resources" label="Resources">
+
+## Relacionados
+
+- [Text Input](?path=/docs/components-forms-textinput--docs): para capturar un dato de una sola línea sin un comportamiento especializado.
+- [Help Text](?path=/docs/components-forms-helptext--docs): para presentar instrucciones o validación junto al campo.
+
+## Referencia
+
+[Ver TextArea en Figma](https://www.figma.com/design/RVWrmLTShZ3UuEg2nzmqrg/?node-id=19989-1798).
+
+</DocPanel>
+</DocTabs>

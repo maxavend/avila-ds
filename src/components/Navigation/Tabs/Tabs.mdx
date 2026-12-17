@@ -1,0 +1,155 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Controls } from '../../../docs/NativeControls';
+import { DocHeader } from '../../../docs/DocHeader';
+import { DocTabs, DocPanel } from '../../../docs/DocTabs';
+import { DocTable } from '../../../docs/DocTable';
+import * as Stories from './Tabs.stories';
+
+<Meta of={Stories} />
+
+<DocHeader category="Navegación" title="Tabs" description="Pestañas para cambiar entre paneles relacionados sin salir de la vista." figmaUrl="https://www.figma.com/design/RVWrmLTShZ3UuEg2nzmqrg/?node-id=19989-419" />
+
+<DocTabs>
+<DocPanel id="overview" label="Overview">
+
+## Uso
+
+Usa Tabs para alternar contenido dentro de la misma página. Cada pestaña necesita un nombre que describa su panel. Para ir a secciones principales de la aplicación, usa su navegación.
+
+Define `defaultValue` para iniciar una selección interna, o `value` y `onValueChange` para controlarla. El contenedor no crea las pestañas ni los paneles automáticamente: cada hijo debe reflejar la selección y actualizarla.
+
+### Etiquetas y cantidad de vistas
+
+Usa nombres breves de contenido, como «General», «Detalle» o «Historial». Mantén su orden y evita cambiar la etiqueta al activar una pestaña. No distribuyas pasos obligatorios de un proceso entre pestañas: una secuencia requiere indicaciones de progreso y validación propias.
+
+Si las etiquetas no caben, el contenedor admite desplazamiento horizontal; no garantiza que una pestaña enfocada quede visible en todos los layouts. Comprueba el resultado al aumentar el texto o reducir el ancho.
+
+### Variantes y comportamiento
+
+<DocTable
+  label="Variantes y comportamiento de Tabs"
+  columns={["Decisión", "Opciones", "Criterio"]}
+  rows={[["Estilo", "Underline o Contained", "El primero usa un indicador inferior; el segundo requiere estilos apropiados en los hijos."], ["Selección inicial", "defaultValue", "Debe corresponder a una pestaña habilitada."], ["Selección controlada", "value y onValueChange", "La aplicación debe actualizar la selección y los paneles juntos."], ["Pestaña deshabilitada", "disabled en el botón hijo", "Se omite del recorrido con flechas. No la uses como selección inicial."]]}
+/>
+
+## Ejemplos
+
+### Pestañas del catálogo
+
+Permite explorar los estilos del componente con las pestañas del sistema.
+
+<Canvas of={Stories.Playground} />
+
+#### API & Props
+
+Compara `styleType` y la selección inicial en el catálogo. `children` contiene la estructura de pestañas: sus estilos, identificadores y relaciones con paneles forman parte de la composición, como muestra «Pestañas y paneles conectados».
+
+<Controls of={Stories.Playground} />
+
+### Estilo contenido
+
+Una alternativa al indicador inferior.
+
+<Canvas of={Stories.Contained} />
+
+### Pestañas y paneles conectados
+
+Ejemplo controlado con botones nativos, identificadores y relaciones accesibles completas.
+
+<Canvas of={Stories.WithPanels} />
+
+## Anatomía
+
+- Lista de pestañas: contenedor `tablist` horizontal.
+- Pestaña: botón con valor, nombre y estado seleccionado.
+- Indicador: señala la pestaña activa en el estilo `Underline`.
+- Panel asociado: contenido externo que administra la aplicación.
+
+</DocPanel>
+<DocPanel id="accessibility" label="Accessibility">
+
+## Accesibilidad
+
+Tabs agrega `tablist`, orientación horizontal y navegación con flechas izquierda/derecha, Inicio y Fin entre hijos con `role="tab"`. Las flechas activan la pestaña enfocada; usa este patrón cuando el contenido pueda mostrarse sin una espera significativa.
+
+La integración debe aportar el nombre de la lista, `role="tab"`, `aria-selected`, `tabIndex` e identificadores para cada botón; vincula cada uno a su `tabpanel` con `aria-controls` y `aria-labelledby`. Agrega una selección inicial válida y conserva solo la pestaña activa en el recorrido de Tab.
+
+### Recorrido de teclado
+
+- **Tab:** entra por la pestaña seleccionada si sus hijos están configurados con `tabIndex` itinerante; después continúa al panel o siguiente control.
+- **Flechas izquierda/derecha:** recorren circularmente las pestañas habilitadas y activan la siguiente.
+- **Inicio/Fin:** activan la primera o última pestaña habilitada.
+- **Enter/Espacio:** activan un botón nativo mediante su comportamiento habitual.
+
+Si se elimina o deshabilita la pestaña activa, la aplicación debe escoger otra selección válida y conservar un foco útil. Tabs no recupera ese estado por sí solo.
+
+</DocPanel>
+<DocPanel id="implementation" label="Implementation">
+
+## Implementación
+
+Los estilos disponibles son `Underline` y `Contained`. `TabItem` no se exporta desde la entrada pública. Para usar Tabs, agrega botones nativos como en este ejemplo. Cada instancia necesita identificadores únicos y sus paneles fuera del contenedor Tabs.
+
+```tsx
+import { useId, useState } from 'react';
+import { Tabs } from './src/components';
+
+function Vistas() {
+  const id = useId();
+  const [active, setActive] = useState('general');
+  const views = [
+    { value: 'general', label: 'General', content: 'Resumen del proyecto' },
+    { value: 'detalle', label: 'Detalle', content: 'Información del proyecto' },
+  ];
+  return (
+    <div>
+      <Tabs aria-label="Información del proyecto" value={active} onValueChange={setActive}>
+        {views.map((view) => (
+          <button
+            key={view.value}
+            type="button"
+            role="tab"
+            id={`${id}-tab-${view.value}`}
+            aria-controls={`${id}-panel-${view.value}`}
+            aria-selected={active === view.value}
+            tabIndex={active === view.value ? 0 : -1}
+            onClick={() => setActive(view.value)}
+            className="px-4 py-3 focus-visible:outline-2 focus-visible:outline-offset-2"
+          >
+            {view.label}
+          </button>
+        ))}
+      </Tabs>
+      {views.map((view) => (
+        <div
+          key={view.value}
+          role="tabpanel"
+          id={`${id}-panel-${view.value}`}
+          aria-labelledby={`${id}-tab-${view.value}`}
+          hidden={active !== view.value}
+          tabIndex={0}
+        >
+          {view.content}
+        </div>
+      ))}
+    </div>
+  );
+}
+```
+
+El indicador se desplaza entre las posiciones medidas; el primer montaje, los cambios de tamaño y el scroll se colocan sin animación. Las transiciones respetan la preferencia de movimiento reducido. Consulta [Motion](?path=/docs/foundations-motion--docs).
+
+</DocPanel>
+<DocPanel id="resources" label="Resources">
+
+## Relacionados
+
+- [BottomNavbar](?path=/docs/components-navigation-bottomnavbar--docs): para accesos principales de la aplicación.
+- [ToggleButton](?path=/docs/components-actions-togglebutton--docs): para activar o desactivar una opción sin paneles.
+
+## Referencia
+
+[Ver Tabs en Figma](https://www.figma.com/design/RVWrmLTShZ3UuEg2nzmqrg/?node-id=19989-419).
+
+</DocPanel>
+</DocTabs>

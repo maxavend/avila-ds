@@ -1,0 +1,53 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { DocHeader } from './docs/DocHeader';
+import { DocTable } from './docs/DocTable';
+
+<Meta title="Patterns/Overview" />
+
+<DocHeader category="Patrones" kind="Guide" title="Patterns" description="Ejemplos de Login, Home, App Shell y Dashboard para combinar los componentes en una pantalla." />
+
+## Explora los ejemplos
+
+<div className="avila-doc-grid">
+  <a className="avila-doc-card" href="./?path=/docs/patterns-login--docs" target="_top"><h3>Login</h3><p>Acceso y recuperación, con validación, carga, error y confirmación.</p></a>
+  <a className="avila-doc-card" href="./?path=/docs/patterns-home--docs" target="_top"><h3>Home</h3><p>Un inicio de trabajo con acciones rápidas, proyectos y favoritos.</p></a>
+  <a className="avila-doc-card" href="./?path=/docs/patterns-app-shell--docs" target="_top"><h3>App Shell</h3><p>Navegación responsive, toolbar y áreas de trabajo conectadas.</p></a>
+  <a className="avila-doc-card" href="./?path=/docs/patterns-dashboard--docs" target="_top"><h3>Dashboard</h3><p>Métricas, búsqueda y filtros para explorar una colección de proyectos.</p></a>
+</div>
+
+Puedes probar cada pantalla y revisar cómo está armada. Los datos son de ejemplo y los cambios quedan en memoria. Para llevarla a tu aplicación, conecta sus callbacks a tus servicios y navegación.
+
+## Qué permite el DS actual
+
+<DocTable label="Viabilidad de patrones con los componentes disponibles" columns={["Pattern", "Piezas disponibles", "Integración que completa la aplicación"]} rows={[
+  ["Login y recuperación", "Text Input, Password Input, Checkbox, Button y mensajes de ayuda.", "Autenticación, recuperación, sesión y reglas del servicio."],
+  ["Home de trabajo", "Avatar, Key Button, Item List, Icon Toggle Button, Badge y Divider.", "Proyectos reales, destinos de navegación y preferencias persistentes."],
+  ["App shell", "Search Input, Icon Button, Avatar, Breadcrumb, Button y controles de preferencias.", "Router, sesión, permisos y contenido de cada sección."],
+  ["Dashboard de resumen", "Search Input, Select Input, Chip, Badge, Avatar, Item List y Spinner.", "Consultas, métricas del dominio y acciones sobre datos reales."],
+  ["Preferencias y perfil", "Text Input, Switch, Checkbox, Select Input y Button.", "Guardado, validación del dominio y sincronización de cuenta."],
+  ["Listado y detalle", "Search Input, Item List, Badge, Breadcrumb, Tabs y acciones.", "Consulta, selección, paginación del servicio y navegación al detalle."],
+  ["Formulario de alta", "Text Input, Password Input, Phone Number Input, Checkbox y Button.", "Requisitos de registro, consentimiento y verificación de la cuenta."],
+  ["Filtro por fechas", "Date Picker, Calendar, Select Input, Chip y Button.", "Restricciones de fechas, aplicación de filtros y resultados."],
+]} />
+
+Los primeros cuatro patrones tienen ejemplos en esta sección. Las preferencias y el perfil se ilustran dentro de App Shell. Listado y detalle, formulario de alta y filtro por fechas son combinaciones posibles con las piezas actuales; todavía no tienen una página de ejemplo propia.
+
+## Cómo están armados los ejemplos
+
+Card, Sidebar, App Shell, Table, Chart, Modal, Drawer y Pagination no son componentes públicos de la biblioteca. Estos ejemplos arman las superficies y la navegación con HTML, CSS adaptable y tokens. Dashboard usa una tabla HTML.
+
+Si necesitas gráficos interactivos, tablas con virtualización u ordenación avanzada, un drawer modal o carga de archivos, tendrás que agregar ese comportamiento antes de incluirlo en el catálogo.
+
+## Cómo integrarlos
+
+1. Abre la documentación del patrón y prueba sus estados en las stories.
+2. Lee los componentes utilizados y qué recibe y devuelve cada callback.
+3. Importa los estilos de `src/index.css`; las nuevas composiciones cargan también `src/patterns/patterns.css`.
+4. Sustituye los datos locales y conecta callbacks, servicios y rutas.
+5. Verifica teclado, foco, mensajes de estado y comportamiento en pantallas angostas con el contenido real.
+
+## Continúa
+
+- [Component catalog](?path=/docs/components-overview--docs): los 32 componentes disponibles.
+- [Design tokens](?path=/docs/foundations-design-tokens--docs): decisiones de composición compartidas.
+- [Accesibilidad](?path=/docs/resources-accessibility--docs): revisión del flujo completo.

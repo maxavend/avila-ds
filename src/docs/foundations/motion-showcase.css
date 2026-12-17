@@ -1,0 +1,50 @@
+.motion-lab {
+  --motion-lab-ink: var(--avila-semantic-color-neutral-text-headline);
+  --motion-lab-text: var(--avila-semantic-color-neutral-text-default);
+  color: var(--motion-lab-text);
+  font-family: var(--avila-semantic-typography-family-default);
+  width: 100%;
+  min-width: 0;
+}
+.motion-lab .motion-lab-intro { margin-bottom: 32px; }
+.motion-lab .motion-lab-intro h3 { margin: 0 0 12px; color: var(--motion-lab-ink); font-size: 20px; font-weight: 500; line-height: 1.4; }
+.motion-lab p { margin: 0; font-size: 14px; line-height: 1.7; }
+.motion-lab-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px; align-items: start; }
+.motion-lab-choices { display: grid; gap: 8px; }
+.motion-lab-choice { display: flex; align-items: center; gap: 12px; padding: 14px 12px; border: 0; border-radius: 12px; background: transparent; color: var(--motion-lab-text); font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
+.motion-lab-choice:hover { background: var(--avila-semantic-color-neutral-background-canvas); }
+.motion-lab-choice[aria-pressed="true"] { background: var(--avila-semantic-color-primary-background-subtle); color: var(--avila-semantic-color-primary-text-default); font-weight: 500; }
+.motion-lab-choice svg { flex-shrink: 0; }
+.motion-lab-choice:focus-visible { outline: 2px solid var(--avila-semantic-color-effect-focus); outline-offset: 2px; }
+.motion-lab-example { min-width: 0; }
+.motion-lab-heading { padding: 24px 32px; background: var(--avila-semantic-color-neutral-background-canvas); border-radius: 16px 16px 0 0; }
+.motion-lab-component { display: block; font-family: ui-monospace, monospace; font-size: 12px; margin-bottom: 16px; }
+.motion-lab .motion-lab-heading h4 { margin: 0 0 12px; font-size: 20px; font-weight: 500; line-height: 1.4; color: var(--motion-lab-ink); }
+.motion-lab-stage { display: grid; align-content: center; justify-items: center; min-height: 280px; padding: 32px 32px; background: var(--avila-semantic-color-neutral-background-canvas); border-radius: 0 0 16px 16px; }
+.motion-lab-field, .motion-lab-feedback, .motion-lab-tabs { width: 100%; max-width: 400px; min-width: 0; }
+.motion-lab .motion-lab-state { margin-top: 20px; font-size: 13px; }
+.motion-lab-validation { min-height: 110px; }
+.motion-lab-actions { display: flex; justify-content: flex-end; }
+.motion-lab-tab-panel { padding: 24px; min-height: 140px; border-radius: 0 0 12px 12px; background: var(--avila-semantic-color-neutral-background-surface-level-0); }
+.motion-lab-tab-panel strong { display: block; font-weight: 500; color: var(--motion-lab-ink); margin-bottom: 12px; }
+.motion-lab-feedback { display: grid; justify-items: end; gap: 20px; }
+.motion-lab-toast-slot { min-height: 112px; width: 100%; display: grid; align-items: end; }
+.motion-lab-counter { display: grid; gap: 32px; justify-items: center; }
+.motion-lab-counter-label { display: flex; align-items: center; gap: 16px; color: var(--motion-lab-ink); font-size: 16px; }
+.motion-lab-media { display: grid; justify-items: center; gap: 20px; }
+.motion-lab .motion-lab-image { width: 320px; height: auto; max-width: 100%; aspect-ratio: 3 / 2; }
+.motion-lab-notes { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; padding-top: 32px; }
+.motion-lab-notes strong { display: block; margin-bottom: 12px; font-size: 14px; font-weight: 500; color: var(--motion-lab-ink); }
+.motion-lab .motion-lab-footnote { margin-top: 32px; font-size: 12px; }
+@container (max-width: 700px) {
+  .motion-lab-layout { grid-template-columns: minmax(0, 1fr); }
+  .motion-lab-choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* Canvas containers and standalone stories both respond to their available width. */
+.motion-lab { container-type: inline-size; }
+@container (max-width: 440px) {
+  .motion-lab-choices, .motion-lab-notes { grid-template-columns: minmax(0, 1fr); }
+  .motion-lab-heading { padding: 20px; }
+  .motion-lab-stage { padding: 24px 16px; }
+  .motion-lab-choice { padding: 10px 12px; }
+}

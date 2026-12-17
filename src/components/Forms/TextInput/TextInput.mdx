@@ -1,0 +1,132 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Controls } from '../../../docs/NativeControls';
+import { DocTable } from '../../../docs/DocTable';
+import { DocHeader } from '../../../docs/DocHeader';
+import { DocTabs, DocPanel } from '../../../docs/DocTabs';
+import * as Stories from './TextInput.stories';
+
+<Meta of={Stories} />
+
+<DocHeader category="Formularios" title="TextInput" description="Un campo de una línea para nombres, correos y otros datos breves." figmaUrl="https://www.figma.com/design/RVWrmLTShZ3UuEg2nzmqrg/?node-id=19989-1799" />
+
+<DocTabs>
+<DocPanel id="overview" label="Overview">
+
+## Uso
+
+Usa TextInput para nombres, correos y otros datos cortos. Para varias líneas, usa TextArea. Para contraseñas, usa PasswordInput.
+
+Deja la etiqueta visible al escribir. Usa el placeholder para un ejemplo y el texto de ayuda para los requisitos. Si hay un error, explica cómo corregirlo.
+
+## Ejemplos
+
+### Playground
+
+Elige el tipo de entrada según el dato solicitado.
+
+<Canvas of={Stories.Playground} />
+
+#### API & Props
+
+Ajusta las props y prueba el resultado.
+
+<Controls of={Stories.Playground} />
+
+### With Help
+
+Anticipa la información que la persona necesita para completar el campo.
+
+<Canvas of={Stories.WithHelp} />
+
+### With Error
+
+El estado muestra el problema; la aplicación realiza la validación.
+
+<Canvas of={Stories.Error} />
+
+### Compact
+
+Compara el tamaño M con el tamaño L predeterminado.
+
+<Canvas of={Stories.Compact} />
+
+### Read Only
+
+Mantiene el valor disponible para consulta sin permitir editarlo.
+
+<Canvas of={Stories.ReadOnly} />
+
+### Controlled
+
+La aplicación actualiza value desde el evento de cambio.
+
+<Canvas of={Stories.Controlled} />
+
+## Anatomía
+
+- **Etiqueta:** identifica el dato solicitado.
+- **Campo:** contiene el valor y el placeholder opcional.
+- **Ayuda:** muestra instrucciones, confirmación o un error.
+
+</DocPanel>
+<DocPanel id="accessibility" label="Accessibility">
+
+## Accesibilidad
+
+La etiqueta se asocia al input mediante su identificador. `helpText` se conecta con `aria-describedby` y `state="Error"` establece `aria-invalid`.
+
+`isMandatory` añade un asterisco visual; usa también `required` para exigir el dato y activar la validación nativa. Agrega `name` cuando el valor forme parte de un formulario.
+
+### Keyboard
+
+Tab lleva el foco al campo y las teclas de edición conservan el comportamiento nativo del tipo de input. Un campo `disabled` se omite del recorrido; un campo `readOnly` continúa disponible para consultar y copiar. Si omites la etiqueta visible, agrega un nombre mediante `aria-label` o `aria-labelledby`.
+
+</DocPanel>
+<DocPanel id="implementation" label="Implementation">
+
+## Implementación
+
+Acepta `value` con `onChange` para controlar el valor, o `defaultValue` para un valor inicial. Un `value` sin `onChange` deja el campo en solo lectura. No fuerces estados de hover o pulsación para gestionar la interacción.
+
+### States & Sizes
+
+<DocTable codeColumns={[0]}
+  label="TextInput — opciones de implementación"
+  columns={["Prop", "Valores y uso"]}
+  rows={[
+    [<><code>size</code></>, <><code>L</code> por defecto; <code>M</code> para una densidad menor.</>],
+    [<><code>state</code></>, <><code>Default</code>, <code>Error</code>, <code>Success</code>, <code>ReadOnly</code> o <code>Disabled</code> para el estado del campo.</>],
+    [<><code>disabled</code></>, "Desactiva el input y tiene prioridad sobre el estado visual."],
+    [<><code>readOnly</code></>, "Impide editar; conserva la posibilidad de enfocar y copiar el valor."],
+    [<><code>icon</code></>, "Nombre de icono o nodo React, antes del valor."],
+  ]}
+/>
+
+`Error` y `Success` no validan el texto. Actívalos a partir del resultado de la validación y acompáñalos con `helpText`. La API conserva `Hover` y `Pressed` como estados heredados: usa la interacción real para hover y foco. `autoComplete` solo admite `username` en la API tipada actual; no asumas soporte para todos los valores HTML.
+
+```tsx
+import { TextInput } from './src/components';
+
+export function EmailField() {
+  return <TextInput label="Correo electrónico" name="email" type="email"
+    placeholder="nombre@ejemplo.com" required isMandatory />;
+}
+```
+
+La ayuda despliega su altura y aparece con un breve escalonamiento. Los cambios de validación conservan la semántica del campo. Las transiciones respetan la preferencia de movimiento reducido. Consulta [Motion](?path=/docs/foundations-motion--docs).
+
+</DocPanel>
+<DocPanel id="resources" label="Resources">
+
+## Relacionados
+
+- [Text Area](?path=/docs/components-forms-textarea--docs): para ingresar texto de varias líneas.
+- [Password Input](?path=/docs/components-forms-passwordinput--docs): para ocultar información de contraseña y permitir revisar su visibilidad.
+- [Help Text](?path=/docs/components-forms-helptext--docs): para presentar instrucciones o validación junto al campo.
+
+## Referencia
+
+[Ver TextInput en Figma](https://www.figma.com/design/RVWrmLTShZ3UuEg2nzmqrg/?node-id=19989-1799).
+
+</DocPanel>
+</DocTabs>

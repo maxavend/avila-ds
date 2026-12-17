@@ -1,0 +1,117 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Controls } from '../../../docs/NativeControls';
+import { DocHeader } from '../../../docs/DocHeader';
+import { DocTabs, DocPanel } from '../../../docs/DocTabs';
+import { DocTable } from '../../../docs/DocTable';
+import * as Stories from './Badge.stories';
+
+<Meta of={Stories} />
+
+<DocHeader category="Presentación de datos" title="Badge" description="Una etiqueta breve para mostrar un estado, una categoría o una cantidad." figmaUrl="https://www.figma.com/design/RVWrmLTShZ3UuEg2nzmqrg/?node-id=19989-420" />
+
+<DocTabs>
+<DocPanel id="overview" label="Overview">
+
+## Uso
+
+Usa Badge para estados como «Activo» o cantidades asociadas a un elemento. Para una categoría que se puede quitar, usa Chip. Si el estado necesita explicación, agrega texto junto al badge.
+
+Elige el color según el estado y úsalo con el mismo significado en toda la interfaz. `isSoft` reduce el énfasis visual; `isUndefined` muestra únicamente un punto.
+
+### Escribe estados comprensibles
+
+Usa términos concretos como «Pendiente», «Aprobado» o «Sin leer». Evita abreviaturas que requieran adivinar su significado. Si un número no tiene contexto visible, acompáñalo de una descripción accesible como «12 solicitudes pendientes».
+
+Decide en la aplicación si ocultar un recuento vacío o mostrarlo como «0», y aplica ese criterio de forma consistente. El componente no abrevia cantidades grandes ni añade un límite como «99+».
+
+### Variantes y comportamiento
+
+<DocTable
+  label="Variantes y comportamiento de Badge"
+  columns={["Presentación", "Cuándo elegirla", "Responsabilidad de la aplicación"]}
+  rows={[["Sólida", "Indicadores que necesitan mayor énfasis.", "Usar una etiqueta breve y un color con significado estable."], ["Suave: isSoft", "Estados de apoyo en listas o tarjetas.", "Comprobar legibilidad sobre la superficie real."], ["Punto: isUndefined", "Señal complementaria de algo nuevo o pendiente.", "Proporcionar aria-label y un contexto comprensible."], ["Superpuesta: isOverlay", "Indicador sobre otra superficie.", "Posicionarlo en la composición; la prop solo añade el borde."]]}
+/>
+
+## Ejemplos
+
+### Estado
+
+La etiqueta permite interpretar el indicador sin depender del color.
+
+<Canvas of={Stories.Playground} />
+
+#### API & Props
+
+Alterna `isSoft`, `isUndefined` e `isOverlay` para distinguir superficie, contenido y borde. Ninguna de estas propiedades añade posición absoluta, interacción ni lógica de recuento.
+
+<Controls of={Stories.Playground} />
+
+### Énfasis suave
+
+Para estados secundarios en listas o tarjetas.
+
+<Canvas of={Stories.Soft} />
+
+### Punto con descripción
+
+El nombre accesible explica qué significa el indicador sin texto visible.
+
+<Canvas of={Stories.Dot} />
+
+### Recuento con contexto
+
+La cantidad se muestra como texto y el nombre accesible explica qué se está contando.
+
+<Canvas of={Stories.Count} />
+
+## Anatomía
+
+- Contenedor: superficie sólida o suave según la variante.
+- Etiqueta: texto o recuento, oculto en el modo de punto.
+- Borde opcional: `isOverlay` ayuda a separar el indicador del fondo.
+
+</DocPanel>
+<DocPanel id="accessibility" label="Accessibility">
+
+## Accesibilidad
+
+El contenedor usa `role="status"` y un nombre derivado de `label`. Agrega `aria-label` cuando el recuento necesite contexto, por ejemplo «3 mensajes sin leer», y siempre en el modo de punto. La etiqueta predeterminada sin contenido es «Notification»; reemplázala por una descripción en el idioma del producto.
+
+No utilices el color como único significado ni hagas clicable el badge para sustituir un enlace o botón. Comprueba cómo se anuncian los cambios de estado dentro de la aplicación.
+
+### Actualizaciones
+
+El rol de estado permite comunicar cambios sin mover el foco. Actualiza el contenido de un indicador existente cuando cambie el dato y evita generar anuncios repetidos para información irrelevante. Badge no requiere interacción por teclado; la acción asociada debe estar en un enlace o botón separado.
+
+</DocPanel>
+<DocPanel id="implementation" label="Implementation">
+
+## Implementación
+
+`label` admite texto o números. Para mostrar cero, usa `label="0"`: la implementación actual no muestra el número `0`. `Disabled` es una variante de color; el componente no ejecuta acciones.
+
+```tsx
+import { Badge } from './src/components';
+
+<>
+  <Badge variant="Success" isSoft label="Activo" />
+  <Badge label={3} aria-label="3 mensajes sin leer" />
+</>
+```
+
+Los contadores numéricos animan solo los dígitos que cambian. Los badges superpuestos tienen una entrada breve. Las transiciones respetan la preferencia de movimiento reducido. Consulta [Motion](?path=/docs/foundations-motion--docs).
+
+</DocPanel>
+<DocPanel id="resources" label="Resources">
+
+## Relacionados
+
+- [Chip](?path=/docs/components-data-display-chip--docs): para valores que pueden incluir una acción de cierre.
+- [Toast](?path=/docs/components-feedback-toast--docs): para informar del resultado de una acción.
+
+## Referencia
+
+[Ver Badge en Figma](https://www.figma.com/design/RVWrmLTShZ3UuEg2nzmqrg/?node-id=19989-420).
+
+</DocPanel>
+</DocTabs>

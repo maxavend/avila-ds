@@ -1,0 +1,9 @@
+.figma-library { margin: 32px 0; font-family: var(--avila-semantic-typography-family-default); color: var(--avila-semantic-color-neutral-text-default); }
+.figma-library-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 24px; }
+.figma-library-toolbar strong { display: block; color: var(--avila-semantic-color-neutral-text-headline); font-size: 16px; font-weight: 500; }
+.figma-library .figma-library-toolbar p { margin: 8px 0 0; font-size: 14px; line-height: 1.6; }
+.figma-library a { display: inline-flex; align-items: center; gap: 8px; color: var(--avila-semantic-color-primary-text-default); font-weight: 500; text-underline-offset: 3px; }
+.figma-library-toolbar > a { padding: 12px 16px; border: 1px solid var(--avila-semantic-color-primary-border-default); border-radius: var(--avila-semantic-radius-medium); text-decoration: none; }
+.figma-library a:focus-visible { outline: 2px solid var(--avila-semantic-color-effect-focus); outline-offset: 4px; }
+.figma-library-embed { display: block; width: 100%; height: clamp(360px, 65vh, 640px); border: 0; border-radius: var(--avila-semantic-radius-large); background: var(--avila-semantic-color-neutral-background-canvas); color-scheme: normal; }
+.figma-library figcaption { margin-top: 16px; font-size: 12px; line-height: 1.7; }

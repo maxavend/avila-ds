@@ -42,13 +42,13 @@ const SIZE_STYLES: Record<TextInputSize, string> = {
 };
 
 const STATE_STYLES: Record<TextInputState, string> = {
-  Default: "bg-neutral-bg-surface-level-2 border-neutral-border-soft shadow-none",
-  Hover: "bg-neutral-bg-surface-level-2 border-neutral-border-soft shadow-card-overlay-s",
-  Pressed: "bg-neutral-bg-surface-level-2 border-secondary-border-default shadow-card-active-ring",
-  Error: "bg-neutral-bg-surface-level-2 border-danger-border-default shadow-none text-danger-text-default",
-  Success: "bg-neutral-bg-surface-level-2 border-success-border-default shadow-none text-success-text-default",
-  ReadOnly: "bg-neutral-bg-subtle border-neutral-border-action-disabled shadow-none",
-  Disabled: "bg-neutral-bg-action-disabled border-neutral-border-action-disabled shadow-none cursor-not-allowed",
+  Default: "bg-neutral-background-surface-level-0 border-neutral-border-soft shadow-none",
+  Hover: "bg-neutral-background-surface-level-0 border-neutral-border-soft shadow-elevation-down-s",
+  Pressed: "bg-neutral-background-surface-level-0 border-primary-border-default",
+  Error: "bg-neutral-background-surface-level-0 border-danger-border-default shadow-none text-danger-text-default",
+  Success: "bg-neutral-background-surface-level-0 border-success-border-default shadow-none text-success-text-default",
+  ReadOnly: "bg-neutral-background-surface-level-0 border-neutral-border-state-disabled shadow-none",
+  Disabled: "bg-neutral-background-surface-level-0 border-neutral-border-state-disabled shadow-none cursor-not-allowed",
 };
 
 const TEXT_STYLES: Record<TextInputState, string> = {
@@ -58,7 +58,7 @@ const TEXT_STYLES: Record<TextInputState, string> = {
   Error: "text-neutral-text-default",
   Success: "text-neutral-text-default",
   ReadOnly: "text-neutral-text-default",
-  Disabled: "text-neutral-text-action-disabled",
+  Disabled: "text-neutral-text-state-disabled",
 };
 
 // ============================================================================
@@ -111,8 +111,8 @@ export const TextInput = React.memo(({
         <label 
           htmlFor={inputId}
           className={cn(
-            "flex items-center w-full font-sans font-medium text-base leading-[20px] overflow-hidden",
-            (isDisabled || isReadOnly || finalState === 'ReadOnly') ? "text-neutral-text-action-disabled" : "text-neutral-text-headline"
+            "flex items-center w-full font-sans font-medium text-body-base leading-[20px] overflow-hidden",
+            (isDisabled || isReadOnly || finalState === 'ReadOnly') ? "text-neutral-text-state-disabled" : "text-neutral-text-headline"
           )}
         >
           <span className="truncate">{label}</span>
@@ -125,11 +125,11 @@ export const TextInput = React.memo(({
       {/* INPUT CONTAINER */}
       <div 
         className={cn(
-          "t-input flex items-center w-full relative overflow-clip border border-solid rounded-input-default   group gap-2 self-stretch",
+          "t-input flex items-center w-full relative overflow-clip border border-solid rounded-medium   group gap-2 self-stretch",
           SIZE_STYLES[size],
           STATE_STYLES[finalState],
           // Automatic interactives
-          !isDisabled && !isReadOnly && finalState === 'Default' && "[&:hover:not(:focus-within)]:border-neutral-border-soft [&:hover:not(:focus-within)]:shadow-card-overlay-s focus-within:border-secondary-border-default focus-within:shadow-card-active-ring",
+          !isDisabled && !isReadOnly && finalState === 'Default' && "[&:hover:not(:focus-within)]:border-neutral-border-soft [&:hover:not(:focus-within)]:shadow-elevation-down-s focus-within:border-primary-border-default",
 
           (finalState === 'Pressed' || finalState === 'Hover') && "z-20"
         )}
@@ -154,11 +154,11 @@ export const TextInput = React.memo(({
           aria-describedby={helpText ? helpTextId : undefined}
           className={cn(
             "flex-1 min-w-0 bg-transparent outline-none border-none",
-            "font-sans font-normal text-base leading-[20px]",
+            "font-sans font-regular text-body-base leading-[20px]",
             TEXT_STYLES[finalState],
             // Placeholder color using Tailwind's placeholder pseudo-class
             "placeholder:text-neutral-text-soft",
-            (isDisabled || isReadOnly || finalState === 'ReadOnly') && "placeholder:text-neutral-text-action-disabled"
+            (isDisabled || isReadOnly || finalState === 'ReadOnly') && "placeholder:text-neutral-text-state-disabled"
           )}
           value={value}
           defaultValue={defaultValue}
@@ -167,12 +167,12 @@ export const TextInput = React.memo(({
       </div>
       {/* HELP TEXT SLOT — CSS GRID TRANSITION */}
       <div
-        className="ds-disclosure-text t-stagger"
+        className="ds-disclosure-text t-acc-panel t-stagger"
         data-state={helpText ? 'open' : 'closed'}
         aria-hidden={!helpText}
         ref={helpTextPresence.disclosureRef}
       >
-        <div className="ds-disclosure-text__content">
+        <div className="ds-disclosure-text__content t-acc-panel-inner">
           {helpTextPresence.isMounted && (
             <HelpText
               id={helpTextId}

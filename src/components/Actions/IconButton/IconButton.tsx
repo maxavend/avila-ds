@@ -32,46 +32,46 @@ export interface IconButtonProps extends React.ButtonHTMLAttributes<HTMLButtonEl
 // ============================================================================
 
 const SIZE_STYLES: Record<IconButtonSize, string> = {
-  L: "p-4 rounded-container-base",
-  M: "p-3 rounded-icon-button-default",
-  S: "p-2 rounded-icon-button-sm",
+  L: "p-4 rounded-large",
+  M: "p-3 rounded-medium",
+  S: "p-2 rounded-small",
 };
 
 const VARIANT_STYLES: Record<IconButtonVariant, string> = {
   Primary: cn(
-    "bg-primary-bg-default text-neutral-text-contrast",
-    "hover:bg-primary-bg-action-hover",
-    "active:bg-primary-bg-action-pressed"
+    "bg-primary-background-default text-neutral-text-contrast",
+    "hover:bg-primary-background-state-hover",
+    "active:bg-primary-background-state-pressed"
   ),
   Secondary: cn(
-    "bg-primary-bg-soft text-primary-text-default",
-    "hover:bg-primary-bg-action-soft-hover",
-    "active:bg-primary-bg-action-soft-pressed"
+    "bg-primary-background-soft text-primary-text-default",
+    "hover:bg-primary-background-subtle",
+    "active:bg-primary-background-soft"
   ),
   Tertiary: cn(
     "bg-transparent text-neutral-text-default",
-    "hover:bg-neutral-bg-action-soft-hover hover:shadow-[0px_2px_2px_0px_var(--color-effect-shadow-subtle),0px_0px_4px_0px_var(--color-effect-shadow-subtle)]",
-    "active:bg-neutral-bg-action-soft-pressed active:shadow-none"
+    "hover:bg-neutral-background-subtle hover:shadow-[0px_2px_2px_0px_var(--avila-semantic-color-effect-shadow-soft),0px_0px_4px_0px_var(--avila-semantic-color-effect-shadow-soft)]",
+    "active:bg-neutral-background-soft active:shadow-none"
   ),
   Subtle: cn(
-    "bg-neutral-bg-subtle text-neutral-text-default",
-    "hover:bg-neutral-bg-action-soft-hover hover:shadow-[0px_2px_2px_0px_var(--color-effect-shadow-subtle),0px_0px_4px_0px_var(--color-effect-shadow-subtle)]",
-    "active:bg-neutral-bg-action-soft-pressed active:shadow-none"
+    "bg-neutral-background-subtle text-neutral-text-default",
+    "hover:bg-neutral-background-subtle hover:shadow-[0px_2px_2px_0px_var(--avila-semantic-color-effect-shadow-soft),0px_0px_4px_0px_var(--avila-semantic-color-effect-shadow-soft)]",
+    "active:bg-neutral-background-soft active:shadow-none"
   ),
   Neutral: cn(
-    "bg-neutral-bg-default text-neutral-text-contrast",
-    "hover:bg-neutral-bg-action-hover",
-    "active:bg-neutral-bg-action-pressed"
+    "bg-neutral-background-default text-neutral-text-contrast",
+    "hover:bg-neutral-background-state-hover",
+    "active:bg-neutral-background-state-pressed"
   ),
   Shadowed: cn(
-    "bg-neutral-bg-surface-level-2 text-neutral-text-default shadow-[0px_0px_8px_0px_var(--color-effect-shadow-subtle),0px_0px_12px_0px_var(--color-effect-shadow-subtle)]",
-    "hover:bg-neutral-bg-action-soft-hover hover:shadow-none",
-    "active:bg-neutral-bg-action-soft-pressed active:shadow-none"
+    "bg-neutral-background-surface-level-0 text-neutral-text-default shadow-[0px_0px_8px_0px_var(--avila-semantic-color-effect-shadow-soft),0px_0px_12px_0px_var(--avila-semantic-color-effect-shadow-soft)]",
+    "hover:bg-neutral-background-subtle hover:shadow-none",
+    "active:bg-neutral-background-soft active:shadow-none"
   ),
   Danger: cn(
     "bg-transparent text-danger-text-default",
-    "hover:bg-danger-bg-action-soft-hover",
-    "active:bg-danger-bg-action-soft-pressed"
+    "hover:bg-danger-background-subtle",
+    "active:bg-danger-background-soft"
   ),
 };
 
@@ -103,11 +103,11 @@ export const IconButton = React.memo(({
         SIZE_STYLES[size],
         "  ",
         "cursor-pointer",
-        "focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-focus-primary disabled:transition-none",
+        "focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-effect-focus disabled:transition-none",
         VARIANT_STYLES[variant],
         isInactive && cn(
-          "text-neutral-text-action-disabled cursor-not-allowed pointer-events-none shadow-none",
-          variant === 'Danger' ? "bg-transparent" : "bg-neutral-bg-action-disabled"
+          "text-neutral-text-state-disabled cursor-not-allowed pointer-events-none shadow-none",
+          variant === 'Danger' ? "bg-transparent" : "bg-neutral-background-state-disabled"
         ),
         className
       )}

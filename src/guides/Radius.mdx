@@ -1,0 +1,31 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { DocHeader } from '../docs/DocHeader';
+import { DimensionScale } from '../docs/foundations/FoundationSamples';
+
+<Meta title="Foundations/Radius" />
+
+<DocHeader category="Foundations" kind="Guide" title="Radius" description="Los radios del sistema y cómo elegirlos para controles y superficies." />
+
+## Radius scale
+
+Las muestras muestran los siete radios guardados en los tokens. Full usa 9999 px para redondear por completo el contorno, sin cambiar el tamaño del elemento.
+
+<DimensionScale kind="Radius" />
+
+## Elige por familia
+
+Botones e inputs parten de Medium (12 px); los controles compactos usan Small (8 px). Base y Large sirven para superficies más grandes. Antes de cambiar un radio, revisa el que ya define el componente.
+
+Con Full, un elemento cuadrado se vuelve circular y uno rectangular toma forma de cápsula. El radio no cambia sus dimensiones ni su área interactiva. Carga el CSS del tema para que Avatar y Switch reciban sus estilos completos.
+
+## Implementación
+
+```css
+.superficie {
+  border-radius: var(--avila-semantic-radius-large);
+}
+```
+
+Utilidades equivalentes: `rounded-none`, `rounded-extra-small`, `rounded-small`, `rounded-medium`, `rounded-base`, `rounded-large` y `rounded-full`.
+
+El contenedor puede necesitar `overflow: hidden` para recortar una imagen, pero ese recorte también puede ocultar un indicador de foco o contenido flotante. Revisa el resultado con teclado y consulta [Elevation](?path=/docs/foundations-elevation--docs).

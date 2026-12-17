@@ -1,0 +1,46 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { DocHeader } from '../docs/DocHeader';
+import { DocTable } from '../docs/DocTable';
+import { DimensionScale } from '../docs/foundations/FoundationSamples';
+
+<Meta title="Foundations/Spacing" />
+
+<DocHeader category="Foundations" kind="Guide" title="Spacing" description="La escala de espaciado para separar elementos y agrupar contenido." />
+
+## La escala de espaciado
+
+La escala tiene 14 roles, de Zero a Giant. Cada fila muestra el nombre, el valor y las utilidades disponibles. Las barras están a tamaño real sobre una guía de 128 px; Zero no dibuja barra. Si la tabla no cabe, puedes desplazarla horizontalmente.
+
+<DimensionScale kind="Spacing" />
+
+## Cuánto espacio usar
+
+<DocTable label="Aplicar espaciado según la relación" columns={['Relación', 'Punto de partida', 'Qué revisar']} rows={[
+  ['Icono y etiqueta', 'Extra Small, Compact o Small', 'Que se perciban como una unidad sin recortar el área interactiva.'],
+  ['Campo y ayuda', 'Small o Medium', 'Que la ayuda y el error sigan asociados al control.'],
+  ['Contenido de un grupo', 'Medium o Base', 'Ritmo consistente entre elementos equivalentes.'],
+  ['Grupos distintos', 'Large o Extra Large', 'Separación suficiente para reconocer el cambio de tema.'],
+  ['Secciones de página', 'Huge o Extra Huge', 'Jerarquía y continuidad al apilar contenido en móvil.'],
+]} />
+
+Usa estas medidas como referencia para la pantalla. Los componentes ya tienen su propio espaciado interno; no hace falta sobrescribirlo para separar grupos.
+
+## Layout adaptable
+
+Apila las columnas cuando el contenido deje de caber. Mantén cerca etiqueta, control, ayuda y error. Permite que las acciones se envuelvan y que el texto crezca; cambiar de ancho no debe alterar el orden de lectura.
+
+La escala numérica de Tailwind usa una base de 4 px: `p-4` son 16 px. Para usar los valores del sistema por su nombre, escribe `p-base` o `gap-medium`.
+
+## Implementación
+
+```css
+.grupo {
+  display: grid;
+  gap: var(--avila-semantic-spacing-medium);
+  padding: var(--avila-semantic-spacing-base);
+}
+```
+
+En Tailwind: `grid gap-medium p-base`. La colección Primitive también contiene espacios negativos; no forman parte de esta escala semántica de separación. Úsalos solo si una implementación concreta lo necesita y revisa solapamiento, foco y recortes.
+
+Para definir el borde de una superficie consulta [Radius](?path=/docs/foundations-radius--docs); para distinguir planos consulta [Elevation](?path=/docs/foundations-elevation--docs).

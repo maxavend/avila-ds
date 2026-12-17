@@ -42,25 +42,26 @@ const SIZE_STYLES: Record<SearchInputSize, string> = {
   M: 'p-3',
 };
 
+// Canvas matches Subtle in light themes and separates the field from Surface/0 in dark.
 const CONTAINER_STATE_STYLES: Record<SearchInputState, string> = {
-  Default: 'bg-neutral-bg-subtle',
-  Hover: 'bg-neutral-bg-subtle ring-1 ring-inset ring-neutral-border-soft shadow-none',
-  Pressed: 'bg-neutral-bg-subtle border-secondary-border-default shadow-none',
-  Disabled: 'bg-neutral-bg-action-disabled',
+  Default: 'bg-neutral-background-canvas',
+  Hover: 'bg-neutral-background-canvas ring-1 ring-inset ring-neutral-border-soft shadow-none',
+  Pressed: 'bg-neutral-background-canvas border-primary-border-default shadow-none',
+  Disabled: 'bg-neutral-background-state-disabled',
 };
 
 const ICON_STATE_STYLES: Record<SearchInputState, string> = {
   Default: 'text-neutral-text-soft',
   Hover: 'text-neutral-text-headline',
   Pressed: 'text-neutral-text-default',
-  Disabled: 'text-neutral-text-action-disabled',
+  Disabled: 'text-neutral-text-state-disabled',
 };
 
 const TEXT_STATE_STYLES: Record<SearchInputState, string> = {
   Default: 'text-neutral-text-default',
   Hover: 'text-neutral-text-headline',
   Pressed: 'text-neutral-text-default',
-  Disabled: 'text-neutral-text-action-disabled',
+  Disabled: 'text-neutral-text-state-disabled',
 };
 
 /**
@@ -115,7 +116,7 @@ export const SearchInput = ({
     ? TEXT_STATE_STYLES.Disabled
     : (isFilled && !isPressed && !isHover ? 'text-neutral-text-headline' : TEXT_STATE_STYLES[finalState]);
   const placeholderColorClass = isDisabled
-    ? 'placeholder:text-neutral-text-action-disabled'
+    ? 'placeholder:text-neutral-text-state-disabled'
     : (isHover ? 'placeholder:text-neutral-text-headline' : 'placeholder:text-neutral-text-default');
   const placeholderText = isPressed && !isFilled ? '' : label;
 
@@ -156,11 +157,11 @@ export const SearchInput = ({
     >
       <div 
         className={cn(
-          'content-stretch flex gap-2 items-center overflow-clip w-full box-border border border-solid border-transparent rounded-input-default   ',
+          't-input content-stretch flex gap-2 items-center overflow-clip w-full box-border border border-solid border-transparent rounded-medium   ',
           SIZE_STYLES[size],
           CONTAINER_STATE_STYLES[finalState],
-          !isDisabled && finalState === 'Default' && '[&:hover:not(:focus-within)]:bg-neutral-bg-subtle [&:hover:not(:focus-within)]:ring-1 [&:hover:not(:focus-within)]:ring-inset [&:hover:not(:focus-within)]:ring-neutral-border-soft [&:hover:not(:focus-within)]:shadow-none focus-within:shadow-card-active-ring focus-within:bg-neutral-bg-subtle',
-          !isDisabled && isPressed && 'focus-within:border-secondary-border-default focus-within:shadow-card-active-ring',
+          !isDisabled && finalState === 'Default' && '[&:hover:not(:focus-within)]:bg-neutral-background-canvas [&:hover:not(:focus-within)]:ring-1 [&:hover:not(:focus-within)]:ring-inset [&:hover:not(:focus-within)]:ring-neutral-border-soft [&:hover:not(:focus-within)]:shadow-none focus-within:bg-neutral-background-canvas',
+          !isDisabled && isPressed && 'focus-within:border-primary-border-default',
           !isDisabled && 'active:shadow-none',
           !isDisabled && isHover && 'shadow-none'
         )}
@@ -182,7 +183,7 @@ export const SearchInput = ({
           {...props}
           type="text"
           className={cn(
-            'flex-1 min-w-0 bg-transparent border-none outline-none font-sans text-base leading-[20px] caret-secondary-border-default',
+            'flex-1 min-w-0 bg-transparent border-none outline-none font-sans text-body-base leading-[20px] caret-primary-border-default',
             textColorClass,
             placeholderColorClass
           )}
@@ -193,7 +194,7 @@ export const SearchInput = ({
             type="button"
             onMouseDown={(e) => e.preventDefault()}
             onClick={handleClear}
-            className="flex-none cursor-pointer text-neutral-text-soft hover:text-neutral-text-default  outline-none focus-visible:shadow-card-active-ring rounded-container-sm"
+            className="t-control-colors flex-none cursor-pointer text-neutral-text-soft hover:text-neutral-text-default  outline-none focus-visible:shadow-focus rounded-small"
             aria-label="Limpiar búsqueda"
           >
             <Icon name="X" size={20} />
@@ -205,7 +206,9 @@ export const SearchInput = ({
       {isDropdownMounted && renderedDropdownContent && (
           <div
             className={cn(
-              't-dropdown-surface absolute top-[calc(100%+8px)] left-0 right-0 w-full z-20',
+              transitionStatus !== 'starting' && !isDropdownClosing && 'is-open',
+              isDropdownClosing && 'is-closing',
+              't-dropdown t-dropdown-surface absolute top-[calc(100%+8px)] left-0 right-0 w-full z-20',
             )}
             data-origin="top-left"
             data-open={isDropdownOpen ? '' : undefined}

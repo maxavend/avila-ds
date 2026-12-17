@@ -1,0 +1,125 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Controls } from '../../../docs/NativeControls';
+import { DocHeader } from '../../../docs/DocHeader';
+import { DocTabs, DocPanel } from '../../../docs/DocTabs';
+import { DocTable } from '../../../docs/DocTable';
+import * as Stories from './BottomNavbar.stories';
+
+<Meta of={Stories} />
+
+<DocHeader category="Navegación" title="BottomNavbar" description="Una barra inferior para cambiar entre las secciones principales." figmaUrl="https://www.figma.com/design/RVWrmLTShZ3UuEg2nzmqrg/?node-id=19989-416" />
+
+<DocTabs>
+<DocPanel id="overview" label="Overview">
+
+## Uso
+
+Usa BottomNavbar para pocas secciones principales, con nombres cortos y el mismo orden en cada pantalla. Para cambiar de vista dentro de una página, considera Tabs.
+
+Cada elemento necesita un `id` único, una etiqueta y un icono. Conecta `onSelect` para cambiar el contenido o la ruta; seleccionar un elemento solo actualiza el indicador visual.
+
+### Nombres y espacio disponible
+
+Nombra destinos con sustantivos breves y reconocibles, como «Inicio», «Buscar» o «Cuenta». Evita alternar el nombre de un destino al seleccionarlo. Los iconos complementan esas etiquetas y no las sustituyen.
+
+La barra no adapta el conjunto de destinos a cada ancho ni crea un menú para los sobrantes. Comprueba el truncado de etiquetas, el área disponible y que la barra no oculte contenido, controles o mensajes al ubicarla en la pantalla.
+
+### Variantes y comportamiento
+
+<DocTable codeColumns={[1]}
+  label="Variantes y comportamiento de BottomNavbar"
+  columns={["Modo", "Propiedades", "Responsabilidad"]}
+  rows={[["Selección interna", "defaultActiveId; si se omite, comienza con el primer item.", "Conectar onSelect con el contenido requerido."], ["Selección controlada", "activeId y onSelect", "Actualizar activeId con un identificador de items."], ["Cambio de destinos", "items", "Conservar identificadores únicos y una selección válida."]]}
+/>
+
+## Ejemplos
+
+### Selección local
+
+Al pulsar un elemento se actualiza la selección interna.
+
+<Canvas of={Stories.Playground} />
+
+#### API & Props
+
+Usa `items` para definir destinos estables y `defaultActiveId` para la selección inicial. Si pruebas `activeId`, recuerda que debe actualizarse desde la aplicación: mientras sea fijo, los clics no cambian la selección visible.
+
+<Controls of={Stories.Playground} />
+
+### Selección inicial
+
+`defaultActiveId` permite iniciar en un destino concreto.
+
+<Canvas of={Stories.InitialSelection} />
+
+### Selección controlada
+
+La aplicación conserva el identificador y muestra el destino seleccionado como texto de apoyo. Este ejemplo demuestra el estado, sin añadir un enrutador ni paneles de pestañas.
+
+<Canvas of={Stories.Controlled} />
+
+## Anatomía
+
+- Contenedor exterior: permite ubicar y dimensionar la barra.
+- Superficie de la barra: agrupa los accesos.
+- Elemento: icono, etiqueta y estado seleccionado.
+- Indicador visual: sigue al elemento activo.
+
+</DocPanel>
+<DocPanel id="accessibility" label="Accessibility">
+
+## Accesibilidad
+
+La implementación usa `role="tablist"` y botones con `role="tab"` y `aria-selected`. Los botones admiten Tab, Enter y Espacio mediante comportamiento nativo, pero la barra no implementa el recorrido con flechas de un patrón de pestañas ni las relaciones con paneles.
+
+No asumas que expone enlaces de navegación o `aria-current`. Revisa estos límites antes de integrarla para cambios de ruta. Oculta los iconos decorativos con `aria-hidden="true"` y conserva etiquetas visibles.
+
+### Límites de integración
+
+Todos los botones permanecen en el recorrido de Tab. El componente no ofrece una prop para enlazar cada botón a un panel, deshabilitar un destino o reemplazarlo por un enlace. Tampoco define un indicador de foco visible específico en los botones; comprueba y resuelve su visibilidad en la integración antes de usar la barra en producción.
+
+El estado controlado permite sincronizar el destino visual, pero no modifica esos límites semánticos o de teclado.
+
+</DocPanel>
+<DocPanel id="implementation" label="Implementation">
+
+## Implementación
+
+Usa `defaultActiveId` para una selección interna inicial, o `activeId` junto con `onSelect` para un estado controlado. La barra no se fija automáticamente al borde de la pantalla ni cambia rutas por su cuenta.
+
+```tsx
+import { useState } from 'react';
+import { Home, UserRound } from 'lucide-react';
+import { BottomNavbar } from './src/components';
+
+export function Navegacion() {
+  const [activeId, setActiveId] = useState('inicio');
+  const items = [
+    { id: 'inicio', label: 'Inicio', icon: <Home aria-hidden="true" /> },
+    { id: 'cuenta', label: 'Cuenta', icon: <UserRound aria-hidden="true" /> },
+  ];
+  return (
+    <div>
+      <BottomNavbar items={items} activeId={activeId} onSelect={setActiveId} />
+      <p role="status">Destino seleccionado: {items.find(item => item.id === activeId)?.label}</p>
+    </div>
+  );
+}
+```
+
+El indicador persistente se desplaza con la selección, acompañado por el icono y su feedback de color. Las transiciones respetan la preferencia de movimiento reducido. Consulta [Motion](?path=/docs/foundations-motion--docs).
+
+</DocPanel>
+<DocPanel id="resources" label="Resources">
+
+## Relacionados
+
+- [Tabs](?path=/docs/components-navigation-tabs--docs): para vistas relacionadas con navegación por flechas.
+- [Breadcrumb](?path=/docs/components-navigation-breadcrumb--docs): para mostrar la posición en una jerarquía.
+
+## Referencia
+
+[Ver BottomNavbar en Figma](https://www.figma.com/design/RVWrmLTShZ3UuEg2nzmqrg/?node-id=19989-416).
+
+</DocPanel>
+</DocTabs>

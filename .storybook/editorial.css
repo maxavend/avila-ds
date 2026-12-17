@@ -1,0 +1,150 @@
+/* Estilos editoriales aislados de las demostraciones de componentes.
+   Toda la interfaz hereda el modo y la marca activos del documento. */
+#storybook-docs { background: var(--avila-semantic-color-neutral-background-surface-level-0); color: var(--avila-semantic-color-neutral-text-default); }
+#storybook-docs .sbdocs-wrapper {
+  width: 100%; max-width: 90rem; margin-inline: auto;
+  padding: 2rem clamp(1.25rem, 3vw, 3rem) 5rem;
+  gap: 2.5rem;
+  background: var(--avila-semantic-color-neutral-background-surface-level-0);
+}
+#storybook-docs .sbdocs-content { flex: 1; min-width: 0; max-width: none; }
+#storybook-docs .sbdocs-wrapper:has(.avila-doc-tabs) .sbdocs-toc--custom { display: none; }
+#storybook-docs :is(.sbdocs-content, .avila-doc-panel) > :is(h2, h3, h4) {
+  padding: 0; border: 0; font-weight: 500; text-wrap: balance; scroll-margin-top: 2rem; color: var(--avila-semantic-color-neutral-text-headline);
+}
+#storybook-docs :is(.sbdocs-content, .avila-doc-panel) > h2 {
+  margin: 3rem 0 1.5rem; font-size: 1.75rem; line-height: 1.35; letter-spacing: -.035em;
+}
+#storybook-docs :is(.sbdocs-content, .avila-doc-panel) > h3 {
+  margin: 2rem 0 1.25rem; font-size: 1.125rem; line-height: 1.45; letter-spacing: -.015em;
+}
+#storybook-docs :is(.sbdocs-content, .avila-doc-panel) > :is(p, ul, ol) {
+  max-width: none; margin: 0 0 1.25rem; font-size: .9375rem; line-height: 1.85; color: var(--avila-semantic-color-neutral-text-default);
+}
+#storybook-docs :is(.sbdocs-content, .avila-doc-panel) > :is(ul, ol) { padding-left: 1.25rem; }
+#storybook-docs :is(.sbdocs-content, .avila-doc-panel) > :is(ul, ol) > li {
+  padding-left: .375rem; margin: .625rem 0; font-size: inherit; line-height: inherit;
+}
+#storybook-docs :is(.sbdocs-content, .avila-doc-panel) > :is(p, ul, ol) code { white-space: normal; overflow-wrap: anywhere; }
+#storybook-docs .avila-doc-header { margin: 0 0 1.5rem; color: var(--avila-semantic-color-primary-text-strong); }
+.avila-doc-hero { padding: clamp(1.5rem, 4vw, 3rem); border-radius: 28px; background: var(--avila-semantic-color-primary-background-subtle); }
+.avila-doc-breadcrumb { display: flex; align-items: center; flex-wrap: wrap; gap: .625rem; font-size: .8125rem; color: var(--avila-semantic-color-primary-text-default); }
+#storybook-docs .avila-doc-header h1 {
+  margin: 1.5rem 0 1rem; font-family: Poppins, sans-serif; color: var(--avila-semantic-color-primary-text-strong);
+  font-size: clamp(2.25rem, 4.5vw, 4rem); font-weight: 400; letter-spacing: -.055em; line-height: 1.12; text-wrap: balance; overflow-wrap: anywhere;
+}
+#storybook-docs .avila-doc-header .avila-doc-intro { max-width: none; margin: 0; font-size: 1.0625rem; line-height: 1.75; color: var(--avila-semantic-color-primary-text-default); }
+.avila-doc-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; margin-top: 1.75rem; }
+.avila-doc-meta:empty { display: none; }
+.avila-doc-meta code { font-size: .75rem; color: var(--avila-semantic-color-neutral-text-default); padding: .5rem .75rem; background: var(--avila-semantic-color-primary-background-soft); border-radius: 8px; }
+.avila-doc-meta a { display: inline-flex; align-items: center; gap: .5rem; color: var(--avila-semantic-color-primary-text-default); border: 1px solid var(--avila-semantic-color-primary-border-default); border-radius: 999px; padding: .5rem 1rem; font-size: .8125rem; text-decoration: none; }
+.avila-doc-meta a:hover { background: var(--avila-semantic-color-primary-background-soft); }
+.avila-doc-meta a:focus-visible, .avila-doc-tablist button:focus-visible { outline: 3px solid var(--avila-semantic-color-primary-text-default); outline-offset: 4px; }
+.avila-doc-specimen { margin-top: .75rem; border-radius: 28px; background: var(--avila-semantic-color-neutral-background-canvas); overflow: hidden; }
+.avila-doc-tablist { display: flex; border-bottom: 1px solid var(--avila-semantic-color-neutral-border-subtle); overflow-x: auto; gap: .25rem; }
+.avila-doc-tablist button { position: relative; flex: 1; display: flex; align-items: center; justify-content: center; gap: .625rem; min-width: max-content; padding: 1.25rem 1rem; background: transparent; border: 0; color: var(--avila-semantic-color-neutral-text-default); font: inherit; font-size: .875rem; font-weight: 500; cursor: pointer; border-radius: 12px 12px 0 0; }
+.avila-doc-tablist button:hover { background: var(--avila-semantic-color-primary-background-subtle); }
+.avila-doc-tablist button[aria-selected="true"] { color: var(--avila-semantic-color-primary-text-default); }
+.avila-doc-tablist button[aria-selected="true"]::after { content: ''; position: absolute; height: 3px; border-radius: 3px 3px 0 0; background: var(--avila-semantic-color-primary-text-default); bottom: 0; left: 1.25rem; right: 1.25rem; }
+.avila-doc-tablist button:focus-visible { outline-offset: -4px; }
+/* Un panel corto no debe reducir el documento hasta forzar un cambio de scroll
+   mientras la barra de tabs está visible. El contenido largo crece libremente. */
+.avila-doc-panel { min-height: 100dvh; box-sizing: border-box; padding: .5rem 1rem 0; outline-offset: 4px; }
+.avila-doc-panel[hidden] { display: none; }
+#storybook-docs .avila-doc-panel > h2:first-child { margin-top: 2rem; }
+#storybook-docs .sbdocs-content .sbdocs-preview { margin: 1.5rem 0 2rem; border: 1px solid var(--avila-semantic-color-neutral-border-subtle); border-radius: 20px; box-shadow: none; }
+#storybook-docs .sbdocs-preview .docs-story { min-height: 11rem; box-sizing: border-box; }
+#storybook-docs .sbdocs-preview-actions { margin-top: -1.5rem; margin-bottom: 2.25rem; }
+#storybook-docs .sbdocs-toc--custom .toc-list-item { padding-block: .375rem; }
+.avila-doc-note { margin: 1.5rem 0; padding: 1.5rem; border-radius: 20px; background: var(--avila-semantic-color-primary-background-subtle); color: var(--avila-semantic-color-neutral-text-default); line-height: 1.75; }
+#storybook-docs .avila-doc-note > strong { display: block; font-size: .875rem; font-weight: 600; color: var(--avila-semantic-color-neutral-text-headline); }
+#storybook-docs .avila-doc-note > p { margin: .5rem 0 0; font-size: .875rem; line-height: 1.75; }
+.avila-doc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 1rem; margin: 1.5rem 0; }
+.avila-doc-card { padding: 1.5rem; border: 1px solid var(--avila-semantic-color-neutral-border-subtle); border-radius: 20px; background: var(--avila-semantic-color-neutral-background-canvas); }
+.avila-doc-card h3 { margin-top: 0; }
+.avila-doc-card p:last-child { margin-bottom: 0; }
+/* Slide-inspired editorial tables: open edges, quiet headings and hairlines. */
+#storybook-docs :is(.avila-doc-table-wrap, .foundation-scale-scroll) { margin: 1.5rem 0 2rem; overflow-x: auto; border: 0; border-radius: 0; }
+#storybook-docs :is(.avila-doc-table-wrap, .foundation-scale-scroll):focus-visible { outline: 2px solid var(--avila-semantic-color-primary-text-default); outline-offset: 4px; }
+#storybook-docs :is(.avila-doc-table, .foundation-scale-table, .foundation-type-table) { width: 100%; margin: 0; border-collapse: collapse; color: var(--avila-semantic-color-neutral-text-default); font-size: .875rem; line-height: 1.75; }
+#storybook-docs :is(.avila-doc-table, .foundation-scale-table, .foundation-type-table) tr { border: 0; background: transparent; }
+#storybook-docs :is(.avila-doc-table, .foundation-scale-table, .foundation-type-table) :is(th, td) { padding: 1.125rem 1.25rem; border: 0; border-bottom: 1px solid var(--avila-semantic-color-neutral-border-soft); text-align: left; vertical-align: middle; overflow-wrap: normal; word-break: normal; hyphens: none; background: var(--avila-semantic-color-neutral-background-surface-level-0); }
+#storybook-docs :is(.avila-doc-table, .foundation-scale-table, .foundation-type-table) thead th { padding-top: .75rem; padding-bottom: .875rem; color: var(--avila-semantic-color-neutral-text-default); font-weight: 400; }
+#storybook-docs :is(.avila-doc-table, .foundation-scale-table, .foundation-type-table) tbody th { color: var(--avila-semantic-color-neutral-text-headline); font-weight: 500; }
+#storybook-docs :is(.avila-doc-table, .foundation-scale-table, .foundation-type-table) :is(th, td):first-child { padding-left: 0; }
+#storybook-docs :is(.avila-doc-table, .foundation-scale-table, .foundation-type-table) :is(th, td):last-child { padding-right: 0; }
+#storybook-docs .avila-doc-table :is(th, td) { min-width: 9rem; }
+#storybook-docs .avila-doc-table a { color: var(--avila-semantic-color-primary-text-default); }
+#storybook-docs :is(.avila-doc-table, .foundation-scale-table, .foundation-type-table) code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .8125rem; font-weight: 400; }
+#storybook-docs .avila-doc-table code { padding: 0; border: 0; background: transparent; white-space: normal; }
+@media (max-width: 640px) {
+  #storybook-docs .sbdocs-wrapper { padding: 1rem .75rem 3rem; }
+  .avila-doc-hero, .avila-doc-specimen { border-radius: 20px; }
+  .avila-doc-panel { padding-inline: .5rem; }
+  .avila-doc-tablist button { padding: 1rem .875rem; font-size: .8125rem; }
+  .avila-doc-tablist button svg { display: none; }
+  #storybook-docs .sbdocs-preview .docs-story { min-height: 8rem; }
+}
+
+/* Catálogo visual: galerías por categoría, con enlaces a la documentación. */
+#storybook-docs .sbdocs-wrapper:has(.avila-catalog-page) .sbdocs-toc--custom { display: none; }
+.avila-catalog { color: var(--avila-semantic-color-neutral-text-headline); }
+.avila-catalog-tools { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+.avila-catalog-search { display: flex; align-items: center; gap: .75rem; width: min(100%, 28rem); padding: .75rem 1rem; border: 1px solid var(--avila-semantic-color-neutral-border-soft); border-radius: 10px; background: var(--avila-semantic-color-neutral-background-surface-level-0); color: var(--avila-semantic-color-neutral-text-default); }
+.avila-catalog-search:focus-within { outline: 2px solid var(--avila-semantic-color-primary-text-default); outline-offset: 2px; }
+.avila-catalog-search input { min-width: 0; width: 100%; border: 0; outline: 0; background: transparent; color: var(--avila-semantic-color-neutral-text-default); font: inherit; font-size: .875rem; }
+.avila-catalog-search input::placeholder { color: var(--avila-semantic-color-neutral-text-default); }
+.avila-catalog-search input::-webkit-search-cancel-button { display: none; }
+.avila-catalog-search button { border: 0; background: transparent; color: inherit; padding: 2px; cursor: pointer; display: grid; place-items: center; }
+.avila-catalog-count { font-size: .8125rem; color: var(--avila-semantic-color-neutral-text-default); white-space: nowrap; }
+.avila-catalog-filters { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0 3rem; }
+.avila-catalog-filters button, .avila-catalog-empty button { border: 1px solid var(--avila-semantic-color-neutral-border-subtle); background: var(--avila-semantic-color-neutral-background-surface-level-0); color: var(--avila-semantic-color-neutral-text-default); border-radius: 999px; padding: .5rem 1rem; font: inherit; font-size: .8125rem; cursor: pointer; }
+.avila-catalog-filters button[aria-pressed="true"] { background: var(--avila-semantic-color-primary-background-default); border-color: var(--avila-semantic-color-primary-border-default); color: var(--avila-semantic-color-neutral-text-contrast); }
+.avila-catalog-filters button:hover:not([aria-pressed="true"]), .avila-catalog-empty button:hover { background: var(--avila-semantic-color-primary-background-subtle); }
+.avila-catalog button:focus-visible, .avila-catalog-card:focus-visible { outline: 3px solid var(--avila-semantic-color-primary-text-default); outline-offset: 4px; }
+.avila-catalog-section { margin: 0 0 3.5rem; }
+.avila-catalog-section-heading { display: flex; align-items: center; gap: .75rem; }
+.avila-catalog-section-heading h2 { font-size: 1.625rem; font-weight: 500; line-height: 1.3; letter-spacing: -.035em; margin: 0; }
+.avila-catalog-section-heading > span { padding: .125rem .5rem; border-radius: 6px; background: var(--avila-semantic-color-primary-background-subtle); color: var(--avila-semantic-color-neutral-text-default); font-size: .75rem; }
+.avila-catalog-description { font-size: .875rem; line-height: 1.65; color: var(--avila-semantic-color-neutral-text-default); margin: .5rem 0 1.25rem; }
+.avila-catalog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.avila-catalog-card { display: flex; flex-direction: column; color: var(--avila-semantic-color-neutral-text-headline); border: 1px solid var(--avila-semantic-color-neutral-border-subtle); border-radius: 14px; text-decoration: none; overflow: hidden; background: var(--avila-semantic-color-neutral-background-surface-level-0); transition: border-color .15s, box-shadow .15s; }
+.avila-catalog-card:hover { color: var(--avila-semantic-color-neutral-text-headline); border-color: var(--avila-semantic-color-primary-border-soft); box-shadow: 0 4px 16px var(--avila-semantic-color-effect-shadow-soft); }
+.avila-catalog-preview { display: grid; place-items: center; min-height: 156px; background: var(--avila-primitive-color-neutral-50); border-bottom: 1px solid var(--avila-primitive-color-neutral-200); }
+.avila-catalog-preview > svg { display: block; width: min(85%, 240px); height: 124px; font-family: Poppins, sans-serif; }
+.avila-catalog-card-copy { padding: 1.25rem; }
+.avila-catalog-card-title { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+.avila-catalog-card-title h3 { font-size: 1rem; line-height: 1.5; font-weight: 500; margin: 0; }
+.avila-catalog-card-title svg { flex-shrink: 0; color: var(--avila-semantic-color-neutral-text-default); }
+.avila-catalog-card-copy p { margin: .625rem 0 0; color: var(--avila-semantic-color-neutral-text-default); font-size: .8125rem; line-height: 1.75; }
+.avila-catalog-empty { padding: 3rem 1.5rem; text-align: center; border-radius: 16px; background: var(--avila-semantic-color-neutral-background-canvas); }
+.avila-catalog-empty > svg { margin: 0 auto 1rem; }
+.avila-catalog-empty h2 { margin: 0; font-size: 1.25rem; font-weight: 500; }
+.avila-catalog-empty p { font-size: .875rem; color: var(--avila-semantic-color-neutral-text-default); }
+.avila-catalog-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+@media (max-width: 1000px) {
+  .avila-catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .avila-catalog-tools { align-items: start; flex-direction: column; gap: .75rem; }
+  .avila-catalog-search { box-sizing: border-box; width: 100%; }
+  .avila-catalog-grid { grid-template-columns: 1fr; }
+  .avila-catalog-filters { margin-bottom: 2rem; }
+}
+@media (prefers-reduced-motion: reduce) { .avila-catalog-card { transition: none; } }
+
+/* Las tarjetas de orientación son enlaces completos con jerarquía de lectura. */
+#storybook-docs a.avila-doc-card { display: block; color: var(--avila-semantic-color-neutral-text-headline); text-decoration: none; }
+#storybook-docs a.avila-doc-card:hover { border-color: var(--avila-semantic-color-primary-border-soft); background: var(--avila-semantic-color-primary-background-subtle); }
+#storybook-docs a.avila-doc-card:focus-visible { outline: 3px solid var(--avila-semantic-color-primary-text-default); outline-offset: 4px; }
+#storybook-docs a.avila-doc-card h3 { margin: 0 0 .75rem; font-size: 1.125rem; font-weight: 500; line-height: 1.45; }
+#storybook-docs a.avila-doc-card p { margin: 0; font-size: .875rem; line-height: 1.75; color: var(--avila-semantic-color-neutral-text-default); }
+
+/* Editorial links keep a consistent Medium weight in prose and related lists. */
+#storybook-docs .sbdocs-content a.sbdocs-a { font-weight: 500; color: var(--avila-semantic-color-primary-text-default); }
+
+#storybook-docs .foundation-type-preview span { color: var(--avila-semantic-color-neutral-text-headline); }
+
+/* Keep the stock props table; let the browser draw native single-select widgets. */
+.sb-native-controls select:not([multiple]) { appearance: auto !important; }
+.sb-native-controls span:has(> select:not([multiple])) > svg { display: none; }

@@ -1,0 +1,634 @@
+{
+  "$description": "Local semantic decisions requested for Avila, separate from the verified Figma snapshot. Overrides reference existing primitive palette colors only.",
+  "modes": {
+    "avila": {
+      "Color": {
+        "Primary": {
+          "Text": {
+            "Subtle": {
+              "$type": "color",
+              "$value": "{Color.Valle.500}",
+              "$description": "Requested 2026-10-27: lighten Text Subtle again to 500. For large or decorative text; use Default or Soft for body text. Pending Figma synchronization."
+            }
+          },
+          "Border": {
+            "Soft": {
+              "$type": "color",
+              "$value": "{Color.Valle.400}",
+              "$description": "Requested 2026-10-27: progressively lighter Primary borders, using the existing palette. Pending Figma synchronization."
+            },
+            "Subtle": {
+              "$type": "color",
+              "$value": "{Color.Valle.200}",
+              "$description": "Requested 2026-10-27: progressively lighter Primary borders, using the existing palette. Pending Figma synchronization."
+            }
+          }
+        }
+      }
+    },
+    "base": {
+      "Color": {
+        "Primary": {
+          "Text": {
+            "Subtle": {
+              "$type": "color",
+              "$value": "{Color.Blue.500}",
+              "$description": "Requested 2026-10-27: lighten Text Subtle again to 500. For large or decorative text; use Default or Soft for body text. Pending Figma synchronization."
+            }
+          },
+          "Border": {
+            "Soft": {
+              "$type": "color",
+              "$value": "{Color.Blue.400}",
+              "$description": "Requested 2026-10-27: progressively lighter Primary borders, using the existing palette. Pending Figma synchronization."
+            },
+            "Subtle": {
+              "$type": "color",
+              "$value": "{Color.Blue.200}",
+              "$description": "Requested 2026-10-27: progressively lighter Primary borders, using the existing palette. Pending Figma synchronization."
+            }
+          }
+        },
+        "Neutral": {
+          "Background": {
+            "Default": {
+              "$type": "color",
+              "$value": "{Color.Slate.700}",
+              "$description": "Requested on 2026-10-27: Base neutral roles use Slate at the same numeric stop. White, Black and transparent aliases remain unchanged. Pending Figma synchronization."
+            },
+            "State": {
+              "Hover": {
+                "$type": "color",
+                "$value": "{Color.Slate.800}",
+                "$description": "Requested on 2026-10-27: Base neutral roles use Slate at the same numeric stop. White, Black and transparent aliases remain unchanged. Pending Figma synchronization."
+              },
+              "Pressed": {
+                "$type": "color",
+                "$value": "{Color.Slate.900}",
+                "$description": "Requested on 2026-10-27: Base neutral roles use Slate at the same numeric stop. White, Black and transparent aliases remain unchanged. Pending Figma synchronization."
+              },
+              "Disabled": {
+                "$type": "color",
+                "$value": "{Color.Slate.300}",
+                "$description": "Requested on 2026-10-27: Base neutral roles use Slate at the same numeric stop. White, Black and transparent aliases remain unchanged. Pending Figma synchronization."
+              }
+            },
+            "Canvas": {
+              "$type": "color",
+              "$value": "{Color.Slate.100}",
+              "$description": "Requested on 2026-10-27: Base neutral roles use Slate at the same numeric stop. White, Black and transparent aliases remain unchanged. Pending Figma synchronization."
+            },
+            "Strong": {
+              "$type": "color",
+              "$value": "{Color.Slate.900}",
+              "$description": "Requested on 2026-10-27: Base neutral roles use Slate at the same numeric stop. White, Black and transparent aliases remain unchanged. Pending Figma synchronization."
+            },
+            "Soft": {
+              "$type": "color",
+              "$value": "{Color.Slate.200}",
+              "$description": "Requested on 2026-10-27: Base neutral roles use Slate at the same numeric stop. White, Black and transparent aliases remain unchanged. Pending Figma synchronization."
+            },
+            "Subtle": {
+              "$type": "color",
+              "$value": "{Color.Slate.100}",
+              "$description": "Requested on 2026-10-27: Base neutral roles use Slate at the same numeric stop. White, Black and transparent aliases remain unchanged. Pending Figma synchronization."
+            }
+          },
+          "Text": {
+            "Default": {
+              "$type": "color",
+              "$value": "{Color.Slate.600}",
+              "$description": "Requested on 2026-10-27: Base neutral roles use Slate at the same numeric stop. White, Black and transparent aliases remain unchanged. Pending Figma synchronization."
+            },
+            "State": {
+              "Disabled": {
+                "$type": "color",
+                "$value": "{Color.Slate.400}",
+                "$description": "Requested on 2026-10-27: Base neutral roles use Slate at the same numeric stop. White, Black and transparent aliases remain unchanged. Pending Figma synchronization."
+              }
+            },
+            "Headline": {
+              "$type": "color",
+              "$value": "{Color.Slate.900}",
+              "$description": "Requested on 2026-10-27: Base neutral roles use Slate at the same numeric stop. White, Black and transparent aliases remain unchanged. Pending Figma synchronization."
+            },
+            "Soft": {
+              "$type": "color",
+              "$value": "{Color.Slate.600}",
+              "$description": "Requested on 2026-10-27: Base neutral roles use Slate at the same numeric stop. White, Black and transparent aliases remain unchanged. Pending Figma synchronization."
+            },
+            "Subtle": {
+              "$type": "color",
+              "$value": "{Color.Slate.600}",
+              "$description": "Requested on 2026-10-27: Base neutral roles use Slate at the same numeric stop. White, Black and transparent aliases remain unchanged. Pending Figma synchronization."
+            }
+          },
+          "Border": {
+            "Default": {
+              "$type": "color",
+              "$value": "{Color.Slate.600}",
+              "$description": "Requested on 2026-10-27: Base neutral roles use Slate at the same numeric stop. White, Black and transparent aliases remain unchanged. Pending Figma synchronization."
+            },
+            "State": {
+              "Disabled": {
+                "$type": "color",
+                "$value": "{Color.Slate.400}",
+                "$description": "Requested on 2026-10-27: Base neutral roles use Slate at the same numeric stop. White, Black and transparent aliases remain unchanged. Pending Figma synchronization."
+              }
+            },
+            "Strong": {
+              "$type": "color",
+              "$value": "{Color.Slate.900}",
+              "$description": "Requested on 2026-10-27: Base neutral roles use Slate at the same numeric stop. White, Black and transparent aliases remain unchanged. Pending Figma synchronization."
+            },
+            "Soft": {
+              "$type": "color",
+              "$value": "{Color.Slate.300}",
+              "$description": "Requested on 2026-10-27: Base neutral roles use Slate at the same numeric stop. White, Black and transparent aliases remain unchanged. Pending Figma synchronization."
+            },
+            "Subtle": {
+              "$type": "color",
+              "$value": "{Color.Slate.100}",
+              "$description": "Requested on 2026-10-27: Base neutral roles use Slate at the same numeric stop. White, Black and transparent aliases remain unchanged. Pending Figma synchronization."
+            }
+          }
+        }
+      }
+    },
+    "base-dark": {
+      "Color": {
+        "Neutral": {
+          "Background": {
+            "Default": {
+              "$type": "color",
+              "$value": "{Color.Slate.200}",
+              "$description": "Requested 2026-10-27: pastel fills in dark mode. Filled roles move to the 300/200/100 stops and the text on them (Text/Contrast) turns dark; the Tooltip becomes a light frosted surface. Pending Figma synchronization."
+            },
+            "State": {
+              "Hover": {
+                "$type": "color",
+                "$value": "{Color.Slate.100}",
+                "$description": "Requested 2026-10-27: pastel fills in dark mode. Filled roles move to the 300/200/100 stops and the text on them (Text/Contrast) turns dark; the Tooltip becomes a light frosted surface. Pending Figma synchronization."
+              },
+              "Pressed": {
+                "$type": "color",
+                "$value": "{Color.Slate.50}",
+                "$description": "Requested 2026-10-27: pastel fills in dark mode. Filled roles move to the 300/200/100 stops and the text on them (Text/Contrast) turns dark; the Tooltip becomes a light frosted surface. Pending Figma synchronization."
+              },
+              "Disabled": {
+                "$type": "color",
+                "$value": "{Color.Slate.700}",
+                "$description": "Requested on 2026-10-27: Base neutral roles use Slate at the same numeric stop. White, Black and transparent aliases remain unchanged. Pending Figma synchronization."
+              }
+            },
+            "Canvas": {
+              "$type": "color",
+              "$value": "{Color.Slate.900}",
+              "$description": "Requested on 2026-10-27: Base neutral roles use Slate at the same numeric stop. White, Black and transparent aliases remain unchanged. Pending Figma synchronization."
+            },
+            "Surface": {
+              "Level 0": {
+                "$type": "color",
+                "$value": "{Color.Slate.800}",
+                "$description": "Requested on 2026-10-27: Base neutral roles use Slate at the same numeric stop. White, Black and transparent aliases remain unchanged. Pending Figma synchronization."
+              },
+              "Level 1": {
+                "$type": "color",
+                "$value": "{Color.Slate.700}",
+                "$description": "Requested on 2026-10-27: Base neutral roles use Slate at the same numeric stop. White, Black and transparent aliases remain unchanged. Pending Figma synchronization."
+              }
+            },
+            "Strong": {
+              "$type": "color",
+              "$value": "{Color.Slate.900}",
+              "$description": "Requested on 2026-10-27: Base neutral roles use Slate at the same numeric stop. White, Black and transparent aliases remain unchanged. Pending Figma synchronization."
+            },
+            "Soft": {
+              "$type": "color",
+              "$value": "{Color.Slate.700}",
+              "$description": "Requested on 2026-10-27: Base neutral roles use Slate at the same numeric stop. White, Black and transparent aliases remain unchanged. Pending Figma synchronization."
+            },
+            "Subtle": {
+              "$type": "color",
+              "$value": "{Color.Slate.800}",
+              "$description": "Requested on 2026-10-27: Base neutral roles use Slate at the same numeric stop. White, Black and transparent aliases remain unchanged. Pending Figma synchronization."
+            },
+            "Opacity": {
+              "Strong": {
+                "$type": "color",
+                "$value": "{Color.Transparent.White.900}",
+                "$description": "Requested 2026-10-27: pastel fills in dark mode. Filled roles move to the 300/200/100 stops and the text on them (Text/Contrast) turns dark; the Tooltip becomes a light frosted surface. Pending Figma synchronization."
+              }
+            }
+          },
+          "Text": {
+            "Default": {
+              "$type": "color",
+              "$value": "{Color.Slate.200}",
+              "$description": "Requested on 2026-10-27: Base neutral roles use Slate at the same numeric stop. White, Black and transparent aliases remain unchanged. Pending Figma synchronization."
+            },
+            "State": {
+              "Disabled": {
+                "$type": "color",
+                "$value": "{Color.Slate.500}",
+                "$description": "Requested on 2026-10-27: Base neutral roles use Slate at the same numeric stop. White, Black and transparent aliases remain unchanged. Pending Figma synchronization."
+              }
+            },
+            "Headline": {
+              "$type": "color",
+              "$value": "{Color.Slate.50}",
+              "$description": "Requested on 2026-10-27: Base neutral roles use Slate at the same numeric stop. White, Black and transparent aliases remain unchanged. Pending Figma synchronization."
+            },
+            "Soft": {
+              "$type": "color",
+              "$value": "{Color.Slate.300}",
+              "$description": "Requested on 2026-10-27: Base neutral roles use Slate at the same numeric stop. White, Black and transparent aliases remain unchanged. Pending Figma synchronization."
+            },
+            "Subtle": {
+              "$type": "color",
+              "$value": "{Color.Slate.300}",
+              "$description": "Requested on 2026-10-27: Base neutral roles use Slate at the same numeric stop. White, Black and transparent aliases remain unchanged. Pending Figma synchronization."
+            },
+            "Contrast": {
+              "$type": "color",
+              "$value": "{Color.Slate.900}",
+              "$description": "Requested 2026-10-27: pastel fills in dark mode. Filled roles move to the 300/200/100 stops and the text on them (Text/Contrast) turns dark; the Tooltip becomes a light frosted surface. Pending Figma synchronization."
+            }
+          },
+          "Border": {
+            "Default": {
+              "$type": "color",
+              "$value": "{Color.Slate.400}",
+              "$description": "Requested on 2026-10-27: Base neutral roles use Slate at the same numeric stop. White, Black and transparent aliases remain unchanged. Pending Figma synchronization."
+            },
+            "State": {
+              "Disabled": {
+                "$type": "color",
+                "$value": "{Color.Slate.600}",
+                "$description": "Requested on 2026-10-27: Base neutral roles use Slate at the same numeric stop. White, Black and transparent aliases remain unchanged. Pending Figma synchronization."
+              }
+            },
+            "Strong": {
+              "$type": "color",
+              "$value": "{Color.Slate.300}",
+              "$description": "Requested on 2026-10-27: Base neutral roles use Slate at the same numeric stop. White, Black and transparent aliases remain unchanged. Pending Figma synchronization."
+            },
+            "Soft": {
+              "$type": "color",
+              "$value": "{Color.Slate.600}",
+              "$description": "Requested on 2026-10-27: Base neutral roles use Slate at the same numeric stop. White, Black and transparent aliases remain unchanged. Pending Figma synchronization."
+            },
+            "Subtle": {
+              "$type": "color",
+              "$value": "{Color.Slate.700}",
+              "$description": "Requested on 2026-10-27: Base neutral roles use Slate at the same numeric stop. White, Black and transparent aliases remain unchanged. Pending Figma synchronization."
+            }
+          }
+        },
+        "Primary": {
+          "Background": {
+            "Default": {
+              "$type": "color",
+              "$value": "{Color.Blue.300}",
+              "$description": "Requested 2026-10-27: pastel fills in dark mode. Filled roles move to the 300/200/100 stops and the text on them (Text/Contrast) turns dark; the Tooltip becomes a light frosted surface. Pending Figma synchronization."
+            },
+            "State": {
+              "Hover": {
+                "$type": "color",
+                "$value": "{Color.Blue.200}",
+                "$description": "Requested 2026-10-27: pastel fills in dark mode. Filled roles move to the 300/200/100 stops and the text on them (Text/Contrast) turns dark; the Tooltip becomes a light frosted surface. Pending Figma synchronization."
+              },
+              "Pressed": {
+                "$type": "color",
+                "$value": "{Color.Blue.100}",
+                "$description": "Requested 2026-10-27: pastel fills in dark mode. Filled roles move to the 300/200/100 stops and the text on them (Text/Contrast) turns dark; the Tooltip becomes a light frosted surface. Pending Figma synchronization."
+              }
+            },
+            "Strong": {
+              "$type": "color",
+              "$value": "{Color.Blue.200}",
+              "$description": "Requested 2026-10-27: pastel fills in dark mode. Filled roles move to the 300/200/100 stops and the text on them (Text/Contrast) turns dark; the Tooltip becomes a light frosted surface. Pending Figma synchronization."
+            }
+          }
+        },
+        "Info": {
+          "Background": {
+            "Default": {
+              "$type": "color",
+              "$value": "{Color.Blue.300}",
+              "$description": "Requested 2026-10-27: pastel fills in dark mode. Filled roles move to the 300/200/100 stops and the text on them (Text/Contrast) turns dark; the Tooltip becomes a light frosted surface. Pending Figma synchronization."
+            },
+            "State": {
+              "Hover": {
+                "$type": "color",
+                "$value": "{Color.Blue.200}",
+                "$description": "Requested 2026-10-27: pastel fills in dark mode. Filled roles move to the 300/200/100 stops and the text on them (Text/Contrast) turns dark; the Tooltip becomes a light frosted surface. Pending Figma synchronization."
+              },
+              "Pressed": {
+                "$type": "color",
+                "$value": "{Color.Blue.100}",
+                "$description": "Requested 2026-10-27: pastel fills in dark mode. Filled roles move to the 300/200/100 stops and the text on them (Text/Contrast) turns dark; the Tooltip becomes a light frosted surface. Pending Figma synchronization."
+              }
+            }
+          }
+        },
+        "Success": {
+          "Background": {
+            "Default": {
+              "$type": "color",
+              "$value": "{Color.Green.300}",
+              "$description": "Requested 2026-10-27: pastel fills in dark mode. Filled roles move to the 300/200/100 stops and the text on them (Text/Contrast) turns dark; the Tooltip becomes a light frosted surface. Pending Figma synchronization."
+            },
+            "State": {
+              "Hover": {
+                "$type": "color",
+                "$value": "{Color.Green.200}",
+                "$description": "Requested 2026-10-27: pastel fills in dark mode. Filled roles move to the 300/200/100 stops and the text on them (Text/Contrast) turns dark; the Tooltip becomes a light frosted surface. Pending Figma synchronization."
+              },
+              "Pressed": {
+                "$type": "color",
+                "$value": "{Color.Green.100}",
+                "$description": "Requested 2026-10-27: pastel fills in dark mode. Filled roles move to the 300/200/100 stops and the text on them (Text/Contrast) turns dark; the Tooltip becomes a light frosted surface. Pending Figma synchronization."
+              }
+            }
+          }
+        },
+        "Warning": {
+          "Background": {
+            "Default": {
+              "$type": "color",
+              "$value": "{Color.Yellow.300}",
+              "$description": "Requested 2026-10-27: pastel fills in dark mode. Filled roles move to the 300/200/100 stops and the text on them (Text/Contrast) turns dark; the Tooltip becomes a light frosted surface. Pending Figma synchronization."
+            },
+            "State": {
+              "Hover": {
+                "$type": "color",
+                "$value": "{Color.Yellow.200}",
+                "$description": "Requested 2026-10-27: pastel fills in dark mode. Filled roles move to the 300/200/100 stops and the text on them (Text/Contrast) turns dark; the Tooltip becomes a light frosted surface. Pending Figma synchronization."
+              },
+              "Pressed": {
+                "$type": "color",
+                "$value": "{Color.Yellow.100}",
+                "$description": "Requested 2026-10-27: pastel fills in dark mode. Filled roles move to the 300/200/100 stops and the text on them (Text/Contrast) turns dark; the Tooltip becomes a light frosted surface. Pending Figma synchronization."
+              }
+            }
+          }
+        },
+        "Caution": {
+          "Background": {
+            "Default": {
+              "$type": "color",
+              "$value": "{Color.Orange.300}",
+              "$description": "Requested 2026-10-27: pastel fills in dark mode. Filled roles move to the 300/200/100 stops and the text on them (Text/Contrast) turns dark; the Tooltip becomes a light frosted surface. Pending Figma synchronization."
+            },
+            "State": {
+              "Hover": {
+                "$type": "color",
+                "$value": "{Color.Orange.200}",
+                "$description": "Requested 2026-10-27: pastel fills in dark mode. Filled roles move to the 300/200/100 stops and the text on them (Text/Contrast) turns dark; the Tooltip becomes a light frosted surface. Pending Figma synchronization."
+              },
+              "Pressed": {
+                "$type": "color",
+                "$value": "{Color.Orange.100}",
+                "$description": "Requested 2026-10-27: pastel fills in dark mode. Filled roles move to the 300/200/100 stops and the text on them (Text/Contrast) turns dark; the Tooltip becomes a light frosted surface. Pending Figma synchronization."
+              }
+            }
+          }
+        },
+        "Danger": {
+          "Background": {
+            "Default": {
+              "$type": "color",
+              "$value": "{Color.Red.300}",
+              "$description": "Requested 2026-10-27: pastel fills in dark mode. Filled roles move to the 300/200/100 stops and the text on them (Text/Contrast) turns dark; the Tooltip becomes a light frosted surface. Pending Figma synchronization."
+            },
+            "State": {
+              "Hover": {
+                "$type": "color",
+                "$value": "{Color.Red.200}",
+                "$description": "Requested 2026-10-27: pastel fills in dark mode. Filled roles move to the 300/200/100 stops and the text on them (Text/Contrast) turns dark; the Tooltip becomes a light frosted surface. Pending Figma synchronization."
+              },
+              "Pressed": {
+                "$type": "color",
+                "$value": "{Color.Red.100}",
+                "$description": "Requested 2026-10-27: pastel fills in dark mode. Filled roles move to the 300/200/100 stops and the text on them (Text/Contrast) turns dark; the Tooltip becomes a light frosted surface. Pending Figma synchronization."
+              }
+            }
+          }
+        },
+        "Accent": {
+          "Background": {
+            "Default": {
+              "$type": "color",
+              "$value": "{Color.Purple.300}",
+              "$description": "Requested 2026-10-27: pastel fills in dark mode. Filled roles move to the 300/200/100 stops and the text on them (Text/Contrast) turns dark; the Tooltip becomes a light frosted surface. Pending Figma synchronization."
+            },
+            "State": {
+              "Hover": {
+                "$type": "color",
+                "$value": "{Color.Purple.200}",
+                "$description": "Requested 2026-10-27: pastel fills in dark mode. Filled roles move to the 300/200/100 stops and the text on them (Text/Contrast) turns dark; the Tooltip becomes a light frosted surface. Pending Figma synchronization."
+              },
+              "Pressed": {
+                "$type": "color",
+                "$value": "{Color.Purple.100}",
+                "$description": "Requested 2026-10-27: pastel fills in dark mode. Filled roles move to the 300/200/100 stops and the text on them (Text/Contrast) turns dark; the Tooltip becomes a light frosted surface. Pending Figma synchronization."
+              }
+            }
+          }
+        }
+      }
+    },
+    "avila-dark": {
+      "Color": {
+        "Primary": {
+          "Background": {
+            "Default": {
+              "$type": "color",
+              "$value": "{Color.Valle.300}",
+              "$description": "Requested 2026-10-27: pastel fills in dark mode. Filled roles move to the 300/200/100 stops and the text on them (Text/Contrast) turns dark; the Tooltip becomes a light frosted surface. Pending Figma synchronization."
+            },
+            "State": {
+              "Hover": {
+                "$type": "color",
+                "$value": "{Color.Valle.200}",
+                "$description": "Requested 2026-10-27: pastel fills in dark mode. Filled roles move to the 300/200/100 stops and the text on them (Text/Contrast) turns dark; the Tooltip becomes a light frosted surface. Pending Figma synchronization."
+              },
+              "Pressed": {
+                "$type": "color",
+                "$value": "{Color.Valle.100}",
+                "$description": "Requested 2026-10-27: pastel fills in dark mode. Filled roles move to the 300/200/100 stops and the text on them (Text/Contrast) turns dark; the Tooltip becomes a light frosted surface. Pending Figma synchronization."
+              }
+            },
+            "Strong": {
+              "$type": "color",
+              "$value": "{Color.Valle.200}",
+              "$description": "Requested 2026-10-27: pastel fills in dark mode. Filled roles move to the 300/200/100 stops and the text on them (Text/Contrast) turns dark; the Tooltip becomes a light frosted surface. Pending Figma synchronization."
+            }
+          }
+        },
+        "Info": {
+          "Background": {
+            "Default": {
+              "$type": "color",
+              "$value": "{Color.Blue.300}",
+              "$description": "Requested 2026-10-27: pastel fills in dark mode. Filled roles move to the 300/200/100 stops and the text on them (Text/Contrast) turns dark; the Tooltip becomes a light frosted surface. Pending Figma synchronization."
+            },
+            "State": {
+              "Hover": {
+                "$type": "color",
+                "$value": "{Color.Blue.200}",
+                "$description": "Requested 2026-10-27: pastel fills in dark mode. Filled roles move to the 300/200/100 stops and the text on them (Text/Contrast) turns dark; the Tooltip becomes a light frosted surface. Pending Figma synchronization."
+              },
+              "Pressed": {
+                "$type": "color",
+                "$value": "{Color.Blue.100}",
+                "$description": "Requested 2026-10-27: pastel fills in dark mode. Filled roles move to the 300/200/100 stops and the text on them (Text/Contrast) turns dark; the Tooltip becomes a light frosted surface. Pending Figma synchronization."
+              }
+            }
+          }
+        },
+        "Success": {
+          "Background": {
+            "Default": {
+              "$type": "color",
+              "$value": "{Color.Green.300}",
+              "$description": "Requested 2026-10-27: pastel fills in dark mode. Filled roles move to the 300/200/100 stops and the text on them (Text/Contrast) turns dark; the Tooltip becomes a light frosted surface. Pending Figma synchronization."
+            },
+            "State": {
+              "Hover": {
+                "$type": "color",
+                "$value": "{Color.Green.200}",
+                "$description": "Requested 2026-10-27: pastel fills in dark mode. Filled roles move to the 300/200/100 stops and the text on them (Text/Contrast) turns dark; the Tooltip becomes a light frosted surface. Pending Figma synchronization."
+              },
+              "Pressed": {
+                "$type": "color",
+                "$value": "{Color.Green.100}",
+                "$description": "Requested 2026-10-27: pastel fills in dark mode. Filled roles move to the 300/200/100 stops and the text on them (Text/Contrast) turns dark; the Tooltip becomes a light frosted surface. Pending Figma synchronization."
+              }
+            }
+          }
+        },
+        "Warning": {
+          "Background": {
+            "Default": {
+              "$type": "color",
+              "$value": "{Color.Yellow.300}",
+              "$description": "Requested 2026-10-27: pastel fills in dark mode. Filled roles move to the 300/200/100 stops and the text on them (Text/Contrast) turns dark; the Tooltip becomes a light frosted surface. Pending Figma synchronization."
+            },
+            "State": {
+              "Hover": {
+                "$type": "color",
+                "$value": "{Color.Yellow.200}",
+                "$description": "Requested 2026-10-27: pastel fills in dark mode. Filled roles move to the 300/200/100 stops and the text on them (Text/Contrast) turns dark; the Tooltip becomes a light frosted surface. Pending Figma synchronization."
+              },
+              "Pressed": {
+                "$type": "color",
+                "$value": "{Color.Yellow.100}",
+                "$description": "Requested 2026-10-27: pastel fills in dark mode. Filled roles move to the 300/200/100 stops and the text on them (Text/Contrast) turns dark; the Tooltip becomes a light frosted surface. Pending Figma synchronization."
+              }
+            }
+          }
+        },
+        "Caution": {
+          "Background": {
+            "Default": {
+              "$type": "color",
+              "$value": "{Color.Orange.300}",
+              "$description": "Requested 2026-10-27: pastel fills in dark mode. Filled roles move to the 300/200/100 stops and the text on them (Text/Contrast) turns dark; the Tooltip becomes a light frosted surface. Pending Figma synchronization."
+            },
+            "State": {
+              "Hover": {
+                "$type": "color",
+                "$value": "{Color.Orange.200}",
+                "$description": "Requested 2026-10-27: pastel fills in dark mode. Filled roles move to the 300/200/100 stops and the text on them (Text/Contrast) turns dark; the Tooltip becomes a light frosted surface. Pending Figma synchronization."
+              },
+              "Pressed": {
+                "$type": "color",
+                "$value": "{Color.Orange.100}",
+                "$description": "Requested 2026-10-27: pastel fills in dark mode. Filled roles move to the 300/200/100 stops and the text on them (Text/Contrast) turns dark; the Tooltip becomes a light frosted surface. Pending Figma synchronization."
+              }
+            }
+          }
+        },
+        "Danger": {
+          "Background": {
+            "Default": {
+              "$type": "color",
+              "$value": "{Color.Red.300}",
+              "$description": "Requested 2026-10-27: pastel fills in dark mode. Filled roles move to the 300/200/100 stops and the text on them (Text/Contrast) turns dark; the Tooltip becomes a light frosted surface. Pending Figma synchronization."
+            },
+            "State": {
+              "Hover": {
+                "$type": "color",
+                "$value": "{Color.Red.200}",
+                "$description": "Requested 2026-10-27: pastel fills in dark mode. Filled roles move to the 300/200/100 stops and the text on them (Text/Contrast) turns dark; the Tooltip becomes a light frosted surface. Pending Figma synchronization."
+              },
+              "Pressed": {
+                "$type": "color",
+                "$value": "{Color.Red.100}",
+                "$description": "Requested 2026-10-27: pastel fills in dark mode. Filled roles move to the 300/200/100 stops and the text on them (Text/Contrast) turns dark; the Tooltip becomes a light frosted surface. Pending Figma synchronization."
+              }
+            }
+          }
+        },
+        "Accent": {
+          "Background": {
+            "Default": {
+              "$type": "color",
+              "$value": "{Color.Purple.300}",
+              "$description": "Requested 2026-10-27: pastel fills in dark mode. Filled roles move to the 300/200/100 stops and the text on them (Text/Contrast) turns dark; the Tooltip becomes a light frosted surface. Pending Figma synchronization."
+            },
+            "State": {
+              "Hover": {
+                "$type": "color",
+                "$value": "{Color.Purple.200}",
+                "$description": "Requested 2026-10-27: pastel fills in dark mode. Filled roles move to the 300/200/100 stops and the text on them (Text/Contrast) turns dark; the Tooltip becomes a light frosted surface. Pending Figma synchronization."
+              },
+              "Pressed": {
+                "$type": "color",
+                "$value": "{Color.Purple.100}",
+                "$description": "Requested 2026-10-27: pastel fills in dark mode. Filled roles move to the 300/200/100 stops and the text on them (Text/Contrast) turns dark; the Tooltip becomes a light frosted surface. Pending Figma synchronization."
+              }
+            }
+          }
+        },
+        "Neutral": {
+          "Background": {
+            "Default": {
+              "$type": "color",
+              "$value": "{Color.Neutral.200}",
+              "$description": "Requested 2026-10-27: pastel fills in dark mode. Filled roles move to the 300/200/100 stops and the text on them (Text/Contrast) turns dark; the Tooltip becomes a light frosted surface. Pending Figma synchronization."
+            },
+            "State": {
+              "Hover": {
+                "$type": "color",
+                "$value": "{Color.Neutral.100}",
+                "$description": "Requested 2026-10-27: pastel fills in dark mode. Filled roles move to the 300/200/100 stops and the text on them (Text/Contrast) turns dark; the Tooltip becomes a light frosted surface. Pending Figma synchronization."
+              },
+              "Pressed": {
+                "$type": "color",
+                "$value": "{Color.Neutral.50}",
+                "$description": "Requested 2026-10-27: pastel fills in dark mode. Filled roles move to the 300/200/100 stops and the text on them (Text/Contrast) turns dark; the Tooltip becomes a light frosted surface. Pending Figma synchronization."
+              }
+            },
+            "Opacity": {
+              "Strong": {
+                "$type": "color",
+                "$value": "{Color.Transparent.White.900}",
+                "$description": "Requested 2026-10-27: pastel fills in dark mode. Filled roles move to the 300/200/100 stops and the text on them (Text/Contrast) turns dark; the Tooltip becomes a light frosted surface. Pending Figma synchronization."
+              }
+            }
+          },
+          "Text": {
+            "Contrast": {
+              "$type": "color",
+              "$value": "{Color.Neutral.900}",
+              "$description": "Requested 2026-10-27: pastel fills in dark mode. Filled roles move to the 300/200/100 stops and the text on them (Text/Contrast) turns dark; the Tooltip becomes a light frosted surface. Pending Figma synchronization."
+            }
+          }
+        }
+      }
+    }
+  }
+}

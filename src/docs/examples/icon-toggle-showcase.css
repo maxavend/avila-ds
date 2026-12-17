@@ -1,0 +1,32 @@
+.toggle-demo {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--avila-semantic-spacing-base);
+  padding: var(--avila-semantic-spacing-large);
+  border-radius: var(--avila-semantic-radius-large);
+  background: var(--avila-semantic-color-neutral-background-canvas);
+  font-family: var(--avila-semantic-typography-family-default);
+}
+.toggle-demo-card {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  justify-items: center;
+  gap: var(--avila-semantic-spacing-large);
+  padding: var(--avila-semantic-spacing-large);
+  border-radius: var(--avila-semantic-radius-base);
+  background: var(--avila-semantic-color-neutral-background-surface-level-0);
+  text-align: center;
+}
+.toggle-demo-card[data-active='true'] { background: var(--avila-semantic-color-primary-background-subtle); }
+.toggle-demo-action { display: grid; place-items: center; min-height: 72px; }
+.toggle-demo-copy strong { color: var(--avila-semantic-color-neutral-text-headline); font: var(--avila-text-body-base-medium); }
+.toggle-demo-copy p { margin: var(--avila-semantic-spacing-small) 0 0; color: var(--avila-semantic-color-neutral-text-default); font: var(--avila-text-body-small-regular); line-height: 1.65; }
+.toggle-demo-state { display: block; width: 100%; padding-top: var(--avila-semantic-spacing-base); border-top: 1px solid var(--avila-semantic-color-neutral-border-subtle); color: var(--avila-semantic-color-neutral-text-soft); font: var(--avila-text-body-caption-regular); }
+.toggle-demo-card[data-active='true'] .toggle-demo-state { color: var(--avila-semantic-color-primary-text-default); font-weight: var(--avila-semantic-typography-weight-medium); }
+@media (max-width: 640px) {
+  .toggle-demo { grid-template-columns: 1fr; padding: var(--avila-semantic-spacing-base); }
+  .toggle-demo-card { grid-template-columns: auto 1fr; grid-template-rows: auto auto; justify-items: start; column-gap: var(--avila-semantic-spacing-base); row-gap: var(--avila-semantic-spacing-small); text-align: left; }
+  .toggle-demo-action { grid-row: 1 / 3; }
+  .toggle-demo-copy { min-width: 0; }
+  .toggle-demo-state { padding-top: 0; border-top: 0; }
+}

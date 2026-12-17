@@ -1,4 +1,4 @@
-import { Check, Minus } from 'lucide-react';
+import { Minus } from 'lucide-react';
 import { cn } from '../../../../lib/utils';
 
 /** Estado visual. Los valores 'Hover' y 'Pressed' quedan obsoletos: se retiran en 4.0; usa los selectores CSS `hover:`/`active:`. */
@@ -23,54 +23,63 @@ export const CheckboxAtom = ({ isActive, isIndeterminate, state = 'Default', cla
     <div className={cn(
       // Fixed Box Geometry (20x20px, 4px rounding)
       // border-box ensures size includes border, preventing layout shifts
-      "t-checkbox-atom size-5 rounded flex items-center justify-center shrink-0 box-border",
+      "t-check t-checkbox-atom size-5 rounded-extra-small flex items-center justify-center shrink-0 box-border",
       "border border-solid   ",
       
       // UNCHECKED
       !isChecked && [
         "bg-transparent border-neutral-border-default",
-        state === 'Hover' && "border-secondary-bg-action-hover"
+        state === 'Hover' && "border-primary-background-state-hover"
       ],
       
       // CHECKED / INDETERMINATE
       isChecked && [
-        "bg-secondary-bg-default border-transparent",
-        state === 'Hover' && "bg-secondary-bg-action-hover",
+        "bg-primary-background-default border-transparent",
+        state === 'Hover' && "bg-primary-background-state-hover",
         // Active state token assumed from system
-        "active:bg-secondary-bg-action-pressed" 
+        "active:bg-primary-background-state-pressed"
       ],
       
       // DISABLED OVERRIDES
       isDisabled && [
-        "bg-neutral-bg-action-disabled border-transparent text-neutral-text-action-disabled cursor-not-allowed",
-        "group-hover/checkbox:bg-neutral-bg-action-disabled"
+        "bg-neutral-background-state-disabled border-transparent text-neutral-text-state-disabled cursor-not-allowed",
+        "group-hover/checkbox:bg-neutral-background-state-disabled"
       ],
       // Keyboard focus only
-      "peer-focus-visible:shadow-card-active-ring",
+      "peer-focus-visible:shadow-focus",
       
       className
     )}
       data-checked={isActive || undefined}
+      aria-hidden="true"
       data-indeterminate={isIndeterminate || undefined}
       data-disabled={isDisabled || undefined}
     >
-      <Check
-        size={16}
+      <svg
+        width={16}
+        height={16}
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
         strokeWidth={3}
+        strokeLinecap="round"
+        strokeLinejoin="round"
         aria-hidden="true"
         className={cn(
           "t-checkbox-mark t-checkbox-mark-check shrink-0",
-          isDisabled ? "text-neutral-text-action-disabled" : "text-neutral-text-contrast",
-          !isChecked && "t-checkbox-mark-ghost text-neutral-border-default",
+          isDisabled ? "text-neutral-text-state-disabled" : "text-neutral-text-contrast",
         )}
-      />
+      >
+        {/* Normalized length makes the library draw independent of icon size. */}
+        <path d="m20 6-11 11-5-5" pathLength={1} style={{ '--check-len': 1 } as import('react').CSSProperties} />
+      </svg>
       <Minus
         size={16}
         strokeWidth={3}
         aria-hidden="true"
         className={cn(
           "t-checkbox-mark t-checkbox-mark-indeterminate shrink-0",
-          isDisabled ? "text-neutral-text-action-disabled" : "text-neutral-text-contrast",
+          isDisabled ? "text-neutral-text-state-disabled" : "text-neutral-text-contrast",
         )}
       />
     </div>

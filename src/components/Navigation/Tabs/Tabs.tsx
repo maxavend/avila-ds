@@ -255,7 +255,7 @@ export const Tabs = ({
             className={cn(
               't-tabs-indicator pointer-events-none',
               TABS_INDICATOR_STYLES,
-              variant === 'Primary' ? 'bg-primary-border-default' : 'bg-secondary-border-default',
+              variant === 'Primary' ? 'bg-primary-border-default' : 'bg-primary-border-default',
             )}
             style={{
               width: `${indicator.width}px`,

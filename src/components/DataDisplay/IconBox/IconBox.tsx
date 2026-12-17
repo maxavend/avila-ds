@@ -17,14 +17,14 @@ export interface IconBoxProps extends React.ComponentPropsWithRef<'div'> {
 }
 
 const COLOR_STYLES: Record<IconBoxColor, string> = {
-  Neutral: "bg-neutral-bg-soft text-neutral-text-headline",
-  Primary: "bg-primary-bg-soft text-primary-text-default",
-  Secondary: "bg-secondary-bg-soft text-secondary-text-default",
-  Accent: "bg-accent-bg-soft text-accent-text-default",
-  Info: "bg-info-bg-soft text-info-text-default",
-  Success: "bg-success-bg-soft text-success-text-default",
-  Warning: "bg-warning-bg-soft text-warning-text-default",
-  Error: "bg-danger-bg-soft text-danger-text-default",
+  Neutral: "bg-neutral-background-soft text-neutral-text-headline",
+  Primary: "bg-primary-background-soft text-primary-text-default",
+  Secondary: "bg-info-background-soft text-info-text-default",
+  Accent: "bg-accent-background-soft text-accent-text-default",
+  Info: "bg-info-background-soft text-info-text-default",
+  Success: "bg-success-background-soft text-success-text-default",
+  Warning: "bg-warning-background-soft text-warning-text-default",
+  Error: "bg-danger-background-soft text-danger-text-default",
 };
 
 interface Geometry {
@@ -35,19 +35,19 @@ interface Geometry {
 
 const GEOMETRY_CONFIG: Record<string, Geometry> = {
   // Body Variants (Figma 40001319:9029)
-  'Body-S': { padding: "p-[3px]", iconSize: "[&_svg]:size-2", radius: "rounded-container-sm" }, // Total: 14px
-  'Body-M': { padding: "p-[3px]", iconSize: "[&_svg]:size-[10px]", radius: "rounded-container-sm" }, // Total: 16px
-  'Body-L': { padding: "p-[4px]", iconSize: "[&_svg]:size-3", radius: "rounded-container-sm" }, // Total: 20px
+  'Body-S': { padding: "p-[3px]", iconSize: "[&_svg]:size-2", radius: "rounded-small" }, // Total: 14px
+  'Body-M': { padding: "p-[3px]", iconSize: "[&_svg]:size-[10px]", radius: "rounded-small" }, // Total: 16px
+  'Body-L': { padding: "p-[4px]", iconSize: "[&_svg]:size-3", radius: "rounded-small" }, // Total: 20px
   
   // Headline Variants (Figma 40001319:9029)
-  'Headline-S': { padding: "p-[5px]", iconSize: "[&_svg]:size-4", radius: "rounded-container-sm" }, // Total: 26px
-  'Headline-M': { padding: "p-[5px]", iconSize: "[&_svg]:size-[18px]", radius: "rounded-container-sm" }, // Total: 28px
-  'Headline-L': { padding: "p-[5px]", iconSize: "[&_svg]:size-[18px]", radius: "rounded-container-sm" }, // Fallback as Figma L is missing for Headline
+  'Headline-S': { padding: "p-[5px]", iconSize: "[&_svg]:size-4", radius: "rounded-small" }, // Total: 26px
+  'Headline-M': { padding: "p-[5px]", iconSize: "[&_svg]:size-[18px]", radius: "rounded-small" }, // Total: 28px
+  'Headline-L': { padding: "p-[5px]", iconSize: "[&_svg]:size-[18px]", radius: "rounded-small" }, // Fallback as Figma L is missing for Headline
   
   // Component Variants (Figma 40001319:9029)
-  'Component-S': { padding: "p-2", iconSize: "[&_svg]:size-4", radius: "rounded-container-sm" }, // Total: 32px
-  'Component-M': { padding: "p-2.5", iconSize: "[&_svg]:size-6", radius: "rounded-container-md" }, // Total: 44px
-  'Component-L': { padding: "p-3", iconSize: "[&_svg]:size-7", radius: "rounded-container-md" }, // Total: 52px
+  'Component-S': { padding: "p-2", iconSize: "[&_svg]:size-4", radius: "rounded-small" }, // Total: 32px
+  'Component-M': { padding: "p-2.5", iconSize: "[&_svg]:size-6", radius: "rounded-base" }, // Total: 44px
+  'Component-L': { padding: "p-3", iconSize: "[&_svg]:size-7", radius: "rounded-base" }, // Total: 52px
 };
 
 /**
@@ -69,11 +69,11 @@ export const IconBox = React.memo(({
   return (
     <div
       className={cn(
-        "inline-flex items-center justify-center shrink-0 overflow-hidden",
+        "t-data-colors inline-flex items-center justify-center shrink-0 overflow-hidden",
         COLOR_STYLES[color],
         geometry.padding,
         geometry.iconSize,
-        shape === 'Circle' ? 'rounded-container-full' : geometry.radius,
+        shape === 'Circle' ? 'rounded-full' : geometry.radius,
         className
       )}
       {...props}

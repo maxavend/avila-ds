@@ -31,14 +31,14 @@ export const Image = React.memo(({
   ...props
 }: ImageProps & { ref?: React.Ref<HTMLDivElement> }) => {
   const SIZE_STYLES: Record<ImageSize, string> = {
-    'XS': 'size-[22px] rounded-container-sm',
-    'S': 'size-[26px] rounded-container-sm',
-    'M': 'size-[32px] rounded-container-md',
-    'L': 'size-[42px] rounded-container-base',
-    'XL': 'size-[52px] rounded-container-base',
-    '2XL': 'size-[72px] rounded-container-lg',
-    '3XL': 'size-[104px] rounded-container-lg',
-    '4XL': 'size-[148px] rounded-container-lg',
+    'XS': 'size-[22px] rounded-small',
+    'S': 'size-[26px] rounded-small',
+    'M': 'size-[32px] rounded-base',
+    'L': 'size-[42px] rounded-large',
+    'XL': 'size-[52px] rounded-large',
+    '2XL': 'size-[72px] rounded-large',
+    '3XL': 'size-[104px] rounded-large',
+    '4XL': 'size-[148px] rounded-large',
   };
 
   const ICON_SIZES: Record<ImageSize, number> = {
@@ -80,7 +80,7 @@ export const Image = React.memo(({
         )}
         imageProps={imageProps}
         placeholder={(
-          <div className="flex items-center justify-center w-full h-full bg-neutral-bg-soft text-neutral-text-default opacity-disabled">
+          <div className="flex items-center justify-center w-full h-full bg-neutral-background-soft text-neutral-text-default opacity-disabled">
             <ImageIcon size={ICON_SIZES[size]} strokeWidth={1.5} aria-hidden="true" />
           </div>
         )}

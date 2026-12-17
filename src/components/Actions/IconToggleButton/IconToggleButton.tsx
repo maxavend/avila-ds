@@ -27,9 +27,9 @@ export interface IconToggleButtonProps extends React.ButtonHTMLAttributes<HTMLBu
 // ============================================================================
 
 const SIZE_STYLES: Record<string, string> = {
-  L: 'p-4 rounded-container-base',
-  M: 'p-3 rounded-container-md',
-  S: 'p-2 rounded-container-sm',
+  L: 'p-4 rounded-large',
+  M: 'p-3 rounded-base',
+  S: 'p-2 rounded-small',
 };
 
 const ICON_SIZES: Record<string, number> = {
@@ -81,33 +81,33 @@ export const IconToggleButton = React.memo(({
   const getVariantClasses = () => {
     if (disabled) {
       if (variant === 'Outline' && !isActive) {
-        return 'bg-transparent border border-neutral-border-action-disabled cursor-not-allowed';
+        return 'bg-transparent border border-neutral-border-state-disabled cursor-not-allowed';
       }
-      return 'bg-neutral-bg-soft cursor-not-allowed border-none';
+      return 'bg-neutral-background-soft cursor-not-allowed border-none';
     }
 
     if (isActive) {
       if (variant === 'Primary') {
-        return 'bg-primary-bg-default hover:bg-primary-bg-action-hover border-none';
+        return 'bg-primary-background-default hover:bg-primary-background-state-hover border-none';
       }
       if (variant === 'Secondary') {
-        return 'bg-secondary-bg-soft hover:bg-secondary-bg-action-soft-hover border-none';
+        return 'bg-primary-background-soft hover:bg-primary-background-subtle border-none';
       }
-      return 'bg-secondary-bg-default hover:bg-secondary-bg-action-hover border-none';
+      return 'bg-primary-background-default hover:bg-primary-background-state-hover border-none';
     }
 
     if (variant === 'Outline') {
-      return 'bg-transparent border border-neutral-border-soft hover:border-secondary-border-default';
+      return 'bg-transparent border border-neutral-border-soft hover:border-primary-border-default';
     }
-    return 'bg-neutral-bg-subtle hover:bg-neutral-bg-soft border-none';
+    return 'bg-neutral-background-subtle hover:bg-neutral-background-soft border-none';
   };
 
   const getIconColorClass = () => {
-    if (disabled) return 'text-neutral-text-action-disabled';
+    if (disabled) return 'text-neutral-text-state-disabled';
 
     if (isActive) {
       if (variant === 'Primary') return 'text-neutral-text-contrast';
-      if (variant === 'Secondary') return 'text-secondary-text-default';
+      if (variant === 'Secondary') return 'text-primary-text-default';
       return 'text-neutral-text-contrast';
     }
 

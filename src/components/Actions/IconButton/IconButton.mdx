@@ -1,0 +1,119 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Controls } from '../../../docs/NativeControls';
+import { DocHeader } from '../../../docs/DocHeader';
+import { DocTable } from '../../../docs/DocTable';
+import { DocTabs, DocPanel } from '../../../docs/DocTabs';
+import * as Stories from './IconButton.stories';
+
+<Meta of={Stories} />
+
+<DocHeader category="Acciones" title="IconButton" description="Un botón sin texto visible para acciones que se reconocen por su icono, como buscar o cerrar." figmaUrl="https://www.figma.com/design/RVWrmLTShZ3UuEg2nzmqrg/?node-id=19989-413" />
+
+<DocTabs>
+<DocPanel id="overview" label="Overview">
+
+## Uso
+
+Usa IconButton para buscar, cerrar u otra acción que se entienda con un icono. Si cuesta reconocerla, usa Button con una etiqueta visible. Para activar o desactivar una opción, usa IconToggleButton.
+
+### Elige el énfasis
+
+<DocTable
+  label="Variantes de IconButton"
+  columns={['Variante', 'Cuándo elegirla']}
+  rows={[
+    [<code>Primary</code>, 'Acción con el mayor énfasis del contexto.'],
+    [<code>Secondary</code>, 'Acción de apoyo con fondo del color principal.'],
+    [<code>Tertiary</code>, 'Acción discreta sobre una superficie sin fondo propio en reposo.'],
+    [<code>Subtle</code>, 'Acción con fondo neutro suave para delimitar su superficie.'],
+    [<code>Neutral</code>, 'Acción con relleno neutro de mayor contraste.'],
+    [<code>Shadowed</code>, 'Acción que necesita separarse visualmente de la superficie con sombra.'],
+    [<code>Danger</code>, 'Acción destructiva, explicada en el contexto.'],
+  ]}
+/>
+
+Un tooltip puede complementar el significado, pero el botón necesita su propio nombre accesible.
+
+## Ejemplos
+
+### Prueba las variantes
+
+Usa los controles para cambiar variante, tamaño e icono. Mantén un mismo nivel de énfasis para acciones equivalentes.
+
+<Canvas of={Stories.Playground} />
+
+#### API & Props
+
+Ajusta las props y prueba el resultado.
+
+<Controls of={Stories.Playground} />
+
+### Variantes
+
+Compara las superficies sin cambiar el significado del icono.
+
+<Canvas of={Stories.Variants} />
+
+### En carga
+
+La carga muestra un indicador, establece aria-busy y deshabilita el botón.
+
+<Canvas of={Stories.Loading} />
+
+### Deshabilitado
+
+Acompaña el control con una explicación visible cuando sea necesaria.
+
+<Canvas of={Stories.Disabled} />
+
+## Anatomía
+
+- **Superficie interactiva:** botón con el tratamiento de la variante elegida.
+- **Icono:** identifica la acción.
+- **Indicador de carga:** sustituye al icono mientras `loading` está activo.
+
+</DocPanel>
+<DocPanel id="accessibility" label="Accessibility">
+
+## Accesibilidad
+
+La prop `aria-label` es obligatoria. Describe la acción, por ejemplo «Buscar», en lugar de la forma «Lupa». El botón nativo admite activación con teclado y muestra foco visible.
+
+Usa `Tab` y `Mayús + Tab` para recorrer los controles habilitados; `Enter` o `Espacio` ejecutan la acción del botón enfocado.
+
+El estado deshabilitado no recibe foco. Comunica el progreso o el resultado en la interfaz; `loading` por sí solo no describe qué operación se está realizando.
+
+</DocPanel>
+<DocPanel id="implementation" label="Implementation">
+
+## Implementación
+
+Admite tamaños `L`, `M` y `S` y atributos nativos de `button`. Especifica `type="button"` para acciones que no envían formularios.
+
+La aplicación controla `loading` al iniciar y finalizar la operación. El componente no espera automáticamente las promesas devueltas por `onClick`. Mantén una etiqueta accesible que explique la operación durante la carga y publica el resultado fuera del botón cuando finalice.
+
+```tsx
+import { IconButton } from './src/components';
+
+export function Buscar({ onSearch }: { onSearch: () => void }) {
+  return <IconButton type="button" icon="Search" aria-label="Buscar" onClick={onSearch} />;
+}
+```
+
+El feedback de color, sombra y presión usa la escala compartida de movimiento. Las transiciones respetan la preferencia de movimiento reducido. Consulta [Motion](?path=/docs/foundations-motion--docs).
+
+</DocPanel>
+<DocPanel id="resources" label="Resources">
+
+## Relacionados
+
+- [Button](?path=/docs/components-actions-button--docs): para una acción con etiqueta visible.
+- [ActionIcon](?path=/docs/components-actions-actionicon--docs): para acciones con menor énfasis visual.
+- [IconToggleButton](?path=/docs/components-actions-icontogglebutton--docs): para alternar una opción.
+
+## Referencia
+
+[Ver IconButton en Figma](https://www.figma.com/design/RVWrmLTShZ3UuEg2nzmqrg/?node-id=19989-413).
+
+</DocPanel>
+</DocTabs>

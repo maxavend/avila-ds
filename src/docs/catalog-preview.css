@@ -1,0 +1,15 @@
+/* The scene shares the active DS theme; the link remains the only control. */
+.avila-catalog .avila-catalog-preview {
+  min-height: 196px;
+  overflow: hidden;
+  background: var(--avila-semantic-color-neutral-background-canvas);
+  border-bottom-color: var(--avila-semantic-color-neutral-border-subtle);
+}
+.avila-catalog .avila-catalog-preview > .catalog-art {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  aspect-ratio: 5 / 3;
+  font-family: var(--avila-semantic-typography-family-default);
+}

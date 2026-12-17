@@ -1,0 +1,138 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Controls } from '../../../docs/NativeControls';
+import { DocHeader } from '../../../docs/DocHeader';
+import { DocTabs, DocPanel } from '../../../docs/DocTabs';
+import * as ButtonStories from './Button.stories';
+
+<Meta of={ButtonStories} />
+
+<DocHeader category="Acciones" title="Button" description="Un botón para guardar, enviar, eliminar o ejecutar otra acción." figmaUrl="https://www.figma.com/design/RVWrmLTShZ3UuEg2nzmqrg/?node-id=19989-412" />
+
+<DocTabs>
+<DocPanel id="overview" label="Overview">
+
+## Uso
+
+Usa Button para ejecutar una acción, como guardar o enviar. Si necesitas ir a otra página o sección, usa un enlace.
+
+### Elige una acción principal
+
+Reserva **Primary** para la acción más importante del grupo. Si todas destacan, cuesta decidir por dónde seguir.
+
+Usa **Secondary** o **Tertiary** para acciones de apoyo, como cancelar o consultar más detalles. Usa **Destructive** para identificar una acción destructiva, como eliminar un proyecto.
+
+### Escribe etiquetas específicas
+
+Empieza la etiqueta con un verbo: «Guardar cambios» o «Eliminar proyecto». En una confirmación, repite la acción en el botón; un «Sí» obliga a releer la pregunta.
+
+## Ejemplos
+
+### Prueba las variantes
+
+Cambia la etiqueta, el tamaño y la variante en los controles.
+
+<Canvas of={ButtonStories.Playground} />
+
+#### API & Props
+
+Ajusta las props y prueba el resultado.
+
+<Controls of={ButtonStories.Playground} />
+
+### Primary
+
+Para la acción principal del contexto.
+
+<Canvas of={ButtonStories.Primary} />
+
+### Secondary
+
+Para una acción de apoyo junto a la principal.
+
+<Canvas of={ButtonStories.Secondary} />
+
+### Tertiary
+
+Para una acción de menor énfasis. Si el destino es otra página, usa un enlace.
+
+<Canvas of={ButtonStories.Tertiary} />
+
+### Destructive
+
+Para una acción que elimina o modifica contenido de forma destructiva. Explica sus consecuencias antes de ejecutarla cuando sea necesario.
+
+<Canvas of={ButtonStories.Destructive} />
+
+### En carga
+
+Usa `loading` durante una operación asíncrona. El botón conserva la etiqueta, muestra un indicador y bloquea la interacción. La aplicación debe activar y desactivar este estado.
+
+<Canvas of={ButtonStories.Loading} />
+
+### Deshabilitado
+
+Un botón deshabilitado no puede recibir foco ni explicar por su cuenta por qué no está disponible. Cuando sea posible, mantén la acción disponible y muestra instrucciones o errores de validación que ayuden a continuar.
+
+<Canvas of={ButtonStories.Disabled} />
+
+## Anatomía
+
+- **Área del botón:** superficie interactiva que recibe el foco y activa la acción.
+- **Etiqueta:** texto que describe el resultado de la acción.
+- **Iconos opcionales:** pueden aparecer antes o después de la etiqueta. Úsalos cuando aporten información reconocible.
+- **Indicador de carga:** reemplaza el icono derecho, o se añade si no existe, mientras `loading` está activo.
+
+</DocPanel>
+<DocPanel id="accessibility" label="Accessibility">
+
+## Accesibilidad
+
+Button utiliza un elemento `button` nativo con foco visible. Usa `Tab` y `Mayús + Tab` para recorrer los controles habilitados; `Enter` o `Espacio` ejecutan la acción del botón enfocado. Agrega una etiqueta que describa la acción; si el contenido no da un nombre accesible suficiente, define uno mediante ARIA.
+
+Mantén el nombre accesible alineado con la etiqueta visible. Si añades un icono, la acción debe seguir siendo comprensible a partir del texto.
+
+El estado de carga establece `aria-busy` y deshabilita el botón. No dependas solo de un tooltip para explicar por qué una acción deshabilitada no está disponible.
+
+</DocPanel>
+<DocPanel id="implementation" label="Implementation">
+
+## Implementación
+
+Dentro de un formulario, indica `type="submit"` para enviar o `type="button"` para ejecutar otra acción. El componente no define un `type` predeterminado.
+
+Los tamaños disponibles son `L`, `M` y `S`, con alturas nominales de 52, 44 y 32 px. Mantén el mismo tamaño para acciones equivalentes del mismo grupo. Si omites `label`, el botón muestra sus `children`. Los valores `Hover` y `Pressed` de `state` son descriptivos y están obsoletos; no fuerzan la apariencia. Los estilos de interacción dependen de la interacción real.
+
+La carga se activa con `loading` o `state="Loading"`; basta con que una de ellas esté activa. La aplicación debe actualizarla cuando finalice la operación, incluso si hay un error.
+
+```tsx
+import { Button } from './src/components';
+
+export function Guardar({ onSave }: { onSave: () => void }) {
+  return (
+    <Button
+      type="button"
+      label="Guardar cambios"
+      variant="Primary"
+      onClick={onSave}
+    />
+  );
+}
+```
+
+Los cambios de color, sombra y presión usan la escala compartida de movimiento. El foco y el bloqueo durante la carga son inmediatos. Las transiciones respetan la preferencia de movimiento reducido. Consulta [Motion](?path=/docs/foundations-motion--docs).
+
+</DocPanel>
+<DocPanel id="resources" label="Resources">
+
+## Relacionados
+
+- [IconButton](?path=/docs/components-actions-iconbutton--docs): para una acción representada por un icono sin etiqueta visible.
+- [ToggleButton](?path=/docs/components-actions-togglebutton--docs): para una acción que alterna entre dos estados.
+- [Spinner](?path=/docs/components-feedback-spinner--docs): para un proceso de carga fuera de un botón.
+
+## Referencia
+
+[Ver Button en Figma](https://www.figma.com/design/RVWrmLTShZ3UuEg2nzmqrg/?node-id=19989-412).
+
+</DocPanel>
+</DocTabs>

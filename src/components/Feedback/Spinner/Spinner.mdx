@@ -1,0 +1,112 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Controls } from '../../../docs/NativeControls';
+import { DocHeader } from '../../../docs/DocHeader';
+import { DocTabs, DocPanel } from '../../../docs/DocTabs';
+import * as Stories from './Spinner.stories';
+
+<Meta of={Stories} />
+
+<DocHeader category="Feedback" title="Spinner" description="Un indicador para mostrar que una operación sigue en curso." figmaUrl="https://www.figma.com/design/RVWrmLTShZ3UuEg2nzmqrg/?node-id=19989-421" />
+
+<DocTabs>
+<DocPanel id="overview" label="Overview">
+
+## Uso
+
+Usa Spinner mientras esperas una operación cuya duración no conoces. Acompáñalo con texto, como «Cargando proyectos…». Si conoces el porcentaje de avance, usa un indicador que lo muestre.
+
+Para una acción que ya usa Button, utiliza su prop `loading` en lugar de añadir otro indicador. No mantengas el spinner activo tras un error: muestra el resultado y una forma de continuar.
+
+## Ejemplos
+
+### Prueba las variantes
+
+Usa los controles para ajustar tamaño y color. El indicador permanece activo mientras se muestre el componente.
+
+<Canvas of={Stories.Playground} />
+
+#### API & Props
+
+Ajusta las props y prueba el resultado.
+
+<Controls of={Stories.Playground} />
+
+### Tamaños
+
+Usa una escala compacta junto al texto y una mayor en áreas de carga más amplias. El tamaño no expresa cuánto progreso se ha completado.
+
+<Canvas of={Stories.Sizes} />
+
+### Colores
+
+Elige el color según la superficie. `White` necesita un fondo que permita distinguirlo.
+
+<Canvas of={Stories.Colors} />
+
+### Con contexto visible
+
+El texto explica el proceso y el icono se marca como decorativo para evitar anuncios duplicados.
+
+<Canvas of={Stories.WithLabel} />
+
+### Ciclo de carga
+
+Inicia una simulación local: el indicador se monta durante el proceso y se retira al aparecer el resultado. La demostración no hace peticiones de red.
+
+<Canvas of={Stories.LoadingCycle} />
+
+## Anatomía
+
+- **Indicador gráfico:** icono de carga con animación.
+- **Contexto opcional:** texto visible que añade la aplicación.
+
+</DocPanel>
+<DocPanel id="accessibility" label="Accessibility">
+
+## Accesibilidad
+
+El indicador expone `role="status"`. Define una etiqueta que identifique el proceso, por ejemplo `aria-label="Cargando resultados"`. Si necesitas controlar explícitamente la exposición del SVG, utiliza `aria-hidden={false}` para un indicador aislado y `aria-hidden="true"` cuando sea decorativo.
+
+Si el proceso ya tiene un mensaje de estado visible, utiliza el spinner como decorativo con `aria-hidden="true"` y anuncia el texto desde el contenedor. El componente no establece `aria-busy` en la región que está cargando. Si lo necesitas, configura ese atributo en el contenedor de contenido y retíralo al finalizar. El spinner no recibe foco ni requiere interacción por teclado.
+
+</DocPanel>
+<DocPanel id="implementation" label="Implementation">
+
+## Implementación
+
+Los tamaños son `XL` (40 px), `L` (32 px), `M` (24 px) y `S` (16 px). Los colores son `Primary`, `Secondary`, `Neutral` y `White`; selecciona una opción que se distinga de la superficie. `Primary` y `Secondary` utilizan actualmente el mismo token de color.
+
+La animación se realiza con CSS y utiliza un ciclo de 800 ms por defecto. Puedes configurar su duración con la variable `--motion-duration-spin`, por ejemplo `1.2s`. Con la preferencia de movimiento reducido, el indicador se mantiene estático; el texto debe seguir explicando el proceso.
+
+La aplicación controla cuándo montar y retirar el indicador. El componente no mide progreso ni gestiona peticiones o tiempos de espera; reemplázalo por el contenido o el mensaje de error cuando termine el proceso.
+
+```tsx
+import { Spinner } from './src/components';
+
+export function CargandoResultados() {
+  return (
+    <div role="status">
+      <Spinner size="S" aria-hidden="true" />
+      <span>Cargando resultados…</span>
+    </div>
+  );
+}
+```
+
+Spinner conserva la rotación y su contexto textual; la preferencia de movimiento reducido detiene la animación. Las transiciones respetan la preferencia de movimiento reducido. Consulta [Motion](?path=/docs/foundations-motion--docs).
+
+</DocPanel>
+<DocPanel id="resources" label="Resources">
+
+## Relacionados
+
+- [Button](?path=/docs/components-actions-button--docs): para una acción con carga integrada.
+- [IconButton](?path=/docs/components-actions-iconbutton--docs): para una acción con icono y carga.
+- [Toast](?path=/docs/components-feedback-toast--docs): para comunicar el resultado de una operación.
+
+## Referencia
+
+[Ver Spinner en Figma](https://www.figma.com/design/RVWrmLTShZ3UuEg2nzmqrg/?node-id=19989-421).
+
+</DocPanel>
+</DocTabs>

@@ -39,6 +39,9 @@ export const useDropdownPresence = (isOpen: boolean): DropdownPresence => {
         };
       }
 
+      // Commit the pre-open style before releasing it. A single rAF alone may
+      // run before the first paint of a newly mounted surface.
+      if (surfaceRef.current) void surfaceRef.current.offsetWidth;
       const frameId = window.requestAnimationFrame(() => {
         if (!cancelled) setTransitionStatus(undefined);
       });

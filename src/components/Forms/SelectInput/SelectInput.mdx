@@ -1,0 +1,148 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Controls } from '../../../docs/NativeControls';
+import { DocTable } from '../../../docs/DocTable';
+import { DocHeader } from '../../../docs/DocHeader';
+import { DocTabs, DocPanel } from '../../../docs/DocTabs';
+import * as Stories from './SelectInput.stories';
+
+<Meta of={Stories} />
+
+<DocHeader category="Formularios" title="SelectInput" description="Un selector para elegir una opción de una lista desplegable." figmaUrl="https://www.figma.com/design/RVWrmLTShZ3UuEg2nzmqrg/?node-id=19989-1797" />
+
+<DocTabs>
+<DocPanel id="overview" label="Overview">
+
+## Uso
+
+Usa SelectInput para elegir una opción sin mantener toda la lista visible. Si son pocas y conviene compararlas, usa Radiobutton. Para escribir una búsqueda libre, usa SearchInput.
+
+Para una lista corta, deja `searchable` desactivado: la persona abre la lista y elige directamente. Actívalo cuando escribir ayude a encontrar una opción. La etiqueta visible describe la elección; `selectedValue` identifica la opción por su ID, incluso cuando dos etiquetas coinciden.
+
+## Ejemplos
+
+### Playground
+
+Abre el campo, escribe para filtrar y elige un país.
+
+<Canvas of={Stories.Playground} />
+
+#### API & Props
+
+Ajusta las props y prueba el resultado.
+
+<Controls of={Stories.Playground} />
+
+### Simple Select
+
+Cuatro temas se comparan directamente, sin un campo de búsqueda adicional.
+
+<Canvas of={Stories.Simple} />
+
+### Unavailable Option
+
+Una opción deshabilitada sigue visible, pero no se puede elegir.
+
+<Canvas of={Stories.DisabledOption} />
+
+### With Error
+
+helperText explica la elección requerida.
+
+<Canvas of={Stories.Error} />
+
+### Disabled
+
+El disparador no admite interacción.
+
+<Canvas of={Stories.Disabled} />
+
+### Read Only
+
+La selección se puede consultar, pero no modificar. Funciona con y sin búsqueda.
+
+<Canvas of={Stories.ReadOnly} />
+
+### Compact
+
+Usa M para el disparador y las opciones de menor densidad.
+
+<Canvas of={Stories.Compact} />
+
+## Anatomía
+
+- **Etiqueta:** describe la elección.
+- **Disparador:** muestra el valor o el placeholder; es editable en modo searchable.
+- **Panel:** opciones con estados de selección, foco y disponibilidad; el check identifica la selección además del color.
+- **Ayuda:** explica requisitos, errores o confirmaciones.
+
+Las listas largas muestran un fade en los extremos con contenido por recorrer. El mensaje de «sin resultados» solo ocupa espacio cuando no hay coincidencias; la región de estado permanece montada para anunciar el cambio.
+
+</DocPanel>
+<DocPanel id="accessibility" label="Accessibility">
+
+## Accesibilidad
+
+La selección directa utiliza Select de Base UI; la selección con búsqueda utiliza Combobox. Ambos controles exponen su relación con la lista, apertura y selección. La etiqueta visible se asocia al control nativo. Si no hay una etiqueta visible, agrega `aria-label` o `aria-labelledby`; el placeholder solo orienta la entrada.
+
+`helperText` se asocia mediante `aria-describedby`, y `Error` establece `aria-invalid`. Puedes añadir IDs de instrucciones externas con `aria-describedby`. `required` e `isMandatory` activan la validación obligatoria; usa `name` para enviar el ID seleccionado en un formulario. `Disabled` excluye el campo de la interacción; `ReadOnly` conserva el valor y bloquea la edición en ambos modos.
+
+### Keyboard
+
+Tab lleva al campo y permite continuar al siguiente control sin recorrer cada opción. En la selección directa, Enter, Espacio o las flechas abren la lista; las flechas recorren las opciones y Enter confirma. En la búsqueda, escribir filtra la lista, las flechas recorren los resultados y Enter elige. Escape cierra sin confirmar otra opción. Las opciones deshabilitadas no se pueden seleccionar.
+
+El foco permanece en el input durante la búsqueda; la opción activa se comunica mediante `aria-activedescendant`. Base UI gestiona el foco de la selección directa y su retorno al cerrar. Estos comportamientos siguen el [patrón Combobox de WAI-ARIA](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/); revisa también el flujo completo con lector de pantalla en tu aplicación.
+
+</DocPanel>
+<DocPanel id="implementation" label="Implementation">
+
+## Implementación
+
+Agrega `options` con un `value` único y una `label` legible. Controla la selección mediante `selectedValue` y actualízala desde `onOptionSelect`. Si omites `selectedValue` y `value`, el componente conserva su selección internamente. También gestiona la apertura: usa `isOpen` y `onOpenChange` solo cuando necesites controlarla desde la aplicación.
+
+### States & Sizes
+
+<DocTable codeColumns={[0]}
+  label="SelectInput — opciones de implementación"
+  columns={["Prop", "Valores y uso"]}
+  rows={[
+    [<><code>size</code></>, <><code>L</code> por defecto; <code>M</code> para el disparador y filas compactos.</>],
+    [<><code>state</code></>, <><code>Default</code>, <code>Error</code>, <code>Success</code>, <code>Disabled</code> o <code>ReadOnly</code>.</>],
+    [<><code>searchable</code></>, <><code>false</code> por defecto; al activarlo se filtra <code>options</code> dentro del input.</>],
+    [<><code>selectedValue</code></>, <>ID de la opción seleccionada, o <code>null</code> para una selección vacía.</>],
+    [<><code>name / required</code></>, <>Nombre de envío y obligatoriedad del campo. Se envía el ID, no la etiqueta.</>],
+    [<><code>helperText</code></>, <>Ayuda del campo; el nombre difiere de <code>helpText</code> en otros inputs.</>],
+  ]}
+/>
+
+El filtro compara `label`, `value` y `searchText`, sin distinguir mayúsculas ni acentos. Una opción admite `disabled: true`. La prop anterior `value` conserva compatibilidad por etiqueta; prefiere `selectedValue` para evitar ambigüedades. `children` se reserva para composiciones avanzadas con los Items de Select o Combobox de Base UI; usa `options` para conservar el comportamiento integrado.
+
+```tsx
+import { useState } from 'react';
+import { SelectInput } from './src/components';
+
+const countries = [{ value: 'cl', label: 'Chile' }, { value: 'pe', label: 'Perú' }];
+export function CountryChoice() {
+  const [country, setCountry] = useState<string | null>(null);
+  return <SelectInput label="País" name="country" required options={countries}
+    placeholder="Selecciona un país" searchPlaceholder="Buscar país"
+    selectedValue={country} onOptionSelect={option => setCountry(option.value)} />;
+}
+```
+
+El dropdown crece desde el trigger y permanece montado durante el cierre; su contenido saliente queda inerte. El chevron se invierte suavemente. Las transiciones respetan la preferencia de movimiento reducido. Consulta [Motion](?path=/docs/foundations-motion--docs).
+
+</DocPanel>
+<DocPanel id="resources" label="Resources">
+
+## Relacionados
+
+- [Radiobutton](?path=/docs/components-forms-radiobutton--docs): para elegir una opción entre alternativas visibles y excluyentes.
+- [Search Input](?path=/docs/components-forms-searchinput--docs): para introducir una consulta de búsqueda.
+- [Dropdown](?path=/docs/components-forms-dropdown--docs): para componer una superficie desplegable con contenido propio.
+
+## Referencia
+
+[Ver SelectInput en Figma](https://www.figma.com/design/RVWrmLTShZ3UuEg2nzmqrg/?node-id=19989-1797).
+
+</DocPanel>
+</DocTabs>

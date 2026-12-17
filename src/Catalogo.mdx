@@ -1,0 +1,22 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { DocHeader } from './docs/DocHeader';
+import { ComponentCatalog } from './docs/ComponentCatalog';
+
+<Meta title="Components/Overview" />
+
+<div className="avila-catalog-page">
+  <DocHeader category="Components" kind="Design System" title="Components" description="Busca un componente, prueba sus variantes y revisa cómo usarlo." />
+  <ComponentCatalog />
+</div>
+
+## Sigue explorando
+
+- [Design tokens](?path=/docs/foundations-design-tokens--docs): color, tipografía y espaciado compartidos.
+- [Patterns](?path=/docs/patterns-overview--docs): combina componentes en Login, Home, App Shell y Dashboard.
+- [Accesibilidad](?path=/docs/resources-accessibility--docs): revisa el comportamiento de una integración.
+
+## Acerca del catálogo
+
+Las miniaturas sirven para reconocer cada componente. Abre su página para probar las variantes y los estados.
+
+Los 32 componentes están disponibles desde `src/components/index.ts`; carga los estilos desde `src/index.css`. El paquete todavía no se publica en npm. Consulta `docs/components.md` para conocer el alcance de implementación y la revisión frente a Figma.

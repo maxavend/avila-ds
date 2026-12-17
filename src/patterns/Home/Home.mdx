@@ -1,0 +1,168 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Controls } from '../../docs/NativeControls';
+import { DocHeader } from '../../docs/DocHeader';
+import { DocTabs, DocPanel } from '../../docs/DocTabs';
+import { DocTable } from '../../docs/DocTable';
+import * as Stories from './Home.stories';
+
+<Meta of={Stories} />
+
+<DocHeader category="Patrones" kind="Página" title="Home" description="Proyectos recientes, favoritos y actividad para retomar el trabajo." />
+
+<DocTabs>
+<DocPanel id="overview" label="Overview">
+
+## Uso
+
+Usa Home para volver a proyectos o espacios de trabajo. Muestra qué se puede retomar, qué se puede crear y qué cambió desde la última visita. Da prioridad al trabajo reciente y deja una acción principal de creación.
+
+Para consultar métricas o tendencias, usa Dashboard. Home muestra tres recuentos del contenido disponible, sin datos de evolución en el tiempo.
+
+### Contenido que orienta
+
+El saludo reconoce a la persona sin depender de una fecha o una hora ficticia. Nombra los proyectos con términos que su equipo reconoce, acompáñalos de una descripción breve y muestra estados mediante texto además de color. La actividad explica quién hizo qué y en qué proyecto.
+
+En la demo, preparar una invitación no envía correos. «Importar» agrega un proyecto ficticio; no lee archivos de tu equipo.
+
+### Composición bento
+
+El resumen usa tres tarjetas iguales cuando hay espacio. Debajo, los proyectos ocupan una superficie continua y cada proyecto se presenta como una fila con identidad, descripción, estado y acciones. Las filas aprovechan el ancho de su panel y evitan dejar una tercera tarjeta aislada en una cuadrícula de dos columnas.
+
+La composición alinea los límites de las superficies: en un contenedor amplio, proyectos ocupa las dos filas de la izquierda y accesos rápidos y actividad se apilan a la derecha. La vista rápida de marca cierra la cuadrícula a ancho completo. Las tarjetas exteriores comparten separación, padding y radio de 24 px mediante los tokens del sistema; el contenido puede crecer sin alturas fijas.
+
+
+## Ejemplos
+
+### Espacio con proyectos
+
+Busca por nombre o descripción, activa «Solo favoritos», cambia los favoritos y abre una vista rápida. La búsqueda ignora mayúsculas y acentos. «Nuevo proyecto» e «Importar» añaden contenido, actualizan los recuentos y dejan una entrada en la actividad.
+
+<Canvas of={Stories.Playground} />
+
+### Primer uso
+
+La página vacía conserva los accesos y propone crear el primer proyecto. Al crearlo, aparecen el contenido y la actividad sin recargar la página. Una búsqueda sin coincidencias ofrece limpiar filtros, en lugar de repetir la invitación de primer uso.
+
+<Canvas of={Stories.Empty} />
+
+### Estados y resultados
+
+<DocTable label="Estados de Home"
+  columns={["Situación", "Respuesta visible"]}
+  rows={[
+    ["Primer uso", "No hay proyectos ni actividad; crear o importar inicia el espacio local."],
+    ["Búsqueda y favoritos", "La lista y su recuento reflejan ambos filtros. Limpiar filtros recupera el contenido."],
+    ["Proyecto abierto", "La vista rápida muestra su nombre, descripción y estado; se notifica onOpenProject si existe."],
+    ["Creación o importación", "Se añade un borrador al principio de la lista, se limpian filtros y se actualizan vista rápida y actividad."],
+    ["Invitación preparada", "Un formulario valida el correo de forma nativa y añade un resultado local con el destinatario."],
+  ]}
+/>
+
+## Anatomía
+
+- **Encabezado:** saludo, contexto del espacio y acción principal de creación.
+- **Resumen:** proyectos disponibles, favoritos e invitaciones preparadas, derivados del estado local.
+- **Proyectos recientes:** búsqueda, filtro y filas compactas con acciones independientes de apertura y favorito.
+- **Accesos rápidos:** Button para importar, preparar una invitación o ir a la actividad.
+- **Actividad:** lista de movimientos con Avatar y texto completo, agrupados por proximidad.
+- **Vista rápida:** consulta del proyecto abierto sobre un fondo estático basado en el símbolo de Avila, con texto superpuesto y contraste estable; permanece en el flujo del documento.
+- **Resultado de acción:** región de estado persistente que confirma el cambio realizado.
+
+</DocPanel>
+<DocPanel id="accessibility" label="Accessibility">
+
+## Accesibilidad
+
+La raíz es una sección nombrada con un identificador único por instancia. En uso independiente, el título es `h1`; con `embedded` pasa a `h2` y las subsecciones conservan su jerarquía. No se introduce un `main` interno, por lo que el AppShell puede aportar el punto de referencia principal.
+
+La búsqueda tiene etiqueta visible y un recuento con `role="status"`. Los estados de proyecto incluyen texto; los iconos de apoyo y avatares repetidos son decorativos. Los botones de favorito tienen nombres estables asociados al proyecto y exponen `aria-pressed`.
+
+### Teclado y foco
+
+- **Tab:** recorre creación, filtro, búsqueda, favoritos, apertura y accesos rápidos en el orden del documento.
+- **Enter o Espacio:** activa botones; el filtro conserva su nombre al alternar.
+- **Favorito retirado bajo el filtro:** el foco vuelve a «Solo favoritos» antes de desaparecer la tarjeta.
+- **Abrir:** conserva el foco en el botón y anuncia la actualización de la vista rápida; no abre un diálogo.
+- **Actividad:** el acceso rápido mueve el foco al encabezado de actividad, con indicador visible.
+- **Invitación:** el campo usa validación nativa de correo y obligatoriedad; al preparar el resultado mantiene el formulario y vuelve a enfocar el campo.
+
+El orden del documento es proyectos, accesos rápidos, actividad y vista rápida; se conserva al adaptar las columnas. En un contenedor angosto, las secciones se apilan y las filas de proyecto reorganizan estado y acciones bajo el nombre. Verifica nombres largos, ampliación de texto y navegación completa dentro del layout final de la aplicación.
+
+</DocPanel>
+<DocPanel id="implementation" label="Implementation">
+
+## Implementación
+
+La composición usa componentes públicos del DS y utilidades con colores, tipografía, radios y superficies semánticas. Sus datos viven en memoria: no crea proyectos reales, no carga archivos, no envía invitaciones y no guarda favoritos entre sesiones.
+
+```tsx
+import { useState } from 'react';
+import { HomePattern } from './src/patterns/Home/Home';
+
+export function InicioDelEspacio() {
+  const [lastOpened, setLastOpened] = useState<string | null>(null);
+  return (
+    <main>
+      <h1>Mi espacio de trabajo</h1>
+      <HomePattern embedded onOpenProject={setLastOpened} />
+      <p>Último proyecto abierto: {lastOpened ?? 'Ninguno'}</p>
+    </main>
+  );
+}
+```
+
+En una página independiente, usa `<HomePattern />` dentro del `main` del producto. El patrón importa los estilos comunes y su archivo `home.css`; carga también `src/index.css` y aplica los atributos de tema en la raíz de la aplicación, como indica Primeros pasos.
+
+### API & Props
+
+<DocTable codeColumns={[0]} label="Propiedades de HomePattern"
+  columns={["Propiedad", "Contrato", "Integración"]}
+  rows={[
+    ["empty", "Booleano opcional; false por defecto.", "Define únicamente el estado inicial sin proyectos. Remonta la instancia para reiniciar la muestra."],
+    ["embedded", "Booleano opcional; false por defecto.", "Usa título h2 y subsecciones coherentes; el AppShell aporta el padding exterior."],
+    ["onOpenProject", "Función opcional: (id: string) => void.", "Se ejecuta al pulsar Abrir, después de actualizar la vista rápida local. No se ejecuta al crear o importar."],
+  ]}
+/>
+
+<Canvas of={Stories.Playground} story={{ __primary: true }} />
+
+<Controls of={Stories.Playground} />
+
+### Adaptación al contenedor
+
+Las consultas de contenedor usan el ancho disponible del patrón dentro de Storybook o AppShell, incluso cuando la ventana permanece igual y cambia la barra lateral. El panel de proyectos tiene su propio contenedor para adaptar las filas a su anchura real.
+
+<DocTable label="Distribución de Home según su contenedor"
+  columns={["Ancho de contenido", "Distribución"]}
+  rows={[
+    ["Desde 1080 px", "Proyectos ocupa las dos filas de la izquierda; accesos y actividad, las filas de la derecha. Vista rápida a ancho completo debajo."],
+    ["Desde 680 px hasta 1079 px", "Proyectos a ancho completo; accesos y actividad comparten una fila de dos columnas iguales. Vista rápida a ancho completo."],
+    ["Menos de 680 px", "Las cuatro superficies se apilan en el orden del documento. El encabezado también se apila."],
+    ["Resumen", "Tres columnas iguales desde 600 px de contenido; una columna por debajo de ese ancho."],
+  ]}
+/>
+
+Las filas del grid estiran sus superficies según el contenido que comparten. Abrir el formulario de invitación, añadir actividad o crear proyectos puede aumentar su altura; ninguna superficie fija la altura del texto o de la lista. El artwork de la vista rápida conserva su superficie de marca y el texto superpuesto.
+
+### Conexión con un producto
+
+Sustituye los datos de ejemplo y las funciones locales por los servicios del producto antes de reutilizar el flujo como funcionalidad real. Define permisos, carga inicial, errores recuperables y confirmación del servidor; los mensajes de éxito deben corresponder al resultado del servicio. La API actual demuestra una composición y no ofrece todavía inyección de proyectos ni persistencia.
+
+`onOpenProject` permite reaccionar desde el contenedor. Si lo conectas a un enrutador, agrega la política de navegación, el título y el foco de la nueva vista. La composición conserva su vista rápida local mientras permanezca montada.
+
+</DocPanel>
+<DocPanel id="resources" label="Resources">
+
+## Relacionados
+
+- [Button](?path=/docs/components-actions-button--docs): acciones principales y accesos rápidos.
+- [IconToggleButton](?path=/docs/components-actions-icontogglebutton--docs): favoritos con estado accesible.
+- [SearchInput](?path=/docs/components-forms-searchinput--docs): búsqueda controlada y limpieza del valor.
+- [Primeros pasos](?path=/docs/get-started-overview--docs): cómo cargar los estilos y configurar los temas.
+
+## Referencia
+
+Home es una composición funcional del repositorio, no un componente publicado ni una pantalla con referencia Figma propia. La documentación de sus componentes mantiene las referencias de diseño correspondientes.
+
+</DocPanel>
+</DocTabs>

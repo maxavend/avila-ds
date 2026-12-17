@@ -1,0 +1,131 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Controls } from '../../../docs/NativeControls';
+import { DocHeader } from '../../../docs/DocHeader';
+import { DocTabs, DocPanel } from '../../../docs/DocTabs';
+import { DocTable } from '../../../docs/DocTable';
+import * as Stories from './Chip.stories';
+
+<Meta of={Stories} />
+
+<DocHeader category="Presentación de datos" title="Chip" description="Una etiqueta para filtros, selecciones o categorías, con cierre opcional." figmaUrl="https://www.figma.com/design/RVWrmLTShZ3UuEg2nzmqrg/?node-id=19989-4694" />
+
+<DocTabs>
+<DocPanel id="overview" label="Overview">
+
+## Uso
+
+Usa Chip para mostrar categorías, etiquetas o filtros aplicados. Para estados y cantidades, usa Badge. Chip no controla la selección de opciones.
+
+Mantén las etiquetas breves. Si el valor se puede retirar, activa `isClosable` y conecta `onClose` con el estado de la aplicación.
+
+### Etiquetas y grupos
+
+Muestra el valor aplicado: «Diseño» o «Últimos 30 días». Deja las instrucciones fuera del chip y usa el mismo tipo de etiqueta en el grupo. Los filtros disponibles también deben poder encontrarse antes de aplicarlos.
+
+Agrega un icono si ayuda a reconocer la etiqueta. Si comunica otro dato, explícalo también con texto.
+
+### Variantes y comportamiento
+
+<DocTable codeColumns={[0]}
+  label="Variantes y comportamiento de Chip"
+  columns={["Propiedad", "Qué cambia", "Qué no administra"]}
+  rows={[["variant: Solid o Soft", "Énfasis de la superficie.", "Selección o prioridad funcional."], ["size: L, M o S", "Altura, espaciado y tipografía.", "Reglas de longitud de las etiquetas."], ["color", "Tono semántico del chip.", "Deshabilitación real de la acción de cierre."], ["isClosable y onClose", "Botón de cierre y notificación del clic.", "Retirada del dato, persistencia ni recuperación del foco."]]}
+/>
+
+## Ejemplos
+
+### Etiqueta
+
+Una categoría sin acción de cierre.
+
+<Canvas of={Stories.Playground} />
+
+#### API & Props
+
+Compara `variant`, `color` y `size` sin atribuirles selección. Para comprobar un cambio real de contenido, usa «Retirar un valor»: activar `isClosable` en una muestra estática solo incorpora el botón.
+
+<Controls of={Stories.Playground} />
+
+### Variante suave
+
+Reduce el énfasis en grupos con varias etiquetas.
+
+<Canvas of={Stories.Soft} />
+
+### Retirar un valor
+
+Al cerrar el chip, el ejemplo actualiza el contenido y confirma el cambio.
+
+<Canvas of={Stories.Removable} />
+
+### Con icono
+
+El icono es decorativo porque la etiqueta ya expresa el valor.
+
+<Canvas of={Stories.WithIcon} />
+
+## Anatomía
+
+- Contenedor: define tamaño, color y variante.
+- Icono inicial opcional: refuerza el significado de la etiqueta.
+- Etiqueta: texto del valor o la categoría.
+- Botón de cierre opcional: ejecuta `onClose`.
+
+</DocPanel>
+<DocPanel id="accessibility" label="Accessibility">
+
+## Accesibilidad
+
+El botón de cierre es un `button` nativo con foco visible y nombre «Close» seguido de la etiqueta. Ese nombre está fijado en inglés y no tiene una prop específica de traducción. Considera este límite en productos en español.
+
+El chip completo es un `div` sin semántica de selección. No dependas solo del color. Cuando se retire un chip enfocado, gestiona el foco hacia una ubicación útil y comunica el cambio si resulta necesario.
+
+### Teclado y cierre
+
+Tab permite alcanzar el botón de cierre; Enter o Espacio ejecutan `onClose` mediante el comportamiento nativo del botón. No añadas foco al contenedor si no tiene una acción propia. El ejemplo de retirada mueve el foco a «Añadir filtro» y mantiene una región de estado montada para comunicar el resultado.
+
+</DocPanel>
+<DocPanel id="implementation" label="Implementation">
+
+## Implementación
+
+Usa `Solid` o `Soft`, tamaños `L`, `M` o `S` y un color semántico. `onClose` no elimina el componente por sí solo. El color `Disabled` cambia la apariencia, pero no deshabilita el botón de cierre.
+
+```tsx
+import { useEffect, useRef, useState } from 'react';
+import { Chip } from './src/components';
+
+export function Filtro() {
+  const [visible, setVisible] = useState(true);
+  const addButton = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!visible) addButton.current?.focus();
+  }, [visible]);
+  return (
+    <div>
+      <button ref={addButton} type="button" disabled={visible} onClick={() => setVisible(true)}>
+        Añadir filtro
+      </button>
+      {visible && <Chip label="Diseño" isClosable onClose={() => setVisible(false)} />}
+      <span role="status">{visible ? '' : 'Filtro retirado'}</span>
+    </div>
+  );
+}
+```
+
+Los cambios de color son suaves y la acción de cierre mantiene feedback de opacidad. Las transiciones respetan la preferencia de movimiento reducido. Consulta [Motion](?path=/docs/foundations-motion--docs).
+
+</DocPanel>
+<DocPanel id="resources" label="Resources">
+
+## Relacionados
+
+- [Badge](?path=/docs/components-data-display-badge--docs): para estados y recuentos.
+- [ToggleButton](?path=/docs/components-actions-togglebutton--docs): para alternar una selección.
+
+## Referencia
+
+[Ver Chip en Figma](https://www.figma.com/design/RVWrmLTShZ3UuEg2nzmqrg/?node-id=19989-4694).
+
+</DocPanel>
+</DocTabs>

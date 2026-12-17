@@ -1,0 +1,25 @@
+<title>Avila DS</title>
+<link rel="icon" type="image/svg+xml" href="./avila-favicon.svg" />
+<script src="./avila-title.js" defer></script>
+<link rel="preload" href="./fonts/poppins-regular.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="./fonts/poppins.css" />
+<style>
+  #storybook-sidebar-region :is(button, span, div) { text-transform: none !important; }
+  /* Root labels are uppercase even before a freshly rebuilt manager callback runs. */
+  #storybook-sidebar-region [data-nodetype="root"] [data-action="collapse-root"],
+  #storybook-sidebar-region [data-nodetype="root"] [data-action="collapse-root"] span,
+  #storybook-sidebar-region span.avila-sidebar-root-label { text-transform: uppercase !important; letter-spacing: .02em; }
+  .docblock-argstable select:not([multiple]) { appearance: auto !important; }
+  .docblock-argstable span:has(> select:not([multiple])) > svg { display: none; }
+  /* Theme picker: 24px outer radius, 8px inset, concentric 16px options. */
+  div:has(> ul[role="listbox"] > [id$="-opt-avila-dark"]) {
+    border-radius: 24px;
+  }
+  ul[role="listbox"]:has(> [id$="-opt-avila-dark"]) {
+    padding: 8px;
+    border-radius: 24px;
+  }
+  ul[role="listbox"]:has(> [id$="-opt-avila-dark"]) > [role="option"] {
+    border-radius: 16px;
+  }
+</style>

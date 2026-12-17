@@ -1,0 +1,716 @@
+{
+  "$description": "Ávila DS · Figma RVWrmLTShZ3UuEg2nzmqrg · Styles / Text & effect styles",
+  "$extensions": {
+    "com.figma.collection": "Styles",
+    "com.figma.mode": "Text & effect styles"
+  },
+  "Typography": {
+    "Display": {
+      "Hero": {
+        "Regular": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "Poppins",
+            "fontWeight": 400,
+            "fontSize": {
+              "value": 96,
+              "unit": "px"
+            },
+            "lineHeight": 1.2,
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        },
+        "Medium": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "Poppins",
+            "fontWeight": 500,
+            "fontSize": {
+              "value": 96,
+              "unit": "px"
+            },
+            "lineHeight": 1.2,
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        },
+        "Semibold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "Poppins",
+            "fontWeight": 600,
+            "fontSize": {
+              "value": 96,
+              "unit": "px"
+            },
+            "lineHeight": 1.2,
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        }
+      },
+      "Large": {
+        "Regular": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "Poppins",
+            "fontWeight": 400,
+            "fontSize": {
+              "value": 72,
+              "unit": "px"
+            },
+            "lineHeight": 1.2,
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        },
+        "Medium": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "Poppins",
+            "fontWeight": 500,
+            "fontSize": {
+              "value": 72,
+              "unit": "px"
+            },
+            "lineHeight": 1.2,
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        },
+        "Semibold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "Poppins",
+            "fontWeight": 600,
+            "fontSize": {
+              "value": 72,
+              "unit": "px"
+            },
+            "lineHeight": 1.2,
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        }
+      },
+      "Small": {
+        "Regular": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "Poppins",
+            "fontWeight": 400,
+            "fontSize": {
+              "value": 48,
+              "unit": "px"
+            },
+            "lineHeight": 1.2,
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        },
+        "Medium": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "Poppins",
+            "fontWeight": 500,
+            "fontSize": {
+              "value": 48,
+              "unit": "px"
+            },
+            "lineHeight": 1.2,
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        },
+        "Semibold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "Poppins",
+            "fontWeight": 600,
+            "fontSize": {
+              "value": 48,
+              "unit": "px"
+            },
+            "lineHeight": 1.2,
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        }
+      }
+    },
+    "Headline": {
+      "H1": {
+        "Regular": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "Poppins",
+            "fontWeight": 400,
+            "fontSize": {
+              "value": 36,
+              "unit": "px"
+            },
+            "lineHeight": 1.2,
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        },
+        "Medium": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "Poppins",
+            "fontWeight": 500,
+            "fontSize": {
+              "value": 36,
+              "unit": "px"
+            },
+            "lineHeight": 1.2,
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        },
+        "Semibold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "Poppins",
+            "fontWeight": 600,
+            "fontSize": {
+              "value": 36,
+              "unit": "px"
+            },
+            "lineHeight": 1.2,
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        }
+      },
+      "H2": {
+        "Regular": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "Poppins",
+            "fontWeight": 400,
+            "fontSize": {
+              "value": 24,
+              "unit": "px"
+            },
+            "lineHeight": 1.1667,
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        },
+        "Medium": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "Poppins",
+            "fontWeight": 500,
+            "fontSize": {
+              "value": 24,
+              "unit": "px"
+            },
+            "lineHeight": 1.1667,
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        },
+        "Semibold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "Poppins",
+            "fontWeight": 600,
+            "fontSize": {
+              "value": 24,
+              "unit": "px"
+            },
+            "lineHeight": 1.1667,
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        }
+      },
+      "H3": {
+        "Regular": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "Poppins",
+            "fontWeight": 400,
+            "fontSize": {
+              "value": 20,
+              "unit": "px"
+            },
+            "lineHeight": 1.3,
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        },
+        "Medium": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "Poppins",
+            "fontWeight": 500,
+            "fontSize": {
+              "value": 20,
+              "unit": "px"
+            },
+            "lineHeight": 1.3,
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        },
+        "Semibold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "Poppins",
+            "fontWeight": 600,
+            "fontSize": {
+              "value": 20,
+              "unit": "px"
+            },
+            "lineHeight": 1.3,
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        }
+      }
+    },
+    "Body": {
+      "Base": {
+        "Regular": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "Poppins",
+            "fontWeight": 400,
+            "fontSize": {
+              "value": 16,
+              "unit": "px"
+            },
+            "lineHeight": 1.25,
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        },
+        "Medium": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "Poppins",
+            "fontWeight": 500,
+            "fontSize": {
+              "value": 16,
+              "unit": "px"
+            },
+            "lineHeight": 1.25,
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        },
+        "Semibold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "Poppins",
+            "fontWeight": 600,
+            "fontSize": {
+              "value": 16,
+              "unit": "px"
+            },
+            "lineHeight": 1.25,
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        }
+      },
+      "Small": {
+        "Regular": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "Poppins",
+            "fontWeight": 400,
+            "fontSize": {
+              "value": 14,
+              "unit": "px"
+            },
+            "lineHeight": 1.1429,
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        },
+        "Medium": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "Poppins",
+            "fontWeight": 500,
+            "fontSize": {
+              "value": 14,
+              "unit": "px"
+            },
+            "lineHeight": 1.1429,
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        },
+        "Semibold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "Poppins",
+            "fontWeight": 600,
+            "fontSize": {
+              "value": 14,
+              "unit": "px"
+            },
+            "lineHeight": 1.1429,
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        }
+      },
+      "Caption": {
+        "Regular": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "Poppins",
+            "fontWeight": 400,
+            "fontSize": {
+              "value": 12,
+              "unit": "px"
+            },
+            "lineHeight": 1.1667,
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        },
+        "Medium": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "Poppins",
+            "fontWeight": 500,
+            "fontSize": {
+              "value": 12,
+              "unit": "px"
+            },
+            "lineHeight": 1.1667,
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        },
+        "Semibold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "Poppins",
+            "fontWeight": 600,
+            "fontSize": {
+              "value": 12,
+              "unit": "px"
+            },
+            "lineHeight": 1.1667,
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        }
+      }
+    },
+    "UI": {
+      "Avatar": {
+        "L": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "Nunito",
+            "fontWeight": 700,
+            "fontSize": {
+              "value": 24,
+              "unit": "px"
+            },
+            "lineHeight": 0.8333,
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            }
+          },
+          "$description": "Figma: UI/24-20/Bold"
+        },
+        "M": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "Nunito",
+            "fontWeight": 700,
+            "fontSize": {
+              "value": 20,
+              "unit": "px"
+            },
+            "lineHeight": 1,
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            }
+          },
+          "$description": "Figma: UI/20-20/Bold"
+        },
+        "S": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "Nunito",
+            "fontWeight": 700,
+            "fontSize": {
+              "value": 16,
+              "unit": "px"
+            },
+            "lineHeight": 1.25,
+            "letterSpacing": {
+              "value": 0,
+              "unit": "px"
+            }
+          },
+          "$description": "Figma: UI/16-20/Bold"
+        }
+      },
+      "Micro": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Poppins",
+          "fontWeight": 400,
+          "fontSize": {
+            "value": 8,
+            "unit": "px"
+          },
+          "lineHeight": 1.75,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$description": "Figma: UI/Poppins/8-14/400"
+      }
+    }
+  },
+  "Effect": {
+    "Focus": {
+      "$type": "shadow",
+      "$value": {
+        "color": "{Color.Effect.Focus}",
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 0,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 0,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 4,
+          "unit": "px"
+        }
+      }
+    },
+    "Elevation": {
+      "Down": {
+        "S": {
+          "$type": "shadow",
+          "$value": {
+            "color": "{Color.Effect.Shadow.Soft}",
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 1,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 3,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        },
+        "M": {
+          "$type": "shadow",
+          "$value": {
+            "color": "{Color.Effect.Shadow.Soft}",
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 2,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 6,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        },
+        "L": {
+          "$type": "shadow",
+          "$value": {
+            "color": "{Color.Effect.Shadow.Soft}",
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 4,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 15,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        }
+      },
+      "Up": {
+        "S": {
+          "$type": "shadow",
+          "$value": {
+            "color": "{Color.Effect.Shadow.Soft}",
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": -1,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 3,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        },
+        "M": {
+          "$type": "shadow",
+          "$value": {
+            "color": "{Color.Effect.Shadow.Soft}",
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": -2,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 6,
+              "unit": "px"
+            },
+            "spread": {
+              "value": -1,
+              "unit": "px"
+            }
+          }
+        },
+        "L": {
+          "$type": "shadow",
+          "$value": {
+            "color": "{Color.Effect.Shadow.Soft}",
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": -4,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 15,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        }
+      }
+    },
+    "Blur": {
+      "Soft": {
+        "$type": "dimension",
+        "$value": "{Blur.Soft}",
+        "$description": "Background blur"
+      },
+      "Medium": {
+        "$type": "dimension",
+        "$value": "{Blur.Medium}",
+        "$description": "Background blur"
+      },
+      "Strong": {
+        "$type": "dimension",
+        "$value": "{Blur.Strong}",
+        "$description": "Background blur"
+      }
+    }
+  }
+}

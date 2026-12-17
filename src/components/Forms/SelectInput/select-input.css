@@ -1,0 +1,35 @@
+.select-input-field { display: flex; flex-direction: column; gap: var(--avila-semantic-spacing-extra-small); min-width: 0; width: 100%; font-family: var(--avila-semantic-typography-family-default); }
+.select-input-label { display: block; margin: 0; color: var(--avila-semantic-color-neutral-text-headline); font: var(--avila-text-body-base-medium); line-height: 20px; }
+.select-input-required { color: var(--avila-semantic-color-danger-text-default); }
+.select-input-control { display: flex; align-items: center; gap: var(--avila-semantic-spacing-small); box-sizing: border-box; width: 100%; min-width: 0; margin: 0; padding: var(--avila-semantic-spacing-base); border: 1px solid var(--avila-semantic-color-neutral-border-soft); border-radius: var(--avila-semantic-radius-medium); background: var(--avila-semantic-color-neutral-background-surface-level-0); color: var(--avila-semantic-color-neutral-text-default); font: var(--avila-text-body-base-regular); line-height: 20px; text-align: left; cursor: pointer; outline: none; }
+.select-input-field[data-size='M'] .select-input-control { padding: var(--avila-semantic-spacing-medium) var(--avila-semantic-spacing-base); }
+.select-input-control:hover { box-shadow: var(--avila-effect-elevation-down-s); }
+.select-input-control:focus-visible, .select-input-control:has(:focus-visible) { outline: 2px solid var(--avila-semantic-color-effect-focus); outline-offset: -2px; box-shadow: none; }
+.select-input-leading { display: inline-flex; align-items: center; flex: 0 0 20px; color: var(--avila-semantic-color-neutral-text-soft); }
+.select-input-text { min-width: 0; width: 100%; flex: 1; padding: 0; border: 0; outline: none; background: transparent; color: inherit; font: inherit; line-height: inherit; }
+.select-input-text::placeholder { color: var(--avila-semantic-color-neutral-text-soft); opacity: 1; }
+.select-input-value { min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.select-input-value[data-placeholder] { color: var(--avila-semantic-color-neutral-text-soft); }
+.select-input-toggle { display: grid; place-items: center; flex: 0 0 28px; width: 28px; height: 28px; margin: -4px; padding: 0; border: 0; border-radius: var(--avila-semantic-radius-extra-small); background: transparent; color: var(--avila-semantic-color-neutral-text-soft); cursor: pointer; }
+.select-input-toggle:hover { background: var(--avila-semantic-color-neutral-background-subtle); }
+.select-input-field[data-state='Error'] .select-input-control { border-color: var(--avila-semantic-color-danger-border-default); }
+.select-input-field[data-state='Success'] .select-input-control { border-color: var(--avila-semantic-color-success-border-default); }
+.select-input-field[data-state='ReadOnly'] .select-input-control { background: var(--avila-semantic-color-neutral-background-subtle); border-color: var(--avila-semantic-color-neutral-border-soft); cursor: default; box-shadow: none; }
+.select-input-field[data-state='Disabled'] :is(.select-input-control, .select-input-toggle) { background: var(--avila-semantic-color-neutral-background-state-disabled); color: var(--avila-semantic-color-neutral-text-state-disabled); cursor: not-allowed; box-shadow: none; }
+.select-input-field[data-state='Disabled'] :is(.select-input-control, .select-input-label) { border-color: var(--avila-semantic-color-neutral-border-state-disabled); color: var(--avila-semantic-color-neutral-text-state-disabled); }
+.select-input-field[data-state='Disabled'] .select-input-leading,
+.select-input-field[data-state='Disabled'] .select-input-text::placeholder { color: var(--avila-semantic-color-neutral-text-state-disabled); }
+.select-input-help { margin-top: var(--avila-semantic-spacing-extra-small); }
+.select-input-positioner { z-index: 1000; width: var(--anchor-width); max-width: var(--available-width); outline: none; }
+.select-input-popup { box-sizing: border-box; width: 100%; padding: var(--avila-semantic-spacing-small); border: 0; border-radius: var(--avila-semantic-radius-large); background: var(--avila-semantic-color-neutral-background-surface-level-1); color: var(--avila-semantic-color-neutral-text-default); box-shadow: var(--avila-effect-elevation-down-m); font-family: var(--avila-semantic-typography-family-default); outline: none; }
+.select-input-popup[data-closed] { pointer-events: none; }
+.select-input-list { display: grid; gap: var(--avila-semantic-spacing-extra-small); max-height: min(320px, calc(var(--available-height) - 16px)); overflow-y: auto; overscroll-behavior: contain; outline: none; }
+.select-input-option { position: relative; display: flex; align-items: center; min-width: 0; padding: var(--avila-semantic-spacing-medium) 40px var(--avila-semantic-spacing-medium) var(--avila-semantic-spacing-base); border: 0; border-radius: var(--avila-semantic-radius-base); outline: none; background: transparent; color: var(--avila-semantic-color-neutral-text-default); font: var(--avila-text-body-base-regular); line-height: 20px; cursor: pointer; user-select: none; }
+.select-input-option[data-size='L'] { padding-block: var(--avila-semantic-spacing-base); }
+.select-input-option > :first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.select-input-option[data-selected] { background: var(--avila-semantic-color-primary-background-subtle); color: var(--avila-semantic-color-primary-text-default); font-weight: var(--avila-semantic-typography-weight-medium); }
+.select-input-option:focus-visible { outline: 2px solid var(--avila-semantic-color-effect-focus); outline-offset: -2px; }
+.select-input-option[data-highlighted]:not([data-selected]) { background: var(--avila-semantic-color-neutral-background-subtle); }
+.select-input-option[data-disabled] { color: var(--avila-semantic-color-neutral-text-state-disabled); cursor: not-allowed; }
+.select-input-check { position: absolute; right: var(--avila-semantic-spacing-medium); top: calc(50% - 9px); display: flex; width: 18px; height: 18px; }
+.select-input-empty { display: block; margin: 0; padding: var(--avila-semantic-spacing-base); color: var(--avila-semantic-color-neutral-text-soft); font: var(--avila-text-body-small-regular); line-height: 1.75; }

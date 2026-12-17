@@ -1,0 +1,80 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { DocHeader } from '../docs/DocHeader';
+import { DocTable } from '../docs/DocTable';
+
+<Meta title="Get started/Principles" />
+
+<DocHeader category="Get started" kind="Guide" title="Principles" description="Criterios para decidir qué mostrar, cómo escribirlo y cómo debería funcionar." />
+
+## Deja claro qué se puede hacer
+
+Deja claro dónde está la persona, qué puede hacer y qué pasará después. Destaca una acción principal y deja las demás como apoyo. Revisa que ese orden se entienda también con más contenido o menos espacio.
+
+Usa nombres que describan la tarea y coincidan entre el punto de partida y el resultado. «Crear proyecto» permite anticipar mejor una acción que una etiqueta genérica como «Aceptar». Si una acción tiene consecuencias que requieren una decisión, explica esas consecuencias antes de ejecutarla.
+
+**En la práctica:** una tarjeta de proyecto muestra su nombre, una descripción breve y una acción de apertura identificable. Un icono de favorito tiene su propio nombre y estado; toda la tarjeta no adquiere automáticamente el mismo comportamiento.
+
+## Estados que ayudan a continuar
+
+Un estado debe explicar qué ocurre y ofrecer el siguiente paso que corresponda. Conserva los datos que la persona ya introdujo cuando una operación falla. Confirma el resultado con la respuesta real del servicio y mantén disponible una forma de recuperarse cuando sea posible.
+
+<DocTable label="Información útil en cada estado"
+  columns={["Estado", "Qué necesita saber la persona", "Decisión de composición"]}
+  rows={[
+    ["Vacío", "Qué puede aparecer aquí y cómo empezar.", "Distingue el primer uso de una búsqueda sin coincidencias; ofrece crear contenido o limpiar filtros según el caso."],
+    ["Carga", "Qué proceso está pendiente.", "Agrega contexto al indicador, evita envíos repetidos y retíralo cuando termine la operación."],
+    ["Selección", "Qué opción está activa y qué afecta.", "Sincroniza la apariencia con el estado del control y conserva una etiqueta estable."],
+    ["Error", "Qué no pudo completarse y cómo corregirlo.", "Asocia el mensaje al campo o proceso y conserva la información útil para reintentar."],
+    ["Resultado", "Qué cambió después de la acción.", "Muestra una confirmación proporcional a su importancia y comunícala sin mover el foco innecesariamente."],
+  ]}
+/>
+
+Las stories pueden demostrar cambios locales. Su documentación debe indicar cuándo un resultado vive solo en memoria y qué parte debe conectar la aplicación con un servicio.
+
+## Accesibilidad en el contexto real
+
+Cada componente resuelve lo que indica su documentación. Al integrarlo, completa las etiquetas, las relaciones con otros controles y el orden del foco. Prueba la tarea completa para comprobar que se pueda entender y terminar.
+
+Conserva etiquetas visibles para los campos, nombres específicos para acciones con iconos y mensajes comprensibles sin depender del color. Relaciona las instrucciones y errores con su control. Cuando desaparezca un elemento enfocado, dirige el foco a una posición útil dentro de la tarea.
+
+Comprueba teclado, lector de pantalla, ampliación de texto, movimiento reducido y los temas del producto. Los resultados automáticos aportan evidencia parcial; consulta [Accessibility](?path=/docs/resources-accessibility--docs) y los límites concretos de cada componente antes de integrar un patrón.
+
+## Usa el HTML que corresponde
+
+Usa enlaces para navegar, botones para ejecutar acciones y campos para ingresar datos. Si haces clicable una tarjeta, también necesitas resolver su nombre, foco e interacción con teclado.
+
+Compón los componentes desde su API pública y conserva sus responsabilidades. Una página puede aportar el `main`; las secciones internas aportan nombres y encabezados coherentes. Las pestañas y sus paneles necesitan relaciones explícitas, y una fila de actividad puede ser informativa aunque comparta estilos con una fila accionable.
+
+Usa [Components](?path=/docs/components-overview--docs) para elegir cada pieza por su propósito y [Patterns](?path=/docs/patterns-overview--docs) para examinar cómo se coordinan en un flujo. Al adaptar una composición, vuelve a comprobar sus nombres, estados y recorrido de foco.
+
+## Contraste definido por la superficie
+
+Define el fondo y el texto de cada bloque. Para una zona destacada, empieza con `Background/Strong` y `Text/Contrast`. Revisa también sus controles: pueden usar colores propios en vez de heredar los del contenedor.
+
+Las tarjetas, campos y zonas de lectura dentro de ese bloque deben restablecer su superficie y sus roles neutrales. Un texto claro heredado no puede mantenerse accidentalmente sobre una tarjeta clara. Comprueba la combinación completa y sus estados en los temas del producto; un nombre de token no acredita por sí solo el contraste final.
+
+<DocTable label="Contextos de superficie y contenido"
+  columns={["Zona", "Criterio de composición", "Revisión"]}
+  rows={[
+    ["Bloque de énfasis", "Background/Strong con Text/Contrast en el contexto de ese bloque.", "Título, descripción, iconos y enlaces sobre la superficie fuerte."],
+    ["Tarjeta de lectura", "Superficie Neutral y roles de texto Neutral propios.", "Texto principal, secundario, campos y valores; evita depender de la herencia exterior."],
+    ["Estado o acción", "Tokens del componente para reposo, selección, foco y disponibilidad.", "Cada estado debe seguir siendo perceptible sobre su superficie real."],
+  ]}
+/>
+
+Consulta [Foundations](?path=/docs/foundations-overview--docs) para orientar estas decisiones y [Design tokens](?path=/docs/foundations-design-tokens--docs) para examinar los roles disponibles.
+
+## Escribe con las mismas palabras
+
+Escribe las explicaciones y los ejemplos en español, con frases cortas y palabras habituales. Usa mayúscula al inicio: «Proyectos recientes» o «Guardar cambios». Llama igual a la misma cosa en todo el flujo.
+
+Los nombres de navegación y los rótulos de API se mantienen en inglés donde forman parte de la estructura común: **Overview**, **Accessibility**, **Implementation**, **Resources** y **API & Props**. El código conserva los identificadores exactos, como `IconToggleButton`, `isActive` u `onClick`; el nombre de lectura puede separar palabras, como Icon Toggle Button.
+
+Escribe mensajes de error con un problema y una acción posible. Usa etiquetas de selección estables y reserva la explicación del valor actual para su estado. Evita prometer que algo se guardó, envió o verificó cuando la implementación todavía no confirma ese resultado.
+
+## Documenta y prueba los cambios
+
+Si cambias algo, agrega ejemplos de los estados afectados y explica sus límites. Revisa que el código se pueda copiar, que las props existan y que los enlaces funcionen. Registra qué probaste: compilar o comparar una captura no alcanza para comprobar la interacción.
+
+- [Get started](?path=/docs/get-started-overview--docs): puesta en marcha y forma de consumir el código fuente.
+- [Contributing](?path=/docs/resources-contributing--docs): cómo proponer cambios y comprobarlos.

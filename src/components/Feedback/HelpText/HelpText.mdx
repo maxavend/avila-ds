@@ -1,0 +1,131 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Controls } from '../../../docs/NativeControls';
+import { DocTable } from '../../../docs/DocTable';
+import { DocHeader } from '../../../docs/DocHeader';
+import { DocTabs, DocPanel } from '../../../docs/DocTabs';
+import * as Stories from './HelpText.stories';
+
+<Meta of={Stories} />
+
+<DocHeader category="Formularios" title="HelpText" description="Una ayuda, un error o una confirmación junto a un campo." figmaUrl="https://www.figma.com/design/RVWrmLTShZ3UuEg2nzmqrg/?node-id=19989-1792" />
+
+<DocTabs>
+<DocPanel id="overview" label="Overview">
+
+## Uso
+
+Usa HelpText para explicar un requisito o cómo corregir un campo. Por ejemplo: «Usa al menos ocho caracteres». Evita repetir lo que ya dice la etiqueta.
+
+`Default`, `Error`, `Success` y `Disabled` determinan el tratamiento visual. El estado no ejecuta validaciones ni cambia por su cuenta la semántica del control asociado. Para una aclaración opcional y temporal, considera Tooltip.
+
+## Ejemplos
+
+### Playground
+
+Prueba el texto y la presencia del icono.
+
+<Canvas of={Stories.Playground} />
+
+#### API & Props
+
+Ajusta las props y prueba el resultado.
+
+<Controls of={Stories.Playground} />
+
+### Error
+
+Explica qué debe corregirse sin depender solo del color.
+
+<Canvas of={Stories.Error} />
+
+### Success
+
+Confirma un resultado cuando ayude a continuar.
+
+<Canvas of={Stories.Success} />
+
+### Without Icon
+
+Conserva el significado completo en el texto sin un icono.
+
+<Canvas of={Stories.WithoutIcon} />
+
+### Disabled
+
+La información acompaña un control no disponible, sin sustituir la explicación del motivo.
+
+<Canvas of={Stories.Disabled} />
+
+## Anatomía
+
+- **Icono opcional:** acompaña el estado; puede sustituirse con `icon` u ocultarse con `hasIcon`.
+- **Mensaje:** contenido textual recibido mediante `children`.
+
+</DocPanel>
+<DocPanel id="accessibility" label="Accessibility">
+
+## Accesibilidad
+
+Asigna un `id` al mensaje y referencia ese identificador desde `aria-describedby` en el campo. Si hay un error, configura también `aria-invalid` en el control.
+
+El componente no establece una región viva ni anuncia cambios automáticamente. Cuando un mensaje dinámico deba anunciarse, define la estrategia de anuncio en el formulario. Expresa el significado en el texto, además del icono y el color.
+
+### Keyboard
+
+El mensaje es texto y no entra por su cuenta en el recorrido de Tab. No lo conviertas en un control enfocable para forzar que se lea: enlázalo al input mediante `aria-describedby`. Si `children` contiene un enlace, escribe un texto de destino claro y verifica su lugar en el recorrido de foco.
+
+</DocPanel>
+<DocPanel id="implementation" label="Implementation">
+
+## Implementación
+
+HelpText acepta atributos de `div`. Usa las ayudas integradas de los campos del sistema cuando cubran el caso: así evitas duplicar mensajes. Para una composición propia, vincula explícitamente el control y la ayuda.
+
+### States & Content
+
+<DocTable
+  label="HelpText — opciones de implementación"
+  columns={["state", "Mensaje e icono predeterminado"]}
+  rows={[
+    [<><code>Default</code></>, "Instrucción o contexto, con icono informativo."],
+    [<><code>Error</code></>, "Problema y forma de corregirlo, con icono de advertencia."],
+    [<><code>Success</code></>, "Confirmación útil para continuar, con icono de verificación."],
+    [<><code>Disabled</code></>, "Información vinculada a un control no disponible, con icono informativo."],
+  ]}
+/>
+
+No hay tamaños ni estado interno. `children` recibe el contenido; `state` aplica el tratamiento visual que determina la aplicación. `hasIcon={false}` retira el icono automático. Un `icon` propio tiene prioridad sobre `hasIcon`, incluso cuando este es `false`; omite también `icon` si necesitas solo texto.
+
+Mantén el mensaje en una oración breve y accionable. Para errores, identifica el problema y la corrección; para ayuda inicial, explica un requisito que no resulte evidente en la etiqueta. Evita anunciar éxito en cada pulsación si no aporta una confirmación útil.
+
+```tsx
+import { HelpText } from './src/components';
+
+export function Codigo() {
+  return (
+    <div>
+      <label htmlFor="codigo">Código de acceso</label>
+      <input id="codigo" aria-describedby="codigo-ayuda" />
+      <HelpText id="codigo-ayuda">Introduce los seis dígitos recibidos.</HelpText>
+    </div>
+  );
+}
+```
+
+Dentro de los campos del DS, la ayuda despliega su altura y escalona icono y texto; de forma aislada se muestra inmediatamente. Las transiciones respetan la preferencia de movimiento reducido. Consulta [Motion](?path=/docs/foundations-motion--docs).
+
+</DocPanel>
+<DocPanel id="resources" label="Resources">
+
+## Relacionados
+
+- [Text Input](?path=/docs/components-forms-textinput--docs): para campos con ayuda integrada.
+- [Text Area](?path=/docs/components-forms-textarea--docs): para respuestas de varias líneas.
+- [Tooltip](?path=/docs/components-data-display-tooltip--docs): para aclaraciones opcionales.
+
+## Referencia
+
+[Ver HelpText en Figma](https://www.figma.com/design/RVWrmLTShZ3UuEg2nzmqrg/?node-id=19989-1792).
+
+</DocPanel>
+</DocTabs>

@@ -1,0 +1,87 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { DocHeader } from './docs/DocHeader';
+import { DocTable } from './docs/DocTable';
+import { TokenSummary } from './docs/foundations/FoundationSamples';
+import { TokenExample } from './docs/foundations/ColorUseCases';
+import * as TokensStories from './Tokens.stories';
+
+<Meta of={TokensStories} />
+
+<DocHeader category="Foundations" kind="Guide" title="Design tokens" description="Cómo usar los valores de Figma en CSS, configurar los temas y actualizar los tokens." />
+
+## Valores y usos
+
+Los tokens **Primitive** guardan valores, como un color o una medida. Los **Semantic** les dan un uso, como texto, fondo o acción principal. Los estilos compuestos agrupan propiedades de texto o efectos. Usa los tokens semánticos en la interfaz para que cada elemento se adapte al tema.
+
+<TokenSummary />
+
+Las guías visuales están separadas por fundamento: [Colors](?path=/docs/foundations-colors--docs), [Typography](?path=/docs/foundations-typography--docs), [Spacing](?path=/docs/foundations-spacing--docs), [Radius](?path=/docs/foundations-radius--docs) y [Elevation](?path=/docs/foundations-elevation--docs). [Motion](?path=/docs/foundations-motion--docs) documenta las opciones de comportamiento de la implementación.
+
+## Un token en la interfaz
+
+Este botón usa **Primary / Background / Default** para su fondo. El token sigue siendo el mismo al cambiar de tema; cambia el color al que apunta. Pruébalo en el ejemplo.
+
+<TokenExample />
+
+La variable mantiene el mismo nombre en los cuatro temas. Así puedes cambiar de marca o apariencia sin volver a elegir colores para cada componente. Consulta [Colors](?path=/docs/foundations-colors--docs) para explorar otras intenciones y las paletas.
+
+## Nombres y consumo
+
+Carga `src/index.css` una vez desde la entrada de la aplicación. La utilidad Tailwind conserva la ruta de Figma sin el prefijo `Color/`; en CSS usa la variable completa.
+
+<DocTable label="Equivalencias de tokens y utilidades" codeColumns={[0, 1, 2]} columns={['Decisión de Figma', 'Utilidad Tailwind', 'Variable CSS']} rows={[
+  ['Color/Primary/Background/Default', 'bg-primary-background-default', '--avila-semantic-color-primary-background-default'],
+  ['Color/Neutral/Text/Default', 'text-neutral-text-default', '--avila-semantic-color-neutral-text-default'],
+  ['Color/Neutral/Background/Surface/Level 0', 'bg-neutral-background-surface-level-0', '--avila-semantic-color-neutral-background-surface-level-0'],
+  ['Spacing/Medium', 'gap-medium o p-medium', '--avila-semantic-spacing-medium'],
+  ['Radius/Medium', 'rounded-medium', '--avila-semantic-radius-medium'],
+  ['Typography/Body/Base/Regular', 'text-body-base font-regular', '--avila-text-body-base-regular'],
+  ['Effect/Elevation/Down/S', 'shadow-elevation-down-s', '--avila-effect-elevation-down-s'],
+]} />
+
+```css
+.superficie {
+  padding: var(--avila-semantic-spacing-base);
+  border-radius: var(--avila-semantic-radius-large);
+  background: var(--avila-semantic-color-neutral-background-surface-level-0);
+  color: var(--avila-semantic-color-neutral-text-default);
+  font: var(--avila-text-body-base-regular);
+}
+```
+
+Los estilos `--avila-text-*` son valores compuestos para `font`. Las sombras `--avila-effect-*` se aplican mediante `box-shadow`. Carga también las fuentes que utilice tu integración; los tokens de familia no descargan sus archivos.
+
+## Theming
+
+Declara **ambos atributos** en cada frontera de tema, incluso cuando una sección tenga un tema diferente al de su contenedor. Sin atributos se utiliza Avila claro.
+
+<DocTable label="Configuración de los cuatro temas" codeColumns={[1, 2]} columns={['Modo', 'data-brand', 'data-appearance']} rows={[
+  ['Avila', 'avila', 'light'], ['Avila Dark', 'avila', 'dark'], ['Base', 'base', 'light'], ['Base Dark', 'base', 'dark'],
+]} />
+
+```html
+<div data-brand="avila" data-appearance="light">
+  <section data-brand="base" data-appearance="dark">...</section>
+</div>
+```
+
+Las cuatro muestras aplican los mismos roles de superficie, texto y acción. Avila combina Primary Valle y neutros Neutral; Base combina Primary Blue y neutros Slate. Cada muestra declara sus atributos para comparar los cuatro temas a la vez. El marco editorial sigue el tema seleccionado en Storybook.
+
+<Canvas of={TokensStories.Galería} />
+
+## Fuente y mantenimiento
+
+La fuente de esta documentación es `src/design-tokens/figma/*.tokens.json`, el snapshot DTCG del archivo Figma. Las paletas, los alias, las dimensiones y los estilos de las muestras se leen de esos archivos. Las extensiones locales Valle 25 y Slate se declaran en `src/design-tokens/local.tokens.json` y se generan por separado, sin alterar la huella verificada de Figma. Los ajustes locales de alias están en `src/design-tokens/semantic-overrides.json`. Tanto los componentes como las muestras usan los valores que resultan de esos ajustes. Los valores HEX mostrados por el explorador se resuelven para el modo seleccionado, incluido su canal alfa cuando existe.
+
+1. Actualiza el snapshot desde Figma cuando cambie una decisión compartida.
+2. Ejecuta `npm run tokens` para generar `avila-tokens.css` y `tailwind-theme.css`.
+3. Ejecuta `npm run check:tokens` y revisa las muestras en los modos afectados.
+4. Actualiza la guía de uso y los componentes que usan el token.
+
+No edites los CSS generados a mano. El pipeline y las equivalencias de migración están descritos en `docs/tokens.md` del repositorio.
+
+## Cuándo agregar un token
+
+Una variable nueva debe representar una decisión compartida con usos reales. Las opciones CSS `--motion-*` de los componentes son configuración de comportamiento y no pertenecen a la colección actual de tokens de Figma. Revisa [Motion](?path=/docs/foundations-motion--docs) para conocer ese alcance.
+
+Para usar los componentes sigue [For developers](?path=/docs/get-started-for-developers--docs). Para proponer cambios compartidos consulta [Contributing](?path=/docs/resources-contributing--docs).

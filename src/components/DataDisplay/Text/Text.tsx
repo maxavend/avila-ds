@@ -2,8 +2,8 @@ import * as React from 'react';
 import { cn } from '../../../lib/utils';
 
 /**
- * Rol tipográfico: define tamaño, interlineado y peso con un token `text-<rol>`.
- * Mantén la lista sincronizada con `TEXT_ROLES` de `lib/utils`.
+ * Rol tipográfico. Cada rol aplica un estilo de texto del Figma (`TEXT_STYLES` en
+ * `lib/utils`) y su peso por defecto.
  */
 export type TextVariant =
   | 'display'
@@ -28,8 +28,11 @@ export type TextTone =
   | 'danger'
   | 'inherit';
 
-/** Peso que reemplaza el del rol cuando la jerarquía lo requiere. */
-export type TextWeight = 'regular' | 'medium' | 'bold';
+/**
+ * Peso que reemplaza el del rol cuando la jerarquía lo requiere. Figma define
+ * Regular, Medium y Semibold; `bold` se conserva como alias de `semibold`.
+ */
+export type TextWeight = 'regular' | 'medium' | 'semibold' | 'bold';
 
 /** Props del componente Text. */
 export interface TextProps extends React.HTMLAttributes<HTMLElement> {
@@ -45,15 +48,16 @@ export interface TextProps extends React.HTMLAttributes<HTMLElement> {
   truncate?: boolean | number;
 }
 
+// Rol → estilo de texto Figma (tamaño/interlineado) + peso por defecto.
 const VARIANT_STYLES: Record<TextVariant, string> = {
-  display: 'text-display',
-  'heading-lg': 'text-heading-lg',
-  'heading-md': 'text-heading-md',
-  label: 'text-label',
-  'label-sm': 'text-label-sm',
-  body: 'text-body',
-  'body-sm': 'text-body-sm',
-  caption: 'text-caption',
+  display: 'text-headline-h1 font-semibold',
+  'heading-lg': 'text-headline-h2 font-semibold',
+  'heading-md': 'text-headline-h3 font-semibold',
+  label: 'text-body-base font-medium',
+  'label-sm': 'text-body-small font-medium',
+  body: 'text-body-base font-regular',
+  'body-sm': 'text-body-small font-regular',
+  caption: 'text-body-caption font-regular',
 };
 
 const DEFAULT_ELEMENT: Record<TextVariant, React.ElementType> = {
@@ -82,17 +86,16 @@ const TONE_STYLES: Record<TextTone, string | undefined> = {
   inherit: undefined,
 };
 
-// `font-normal` en vez de `font-regular`: twMerge lee `font-regular` como familia
-// y eliminaría `font-sans`.
 const WEIGHT_STYLES: Record<TextWeight, string> = {
-  regular: 'font-normal',
+  regular: 'font-regular',
   medium: 'font-medium',
-  bold: 'font-bold',
+  semibold: 'font-semibold',
+  bold: 'font-semibold',
 };
 
 /**
  * Texto con un rol tipográfico del sistema. Reemplaza combinaciones sueltas como
- * `text-base/[20px] font-medium` por un rol con nombre, color semántico y
+ * `text-[16px]/[20px] font-medium` por un rol con nombre, color semántico y
  * elemento semántico por defecto.
  */
 export const Text = ({
@@ -115,7 +118,7 @@ export const Text = ({
     <Component
       ref={ref}
       className={cn(
-        'm-0 font-sans',
+        't-data-colors m-0 font-sans',
         VARIANT_STYLES[variant],
         TONE_STYLES[resolvedTone],
         weight && WEIGHT_STYLES[weight],

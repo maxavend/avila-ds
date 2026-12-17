@@ -4,6 +4,7 @@
 
 import * as React from 'react';
 import { cn } from '../../../lib/utils';
+import { AnimatedCount } from './AnimatedCount';
 
 // ============================================================================
 // TYPES
@@ -33,32 +34,32 @@ export interface BadgeProps extends Omit<React.ComponentProps<'div'>, 'children'
 /** Mapeo de estilos por variante (Solid vs Soft) */
 const VARIANT_STYLES: Record<BadgeVariant, { solid: string; soft: string }> = {
   Secondary: {
-    solid: "bg-secondary-bg-default text-neutral-text-contrast",
-    soft: "bg-secondary-bg-soft text-secondary-text-default",
+    solid: "bg-info-background-default text-neutral-text-contrast",
+    soft: "bg-info-background-soft text-info-text-default",
   },
   Danger: {
-    solid: "bg-danger-bg-default text-neutral-text-contrast",
-    soft: "bg-danger-bg-soft text-danger-text-default",
+    solid: "bg-danger-background-default text-neutral-text-contrast",
+    soft: "bg-danger-background-soft text-danger-text-default",
   },
   Success: {
-    solid: "bg-success-bg-default text-neutral-text-contrast",
-    soft: "bg-success-bg-soft text-success-text-default",
+    solid: "bg-success-background-default text-neutral-text-contrast",
+    soft: "bg-success-background-soft text-success-text-default",
   },
   Warning: {
-    solid: "bg-warning-bg-default text-neutral-text-headline",
-    soft: "bg-warning-bg-soft text-warning-text-default",
+    solid: "bg-warning-background-default text-[var(--ds-warning-foreground)]",
+    soft: "bg-warning-background-soft text-warning-text-default",
   },
   Accent: {
-    solid: "bg-accent-bg-default text-neutral-text-contrast",
-    soft: "bg-accent-bg-soft text-accent-text-default",
+    solid: "bg-accent-background-default text-neutral-text-contrast",
+    soft: "bg-accent-background-soft text-accent-text-default",
   },
   Neutral: {
-    solid: "bg-neutral-bg-default text-neutral-text-contrast",
-    soft: "bg-neutral-bg-soft text-neutral-text-headline",
+    solid: "bg-neutral-background-default text-neutral-text-contrast",
+    soft: "bg-neutral-background-soft text-neutral-text-headline",
   },
   Disabled: {
-    solid: "bg-neutral-bg-action-disabled text-neutral-text-action-disabled",
-    soft: "bg-neutral-bg-action-disabled text-neutral-text-action-disabled",
+    solid: "bg-neutral-background-state-disabled text-neutral-text-state-disabled",
+    soft: "bg-neutral-background-state-disabled text-neutral-text-state-disabled",
   },
 };
 
@@ -89,7 +90,8 @@ export const Badge = React.memo(({
       aria-label={label?.toString() || 'Notification'}
       className={cn(
         // Base
-        "inline-flex items-center justify-center rounded-full overflow-hidden  ",
+        "t-data-colors inline-flex items-center justify-center rounded-full overflow-hidden",
+        isOverlay && variant !== 'Disabled' && 't-badge-entry',
         // Color
         appliedStyles,
         // Sizing
@@ -100,9 +102,9 @@ export const Badge = React.memo(({
       )}
       {...props}
     >
-      {!isUndefined && label && (
+      {!isUndefined && label !== undefined && (
         <span className="font-sans text-[12px] font-medium leading-[14px] whitespace-nowrap">
-          {label}
+          {typeof label === 'number' ? <AnimatedCount value={label} /> : label}
         </span>
       )}
     </div>

@@ -30,7 +30,7 @@ export const BreadcrumbItem = ({
       <a
         className={cn(
           "t-control-colors flex items-center gap-2 no-underline  ",
-          "font-medium text-base/[20px]",
+          "font-medium text-body-base/[20px]",
           isActive 
             ? "text-primary-text-default cursor-default pointer-events-none" 
             : "text-neutral-text-soft hover:text-neutral-text-default cursor-pointer",

@@ -19,7 +19,7 @@ const STATE_STYLES: Record<HelpTextState, string> = {
   Default: "text-neutral-text-default",
   Error: "text-danger-text-default",
   Success: "text-success-text-default",
-  Disabled: "text-neutral-text-action-disabled",
+  Disabled: "text-neutral-text-state-disabled",
 };
 
 export const HelpText = React.memo(({
@@ -54,7 +54,7 @@ export const HelpText = React.memo(({
     <div 
       ref={ref}
       className={cn(
-        "flex items-start gap-2 w-full shrink-0 font-sans font-normal text-base/[20px] py-0",
+        "t-data-colors flex items-start gap-2 w-full shrink-0 font-sans font-regular text-body-base/[20px] py-0",
         STATE_STYLES[state],
         className
       )}

@@ -1,0 +1,121 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Controls } from '../../../docs/NativeControls';
+import { DocHeader } from '../../../docs/DocHeader';
+import { DocTabs, DocPanel } from '../../../docs/DocTabs';
+import * as Stories from './DatePicker.stories';
+
+<Meta of={Stories} />
+
+<DocHeader category="Formularios" title="DatePicker" description="Un campo que abre un calendario para elegir una fecha o un rango." figmaUrl="https://www.figma.com/design/RVWrmLTShZ3UuEg2nzmqrg/?node-id=19989-1790" />
+
+<DocTabs>
+<DocPanel id="overview" label="Overview">
+
+## Uso
+
+Usa DatePicker para elegir una fecha desde un campo con calendario. Si el calendario debe quedar siempre visible, usa Calendar.
+
+Indica qué fecha estás pidiendo en la etiqueta. Usa `mode="single"` para un día y `mode="range"` para un período. La fecha se muestra como `dd/MM/yyyy`. Explica junto al campo las restricciones del producto.
+
+## Ejemplos
+
+### Playground
+
+Abre el calendario y elige un día.
+
+<Canvas of={Stories.Playground} />
+
+#### API & Props
+
+Ajusta las props y prueba el resultado.
+
+<Controls of={Stories.Playground} />
+
+### Range
+
+Selecciona el inicio y después el final del período.
+
+<Canvas of={Stories.Range} />
+
+### With Error
+
+La aplicación valida y agrega el mensaje de ayuda.
+
+<Canvas of={Stories.WithError} />
+
+### Read Only
+
+Conserva una selección visible sin abrir ni limpiar el calendario.
+
+<Canvas of={Stories.ReadOnly} />
+
+### Disabled
+
+Muestra una selección no disponible para interacción.
+
+<Canvas of={Stories.Disabled} />
+
+## Anatomía
+
+- **Etiqueta:** identifica la fecha o período.
+- **Disparador:** muestra placeholder o selección formateada.
+- **Control de limpieza:** retira el valor seleccionado.
+- **Panel de calendario:** permite explorar y seleccionar.
+- **Ayuda:** explica condiciones o errores.
+
+</DocPanel>
+<DocPanel id="accessibility" label="Accessibility">
+
+## Accesibilidad
+
+El disparador comunica apertura y disponibilidad mediante ARIA. Enter o Espacio abre el calendario y Escape lo cierra. El botón de limpieza tiene el nombre «Limpiar selección».
+
+Actualmente la etiqueta usa `htmlFor` sobre un contenedor `div`; el disparador no enlaza esa etiqueta ni la ayuda mediante ARIA y el error no establece `aria-invalid`. Verifica un nombre y mensajes accesibles en la integración. `isMandatory` añade solo el indicador visual; la validación y el envío son responsabilidad de la aplicación.
+
+### Keyboard
+
+Tab enfoca el disparador y, si existe, el botón de limpieza. Al abrir no hay un traslado explícito del foco al calendario; comprueba el acceso al panel con Tab. Escape cierra, pero no implementa un retorno explícito de foco al disparador. El panel usa el rol `dialog` sin bloqueo modal del foco.
+
+</DocPanel>
+<DocPanel id="implementation" label="Implementation">
+
+## Implementación
+
+La apertura es interna, pero la selección es controlada: devuelve el valor de `onDateChange` en `selectedDate` o el de `onRangeChange` en `selectedRange`. Los callbacks pueden recibir `undefined` al limpiar. No se crea un input nativo para el envío y el componente no expone las restricciones de fechas de Calendar; valida las condiciones de negocio en la aplicación.
+
+### States & Sizes
+
+`size` admite `L` (predeterminado) y `M`. `state` admite `Default`, `Error`, `Success`, `Read Only` y `Disabled`, además de los valores heredados `Hover` y `Pressed`. Usa preferentemente `readOnly` y `disabled` para expresar disponibilidad. `disabled` tiene prioridad y bloquea la apertura y la limpieza.
+
+La selección de un día cierra el panel. En un intervalo, el primer día define el inicio y el segundo completa el período; elegir un día anterior reinicia el comienzo. `isFilled` se conserva en las props, pero no determina el valor mostrado: la presentación se deriva de `selectedDate` o `selectedRange`.
+
+El componente no admite `defaultValue`, `name` ni `required` nativos. Para enviar datos, transforma la selección conservada por la aplicación al formato que espera el servicio; no dependas del texto visual localizado como formato de persistencia.
+
+```tsx
+import { useState } from 'react';
+import { DatePicker } from './src/components';
+
+export function StartDateField() {
+  const [date, setDate] = useState<Date>();
+  return <DatePicker label="Fecha de inicio" selectedDate={date}
+    onDateChange={setDate} helpText="Elige el primer día del proyecto." />;
+}
+```
+
+El calendario abre desde su trigger y conserva la superficie durante el cierre; los cambios de mes tienen continuidad direccional. Las transiciones respetan la preferencia de movimiento reducido. Consulta [Motion](?path=/docs/foundations-motion--docs).
+
+</DocPanel>
+<DocPanel id="resources" label="Resources">
+
+## Relacionados
+
+- [Calendar](?path=/docs/components-forms-calendar--docs): para mantener el calendario visible sin un campo desplegable.
+- [Text Input](?path=/docs/components-forms-textinput--docs): para capturar un dato de una sola línea sin un comportamiento especializado.
+- [Help Text](?path=/docs/components-forms-helptext--docs): para presentar instrucciones o validación junto al campo.
+
+## Referencia
+
+[Ver DatePicker en Figma](https://www.figma.com/design/RVWrmLTShZ3UuEg2nzmqrg/?node-id=19989-1790).
+
+</DocPanel>
+</DocTabs>

@@ -30,7 +30,7 @@ export interface CountryFlagProps {
 
 /**
  * CountryFlag — Renderiza la bandera de un país como SVG vectorial
- * con bordes suaves (rounded-sm) para integrarse en la TopBar.
+ * con bordes suaves (rounded-extra-small) para integrarse en la TopBar.
  * Soporta los países de operación de Ávila (Chile, Argentina, Brasil, etc.)
  */
 export const CountryFlag = ({
@@ -49,7 +49,7 @@ export const CountryFlag = ({
   return (
     <span
       className={
-        'inline-flex rounded-sm overflow-hidden shrink-0 leading-none ' + (className || '')
+        'inline-flex rounded-extra-small overflow-hidden shrink-0 leading-none ' + (className || '')
       }
       style={{ height }}
     >

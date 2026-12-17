@@ -1,0 +1,52 @@
+.color-usage { container: color-usage / inline-size; margin: 2rem 0 3rem; font-family: Poppins, sans-serif; color: var(--avila-semantic-color-neutral-text-default); }
+.color-usage * { box-sizing: border-box; }
+.color-usage h3 { margin: 0; font: var(--avila-text-body-base-medium); color: var(--avila-semantic-color-neutral-text-headline); }
+.color-usage p { margin: .75rem 0 0; font: var(--avila-text-body-small-regular); line-height: 1.8; }
+.color-usage code { font: .75rem/1.75 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+.color-usage-theme { width: min(100%, 240px); margin-bottom: 2rem; }
+.color-intent-layout { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: var(--avila-semantic-spacing-extra-large); align-items: start; }
+.color-intent-choices { display: grid; gap: var(--avila-semantic-spacing-small); }
+.color-intent-choices .color-intent-choice { width: 100%; justify-content: start; text-decoration: none; }
+.color-intent-choices .color-intent-choice[aria-pressed='true'] { background: var(--avila-semantic-color-neutral-background-canvas); color: var(--avila-semantic-color-neutral-text-headline); }
+.color-usage-stage { padding: var(--avila-semantic-spacing-extra-large); border: 0; border-radius: var(--avila-semantic-radius-large); background: var(--avila-semantic-color-neutral-background-canvas); color: var(--avila-semantic-color-neutral-text-default); }
+.color-usage-surface { padding: var(--avila-semantic-spacing-large); border: 0; border-radius: var(--avila-semantic-radius-medium); background: var(--avila-semantic-color-neutral-background-surface-level-0); color: var(--avila-semantic-color-neutral-text-default); }
+.color-example-toolbar { display: flex; align-items: center; gap: var(--avila-semantic-spacing-medium); color: var(--avila-semantic-color-neutral-text-headline); font: var(--avila-text-body-small-medium); }
+.color-example-file { display: flex; align-items: start; gap: var(--avila-semantic-spacing-base); margin-block: var(--avila-semantic-spacing-extra-large); }
+.color-example-file strong { display: block; font: var(--avila-text-body-base-medium); color: var(--avila-semantic-color-neutral-text-headline); }
+.color-example-file p { margin-top: var(--avila-semantic-spacing-small); }
+.color-example-file-icon { display: grid; place-items: center; flex-shrink: 0; width: 48px; height: 48px; border-radius: var(--avila-semantic-radius-medium); background: var(--avila-semantic-color-neutral-background-canvas); color: var(--avila-semantic-color-neutral-text-soft); }
+.color-intent-message { display: flex; align-items: start; gap: var(--avila-semantic-spacing-base); padding: var(--avila-semantic-spacing-large); border: 0; border-radius: var(--avila-semantic-radius-medium); }
+.color-intent-message > svg { flex-shrink: 0; }
+.color-intent-message h3 { color: inherit; }
+.color-intent-message p { margin-top: var(--avila-semantic-spacing-medium); }
+.color-usage-explanation { margin-top: var(--avila-semantic-spacing-large); }
+.color-usage-explanation p { color: var(--avila-semantic-color-neutral-text-soft); }
+.color-neutral-layout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: start; gap: var(--avila-semantic-spacing-extra-large); }
+.color-neutral-canvas-label { margin: 0 0 1.25rem !important; font: var(--avila-text-body-small-medium) !important; }
+.color-neutral-header > span { display: block; margin-bottom: var(--avila-semantic-spacing-base); color: var(--avila-semantic-color-neutral-text-soft); font: var(--avila-text-body-caption-regular); }
+.color-neutral-header h3 { font: var(--avila-text-headline-h3-medium); }
+.color-neutral-header + div { margin-block: var(--avila-semantic-spacing-large); }
+.color-neutral-fields { display: grid; gap: var(--avila-semantic-spacing-large); }
+.color-neutral-notes { display: grid; gap: var(--avila-semantic-spacing-extra-large); list-style: none; margin: 0; padding: 0; }
+.color-neutral-notes code { display: block; margin-top: var(--avila-semantic-spacing-medium); color: var(--avila-semantic-color-neutral-text-soft); }
+.color-token-example { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--avila-semantic-spacing-extra-large); }
+.color-token-steps { display: grid; gap: var(--avila-semantic-spacing-large); list-style: none; margin: 0; padding: 0; }
+.color-token-steps li { display: flex; gap: var(--avila-semantic-spacing-base); }
+.color-token-steps li > span { display: grid; place-items: center; width: 28px; height: 28px; flex: 0 0 28px; border-radius: var(--avila-semantic-radius-full); background: var(--avila-semantic-color-neutral-background-canvas); font: var(--avila-text-body-small-medium); }
+.color-token-steps li > div { min-width: 0; }
+.color-token-steps i { display: inline-block; width: 20px; height: 20px; margin-right: .5rem; border-radius: var(--avila-semantic-radius-extra-small); vertical-align: middle; }
+.color-token-steps code { display: block; margin-top: var(--avila-semantic-spacing-small); }
+.color-token-preview { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+.color-token-preview > span { font: var(--avila-text-body-small-medium); }
+.color-token-button { margin-block: var(--avila-semantic-spacing-extra-large) var(--avila-semantic-spacing-base); }
+.color-token-copy { display: flex; align-items: center; justify-content: space-between; gap: var(--avila-semantic-spacing-base); flex-wrap: wrap; margin-top: var(--avila-semantic-spacing-extra-large); padding-top: var(--avila-semantic-spacing-large); border-top: 1px solid var(--avila-semantic-color-neutral-border-subtle); }
+.color-usage-status { min-height: 1.75em; }
+@container color-usage (max-width: 700px) {
+  .color-intent-layout, .color-neutral-layout, .color-token-example { grid-template-columns: minmax(0, 1fr); }
+  .color-intent-choices { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .color-usage-stage { padding: var(--avila-semantic-spacing-large); }
+}
+@container color-usage (max-width: 430px) {
+  .color-intent-choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .color-usage-stage, .color-usage-surface, .color-intent-message { padding: var(--avila-semantic-spacing-base); }
+}

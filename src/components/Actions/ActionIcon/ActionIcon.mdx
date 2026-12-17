@@ -1,0 +1,110 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Controls } from '../../../docs/NativeControls';
+import { DocHeader } from '../../../docs/DocHeader';
+import { DocTabs, DocPanel } from '../../../docs/DocTabs';
+import * as Stories from './ActionIcon.stories';
+
+<Meta of={Stories} />
+
+<DocHeader category="Acciones" title="ActionIcon" description="Una acción con icono para barras de herramientas. Puede mostrar un punto o un contador de notificaciones." figmaUrl="https://www.figma.com/design/RVWrmLTShZ3UuEg2nzmqrg/?node-id=19989-411" />
+
+<DocTabs>
+<DocPanel id="overview" label="Overview">
+
+## Uso
+
+Usa ActionIcon para agregar, editar o abrir notificaciones desde una barra de herramientas o una fila. Si la acción necesita texto visible, usa Button. Si necesita destacar más, usa IconButton.
+
+### Elige la intención
+
+- **Neutral:** acciones de apoyo que comparten espacio con el contenido.
+- **Theme:** acciones que necesitan el color principal del sistema.
+- **Danger:** acciones destructivas, acompañadas de una explicación de sus consecuencias cuando corresponda.
+
+Usa `badge` para señalar novedades: un punto si hay algo pendiente, una cantidad si importa saber cuánto. Incluye esa información también en el nombre accesible o en el contenido.
+
+## Ejemplos
+
+### Prueba las variantes
+
+Usa los controles para cambiar variante, tamaño e icono. Despliega el código de los ejemplos para reutilizarlos.
+
+<Canvas of={Stories.Playground} />
+
+#### API & Props
+
+Ajusta las props y prueba el resultado.
+
+<Controls of={Stories.Playground} />
+
+### Variantes
+
+Compara las tres intenciones con la misma acción y tamaño.
+
+<Canvas of={Stories.Variants} />
+
+### Con notificaciones
+
+Incluye el número de novedades en el nombre accesible del botón.
+
+<Canvas of={Stories.WithBadge} />
+
+### Deshabilitado
+
+Explica cerca del control por qué la acción no está disponible.
+
+<Canvas of={Stories.Disabled} />
+
+## Anatomía
+
+- **Superficie interactiva:** botón que contiene el icono.
+- **Icono:** identifica la acción mediante un nombre de Lucide o un nodo React.
+- **Indicador opcional:** Badge superpuesto para novedades o cantidades.
+
+</DocPanel>
+<DocPanel id="accessibility" label="Accessibility">
+
+## Accesibilidad
+
+El componente usa un `button` nativo con foco visible. Agrega `aria-label` o `aria-labelledby`: el icono por sí solo no comunica un nombre suficiente.
+
+Usa `Tab` y `Mayús + Tab` para recorrer los controles habilitados; `Enter` o `Espacio` ejecutan la acción del botón enfocado.
+
+`disabled` y `state="Disabled"` bloquean la interacción y retiran el control del recorrido de tabulación. Los tamaños `M` y `S` son compactos; considera el espacio entre objetivos y el contexto táctil al elegirlos.
+
+</DocPanel>
+<DocPanel id="implementation" label="Implementation">
+
+## Implementación
+
+Los tamaños son `L`, `M` y `S`. Elige una escala coherente dentro de la misma barra de herramientas; evita reducir el objetivo solo para hacer caber más acciones. Usa `type="button"` dentro de formularios para evitar envíos accidentales. El badge no gestiona las notificaciones ni sus anuncios; la aplicación debe actualizar el contenido.
+
+Los valores `Hover` y `Pressed` de `state` están obsoletos. Omite `state` para que los estilos respondan a la interacción real.
+
+`badge={{}}` muestra un punto de notificación por defecto. Para mostrar una cantidad, agrega `badge={{ label: 3, isUndefined: false }}` y actualiza también el nombre accesible, por ejemplo «Notificaciones: 3 sin leer».
+
+```tsx
+import { ActionIcon } from './src/components';
+
+export function Agregar({ onAdd }: { onAdd: () => void }) {
+  return <ActionIcon type="button" icon="Plus" aria-label="Agregar elemento" onClick={onAdd} />;
+}
+```
+
+El feedback de interacción usa la escala compartida; los badges de notificación aparecen con un pop discreto. Las transiciones respetan la preferencia de movimiento reducido. Consulta [Motion](?path=/docs/foundations-motion--docs).
+
+</DocPanel>
+<DocPanel id="resources" label="Resources">
+
+## Relacionados
+
+- [IconButton](?path=/docs/components-actions-iconbutton--docs): para una acción con mayor énfasis visual.
+- [Button](?path=/docs/components-actions-button--docs): para una acción con etiqueta visible.
+- [Badge](?path=/docs/components-data-display-badge--docs): para representar cantidades o novedades.
+
+## Referencia
+
+[Ver ActionIcon en Figma](https://www.figma.com/design/RVWrmLTShZ3UuEg2nzmqrg/?node-id=19989-411).
+
+</DocPanel>
+</DocTabs>

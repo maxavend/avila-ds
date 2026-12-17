@@ -92,7 +92,7 @@ export function IconSwap({ value, renderIcon, style }: IconSwapProps) {
     if (!previous) return undefined;
 
     const cycleId = state.cycleId;
-    const outgoing = rootRef.current?.querySelector<Element>(':scope > [data-icon="previous"]') ?? null;
+    const outgoing = rootRef.current?.querySelector<Element>(':scope > [data-icon="b"]') ?? null;
     return waitForCssMotion(outgoing, () => {
       setState(current => (
         current.cycleId === cycleId
@@ -107,13 +107,13 @@ export function IconSwap({ value, renderIcon, style }: IconSwapProps) {
   const layers = state.previous ? [state.previous, state.current] : [state.current];
 
   return (
-    <span ref={rootRef} className="t-icon-swap" data-state={state.previous ? 'swap' : 'current'} style={style} aria-hidden="true">
+    <span ref={rootRef} className="t-icon-swap" data-state="a" data-swapping={state.previous ? '' : undefined} style={style} aria-hidden="true">
       {layers.map((layer, index) => {
         const slot: IconSwapSlot = index === layers.length - 1 ? 'current' : 'previous';
         const rendered = renderIcon(layer.value, slot);
         return rendered
           ? (
-              <span key={layer.id} className="t-icon" data-icon={slot} inert={slot === 'previous' ? true : undefined}>
+              <span key={layer.id} className="t-icon" data-icon={slot === 'current' ? 'a' : 'b'} inert={slot === 'previous' ? true : undefined}>
                 {rendered}
               </span>
             )

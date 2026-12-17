@@ -65,13 +65,13 @@ const SIZE_STYLES: Record<DatePickerSize, string> = {
 };
 
 const STATE_STYLES: Record<DatePickerState, string> = {
-  Default: 'bg-neutral-bg-surface-level-2 border-neutral-border-soft',
-  Hover: 'bg-neutral-bg-surface-level-2 border-neutral-border-soft shadow-card-overlay-s',
-  Pressed: 'bg-neutral-bg-surface-level-2 border-secondary-border-default shadow-card-active-ring',
-  Error: 'bg-neutral-bg-surface-level-2 border-danger-border-default text-danger-text-default',
-  Success: 'bg-neutral-bg-surface-level-2 border-success-border-default text-success-text-default',
-  'Read Only': 'bg-neutral-bg-subtle border-neutral-border-action-disabled',
-  Disabled: 'bg-neutral-bg-action-disabled border-transparent cursor-not-allowed',
+  Default: 'bg-neutral-background-surface-level-0 border-neutral-border-soft',
+  Hover: 'bg-neutral-background-surface-level-0 border-neutral-border-soft shadow-elevation-down-s',
+  Pressed: 'bg-neutral-background-surface-level-0 border-primary-border-default',
+  Error: 'bg-neutral-background-surface-level-0 border-danger-border-default text-danger-text-default',
+  Success: 'bg-neutral-background-surface-level-0 border-success-border-default text-success-text-default',
+  'Read Only': 'bg-neutral-background-subtle border-neutral-border-state-disabled',
+  Disabled: 'bg-neutral-background-surface-level-0 border-neutral-border-state-disabled cursor-not-allowed',
 };
 
 // ============================================================================
@@ -209,9 +209,9 @@ export const DatePicker = React.memo(({
         <label
           htmlFor={triggerId}
           className={cn(
-            'flex items-center w-full font-sans font-medium text-base leading-[20px] px-[2px] overflow-hidden',
+            'flex items-center w-full font-sans font-medium text-body-base leading-[20px] px-[2px] overflow-hidden',
             isDisabled || isReadOnly
-              ? 'text-neutral-text-action-disabled'
+              ? 'text-neutral-text-state-disabled'
               : isError
                 ? 'text-danger-text-default'
                 : 'text-neutral-text-headline'
@@ -241,11 +241,11 @@ export const DatePicker = React.memo(({
             }
           }}
           className={cn(
-            't-input flex items-center w-full relative overflow-clip border border-solid rounded-input-default   gap-2 cursor-pointer outline-none focus-visible:shadow-card-active-ring active:shadow-none',
+            't-input flex items-center w-full relative overflow-clip border border-solid rounded-medium   gap-2 cursor-pointer outline-none focus-visible:shadow-focus active:shadow-none',
             SIZE_STYLES[size],
             STATE_STYLES[finalState],
-            isOpen && !isDisabled && !isReadOnly && 'border-secondary-border-default shadow-card-active-ring',
-            !isDisabled && !isReadOnly && !forcedState && !isOpen && 'hover:border-neutral-border-soft hover:shadow-card-overlay-s',
+            isOpen && !isDisabled && !isReadOnly && 'border-primary-border-default',
+            !isDisabled && !isReadOnly && !forcedState && !isOpen && 'hover:border-neutral-border-soft hover:shadow-elevation-down-s',
             (finalState === 'Pressed' || finalState === 'Hover') && 'z-20'
           )}
           data-error={isError ? 'true' : undefined}
@@ -255,7 +255,7 @@ export const DatePicker = React.memo(({
             <div
               className={cn(
                 'shrink-0 flex items-center justify-center size-[20px]',
-                isDisabled || isReadOnly ? 'text-neutral-text-action-disabled' : 'text-neutral-text-soft'
+                isDisabled || isReadOnly ? 'text-neutral-text-state-disabled' : 'text-neutral-text-soft'
               )}
             >
               {icon}
@@ -265,10 +265,10 @@ export const DatePicker = React.memo(({
           {/* Value / Placeholder */}
           <span
             className={cn(
-              'flex-1 min-w-0 font-sans font-normal text-base leading-[20px] overflow-hidden text-ellipsis whitespace-nowrap text-left',
+              'flex-1 min-w-0 font-sans font-regular text-body-base leading-[20px] overflow-hidden text-ellipsis whitespace-nowrap text-left',
               displayValue
                 ? isDisabled
-                  ? 'text-neutral-text-action-disabled'
+                  ? 'text-neutral-text-state-disabled'
                   : 'text-neutral-text-default'
                 : 'text-neutral-text-soft'
             )}
@@ -286,7 +286,7 @@ export const DatePicker = React.memo(({
                 if (mode === 'single') onDateChange?.(undefined);
                 else onRangeChange?.(undefined);
               }}
-              className="shrink-0 flex items-center justify-center size-[20px] text-neutral-text-soft hover:text-neutral-text-default cursor-pointer  border-none bg-transparent outline-none p-0 focus-visible:shadow-card-active-ring rounded-sm"
+              className="t-control-colors shrink-0 flex items-center justify-center size-[20px] text-neutral-text-soft hover:text-neutral-text-default cursor-pointer  border-none bg-transparent outline-none p-0 focus-visible:shadow-focus rounded-extra-small"
             >
               <Icon name="X" size={20} />
             </button>
@@ -297,7 +297,9 @@ export const DatePicker = React.memo(({
         {isDropdownMounted && !isDisabled && !isReadOnly && (
             <div
               className={cn(
-                't-dropdown-surface absolute top-full mt-1 left-0 z-50',
+                transitionStatus !== 'starting' && !isDropdownClosing && 'is-open',
+                isDropdownClosing && 'is-closing',
+                't-dropdown t-dropdown-surface absolute top-full mt-1 left-0 z-50',
               )}
               data-origin="top-left"
               data-open={isOpen ? '' : undefined}
@@ -329,12 +331,12 @@ export const DatePicker = React.memo(({
 
       {/* HELP TEXT — CSS GRID TRANSITION */}
       <div
-        className="ds-disclosure-text t-stagger"
+        className="ds-disclosure-text t-acc-panel t-stagger"
         data-state={helpText ? 'open' : 'closed'}
         aria-hidden={!helpText}
         ref={helpTextPresence.disclosureRef}
       >
-        <div className="ds-disclosure-text__content">
+        <div className="ds-disclosure-text__content t-acc-panel-inner">
           {helpTextPresence.isMounted && (
             <HelpText state={helpTextPresence.state}>
               {helpTextPresence.children}

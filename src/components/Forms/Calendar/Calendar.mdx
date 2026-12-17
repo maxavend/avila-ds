@@ -1,0 +1,129 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Controls } from '../../../docs/NativeControls';
+import { DocTable } from '../../../docs/DocTable';
+import { DocHeader } from '../../../docs/DocHeader';
+import { DocTabs, DocPanel } from '../../../docs/DocTabs';
+import * as Stories from './Calendar.stories';
+
+<Meta of={Stories} />
+
+<DocHeader category="Formularios" title="Calendar" description="Un calendario para elegir una fecha o un rango." figmaUrl="https://www.figma.com/design/RVWrmLTShZ3UuEg2nzmqrg/?node-id=19989-1788" />
+
+<DocTabs>
+<DocPanel id="overview" label="Overview">
+
+## Uso
+
+Usa Calendar cuando ver los días ayude a elegir una fecha. Si necesitas abrirlo desde un campo, usa DatePicker. Para fechas que la persona ya conoce, evalúa si es más fácil escribirlas.
+
+Define si se elige un día o un intervalo y explica las restricciones antes de seleccionar.
+
+## Ejemplos
+
+### Playground
+
+La aplicación conserva la fecha y la devuelve al calendario.
+
+<Canvas of={Stories.Playground} />
+
+#### API & Props
+
+Ajusta las props y prueba el resultado.
+
+<Controls of={Stories.Playground} />
+
+### Range
+
+La primera selección inicia el período; la segunda lo completa.
+
+<Canvas of={Stories.Range} />
+
+### Month View
+
+Permite elegir primero un mes antes de volver a los días.
+
+<Canvas of={Stories.MonthView} />
+
+### Year View
+
+Permite explorar períodos de doce años.
+
+<Canvas of={Stories.YearView} />
+
+### Unavailable Dates
+
+Los fines de semana no admiten selección en la cuadrícula de días.
+
+<Canvas of={Stories.UnavailableDates} />
+
+## Anatomía
+
+- **Cabecera:** permite cambiar de mes y acceder a las vistas de mes y año.
+- **Semana:** presenta los nombres de los días.
+- **Cuadrícula:** contiene días seleccionables y estados de selección.
+
+</DocPanel>
+<DocPanel id="accessibility" label="Accessibility">
+
+## Accesibilidad
+
+La cuadrícula usa react-day-picker y su manejo de foco para los días. Agrega un `aria-label` que indique qué fecha se elige.
+
+Comprueba el teclado también en las vistas personalizadas de meses y años y en el contenedor final. Explica fechas no disponibles sin depender solo de su apariencia.
+
+### Keyboard
+
+En Day, la cuadrícula usa la navegación por teclado de react-day-picker. Los botones de cabecera se activan con Enter o Espacio. En Month y Year, las celdas son botones recorribles con Tab; no hay navegación adicional con flechas en esas vistas. Al cambiar de vista, se traslada el foco a la celda activa o a la cuadrícula de días.
+
+</DocPanel>
+<DocPanel id="implementation" label="Implementation">
+
+## Implementación
+
+Acepta las props de DayPicker junto a `initialView` (`Day`, `Month` o `Year`). Usa `mode="single"` con un `Date`, o `mode="range"` con un `DateRange`. La aplicación conserva `selected` mediante `onSelect`. La selección no crea un valor de formulario por sí misma.
+
+### Selection & Views
+
+<DocTable codeColumns={[0]}
+  label="Calendar — opciones de implementación"
+  columns={["Prop", "Comportamiento"]}
+  rows={[
+    [<><code>mode</code></>, <><code>single</code> por defecto; usa <code>range</code> para un intervalo. La API también admite la selección <code>multiple</code> de DayPicker.</>],
+    [<><code>initialView</code></>, <><code>Day</code> por defecto; <code>Month</code> o <code>Year</code> cambian la vista inicial.</>],
+    [<><code>selected</code> + <code>onSelect</code></>, "Selección conservada por la aplicación."],
+    [<><code>disabled</code></>, "Matchers de DayPicker para marcar días no seleccionables en la vista de días."],
+    [<><code>showOutsideDays</code></>, <><code>true</code> por defecto; los días de otros meses se muestran, pero no se seleccionan.</>],
+  ]}
+/>
+
+Si omites tanto `selected` como `onSelect`, el calendario conserva la selección internamente. Cuando proporcionas `onSelect`, debes devolver el resultado mediante `selected`; el callback sustituye esa actualización interna. La API no incluye `defaultSelected`.
+
+La navegación visible de mes y año es interna. `initialView` solo se lee al montar; `month` ayuda a inicializar la vista, pero no controla después la navegación. La cabecera, el idioma español y una cuadrícula de seis semanas están definidos por la implementación. Las restricciones aplicadas a días no deshabilitan por sí mismas las celdas de las vistas Month y Year.
+
+```tsx
+import { useState } from 'react';
+import { Calendar } from './src/components';
+
+export function StartDateCalendar() {
+  const [date, setDate] = useState<Date>();
+  return <Calendar mode="single" selected={date} onSelect={setDate}
+    aria-label="Fecha de inicio" />;
+}
+```
+
+El cambio de mes conserva la dirección; cabecera, dígitos y celdas comparten los tokens de movimiento. Las transiciones respetan la preferencia de movimiento reducido. Consulta [Motion](?path=/docs/foundations-motion--docs).
+
+</DocPanel>
+<DocPanel id="resources" label="Resources">
+
+## Relacionados
+
+- [Date Picker](?path=/docs/components-forms-datepicker--docs): para elegir una fecha desde un campo con calendario desplegable.
+- [Select Input](?path=/docs/components-forms-selectinput--docs): para elegir una opción desde una lista desplegable.
+
+## Referencia
+
+[Ver Calendar en Figma](https://www.figma.com/design/RVWrmLTShZ3UuEg2nzmqrg/?node-id=19989-1788).
+
+</DocPanel>
+</DocTabs>

@@ -48,13 +48,13 @@ const MONTH_LABELS = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'S
 const WEEKDAY_LABELS = ['lu', 'ma', 'mi', 'ju', 'vi', 'sá', 'do'];
 
 const NAV_BUTTON = cn(
-  't-control-colors p-3 text-neutral-text-default hover:bg-neutral-bg-subtle rounded-full',
+  't-control-colors p-3 text-neutral-text-default hover:bg-neutral-background-subtle rounded-full',
   'cursor-pointer bg-transparent border-none outline-none',
-  'focus-visible:ring-2 focus-visible:ring-focus-primary'
+  'focus-visible:ring-2 focus-visible:ring-effect-focus'
 );
 
 const HEADER_TITLE = cn(
-  'flex items-center font-sans font-bold text-xl leading-[26px]',
+  'flex items-center font-sans font-semibold text-headline-h3',
   'text-neutral-text-default hover:underline cursor-pointer bg-transparent',
   'border-none outline-none focus-visible:underline capitalize overflow-visible h-full'
 );
@@ -147,7 +147,7 @@ const CalendarDigitGroup = ({ value, revision }: { value: string; revision: numb
           key={value + '-' + String(index)}
           className="t-calendar-digit"
           data-index={index}
-          style={{ '--calendar-digit-delay': String(Math.min(index * 33, 99)) + 'ms' } as React.CSSProperties}
+          style={{ '--calendar-digit-delay': `calc(var(--duration-stagger) * ${Math.min(index, 3)})` } as React.CSSProperties}
         >
           {digit}
         </span>
@@ -540,7 +540,7 @@ export const Calendar = React.memo(({
                 <ChevronLeft size={20} />
               </button>
               <span
-                className="t-calendar-header-title font-sans font-bold text-xl leading-[26px] text-neutral-text-default overflow-visible h-full flex items-center"
+                className="t-calendar-header-title font-sans font-semibold text-headline-h3 text-neutral-text-default overflow-visible h-full flex items-center"
               >
                 {String(yearStart) + ' - ' + String(yearStart + 11)}
               </span>
@@ -577,7 +577,7 @@ export const Calendar = React.memo(({
       <div className="w-full">
         <div className="flex w-full h-[20px] mb-4" aria-hidden="true">
           {WEEKDAY_LABELS.map((label) => (
-            <span key={label} className="flex-1 text-center font-sans font-medium text-base text-neutral-text-default">
+            <span key={label} className="flex-1 text-center font-sans font-medium text-body-base text-neutral-text-default">
               {label}
             </span>
           ))}

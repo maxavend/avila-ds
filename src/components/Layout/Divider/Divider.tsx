@@ -46,7 +46,7 @@ export const Divider = React.memo(({
       {/* First line segment */}
       <span
         className={cn(
-          'bg-neutral-bg-soft flex-1',
+          't-data-colors bg-neutral-background-soft flex-1',
           isVertical ? 'w-px min-h-px' : 'h-px min-w-px'
         )}
       />
@@ -55,9 +55,9 @@ export const Divider = React.memo(({
       {text && (
         <span
           className={cn(
-            'shrink-0 px-1',
-            'bg-neutral-bg-surface-level-2',
-            'font-sans font-normal text-xs leading-[14px]',
+            't-data-colors shrink-0 px-1',
+            'bg-neutral-background-surface-level-0',
+            'font-sans font-regular text-body-caption leading-[14px]',
             'text-neutral-text-soft whitespace-nowrap',
           )}
         >
@@ -68,7 +68,7 @@ export const Divider = React.memo(({
       {/* Second line segment */}
       <span
         className={cn(
-          'bg-neutral-bg-soft flex-1',
+          't-data-colors bg-neutral-background-soft flex-1',
           isVertical ? 'w-px min-h-px' : 'h-px min-w-px'
         )}
       />

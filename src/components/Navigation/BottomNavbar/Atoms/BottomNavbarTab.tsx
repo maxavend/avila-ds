@@ -59,7 +59,7 @@ export const BottomNavbarTab = ({
       {/* Label */}
       <span
         className={cn(
-          't-bottom-navbar-tab-label relative z-10 text-xs/[14px] font-sans font-medium text-center truncate w-full',
+          't-bottom-navbar-tab-label relative z-10 text-body-caption/[14px] font-sans font-medium text-center truncate w-full',
           isActive ? 'text-primary-text-default font-semibold' : 'text-neutral-text-soft',
         )}
       >

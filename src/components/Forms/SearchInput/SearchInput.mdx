@@ -1,0 +1,113 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Controls } from '../../../docs/NativeControls';
+import { DocHeader } from '../../../docs/DocHeader';
+import { DocTabs, DocPanel } from '../../../docs/DocTabs';
+import * as Stories from './SearchInput.stories';
+
+<Meta of={Stories} />
+
+<DocHeader category="Formularios" title="SearchInput" description="Un campo de búsqueda con una acción para limpiar la consulta." figmaUrl="https://www.figma.com/design/RVWrmLTShZ3UuEg2nzmqrg/?node-id=19989-1796" />
+
+<DocTabs>
+<DocPanel id="overview" label="Overview">
+
+## Uso
+
+Usa SearchInput para buscar dentro de un conjunto de contenido. Indica cuál en la etiqueta: «Buscar proyectos». Para ingresar datos en un formulario, usa TextInput.
+
+La aplicación ejecuta la búsqueda, presenta los resultados e informa si está cargando o no encuentra coincidencias. El componente no consulta ni filtra datos por sí solo.
+
+## Ejemplos
+
+### Playground
+
+Escribe una consulta y usa el control para limpiarla.
+
+<Canvas of={Stories.Playground} />
+
+#### API & Props
+
+Ajusta las props y prueba el resultado.
+
+<Controls of={Stories.Playground} />
+
+### Disabled
+
+Explica en el contexto por qué la búsqueda no está disponible.
+
+<Canvas of={Stories.Disabled} />
+
+### Controlled
+
+El callback onClear también vacía el valor conservado por la aplicación.
+
+<Canvas of={Stories.Controlled} />
+
+### Compact
+
+El tamaño M conserva el mismo comportamiento de búsqueda.
+
+<Canvas of={Stories.Compact} />
+
+## Anatomía
+
+- **Icono de búsqueda:** indica la intención del campo.
+- **Input:** contiene la consulta.
+- **Botón de limpieza:** aparece cuando hay texto.
+- **Panel opcional:** aloja contenido de sugerencias mediante children.
+
+</DocPanel>
+<DocPanel id="accessibility" label="Accessibility">
+
+## Accesibilidad
+
+`label` se usa como placeholder, no como etiqueta accesible. Agrega `aria-label` o una etiqueta externa asociada por `id`. El botón de limpieza se anuncia como «Limpiar búsqueda».
+
+El panel de `children` no implementa por su cuenta un patrón completo de autocompletado. Si agregas sugerencias, define su semántica y el recorrido de teclado. Para elegir una opción de una lista filtrable, consulta SelectInput.
+
+### Keyboard
+
+Tab permite enfocar el input y después el botón de limpieza cuando aparece. Escribir actualiza la consulta; Enter no ejecuta una búsqueda propia del componente. Si el flujo busca al enviar, usa un formulario y un botón de envío. Las flechas no recorren automáticamente el contenido de `children`.
+
+</DocPanel>
+<DocPanel id="implementation" label="Implementation">
+
+## Implementación
+
+Sin `value`, el campo conserva su consulta internamente. Si lo controlas con `value` y `onChange`, actualiza también ese valor desde `onClear`. Las sugerencias aparecen al tener foco, texto y contenido en `children`.
+
+### States & Sizes
+
+`size` admite `L` (predeterminado) y `M`. `disabled` o `state="Disabled"` bloquean la entrada y retiran el control de limpieza. El componente no tiene estados `Error`, `Success` ni `Loading`; presenta el estado de la búsqueda en el área de resultados.
+
+La API conserva `Hover` y `Pressed`, pero el foco y el puntero ya actualizan la apariencia. `defaultValue` no inicializa el estado interno de la consulta: usa `value` para proporcionar una consulta inicial. La API tipada no admite `autoComplete`.
+
+```tsx
+import { useState } from 'react';
+import { SearchInput } from './src/components';
+
+export function ProjectSearch() {
+  const [query, setQuery] = useState('');
+  return <SearchInput label="Buscar proyectos" aria-label="Buscar proyectos"
+    value={query} onChange={(event) => setQuery(event.target.value)}
+    onClear={() => setQuery('')} />;
+}
+```
+
+Las sugerencias usan entrada y salida de dropdown con su contenido retenido durante el cierre. Las transiciones respetan la preferencia de movimiento reducido. Consulta [Motion](?path=/docs/foundations-motion--docs).
+
+</DocPanel>
+<DocPanel id="resources" label="Resources">
+
+## Relacionados
+
+- [Text Input](?path=/docs/components-forms-textinput--docs): para capturar un dato de una sola línea sin un comportamiento especializado.
+- [Select Input](?path=/docs/components-forms-selectinput--docs): para elegir una opción desde una lista desplegable.
+- [Dropdown](?path=/docs/components-forms-dropdown--docs): para componer una superficie desplegable con contenido propio.
+
+## Referencia
+
+[Ver SearchInput en Figma](https://www.figma.com/design/RVWrmLTShZ3UuEg2nzmqrg/?node-id=19989-1796).
+
+</DocPanel>
+</DocTabs>

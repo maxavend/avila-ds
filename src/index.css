@@ -1,9 +1,15 @@
 @layer properties, theme, base, avila-ds, components, utilities;
 @import "tailwindcss" source(none);
 @source "../src";
-@import "./design-tokens/figma-tokens.css";
-@import "./design-tokens/export-corrections.css";
-@import "./design-tokens/legacy-utility-bridge.css";
+/* Generated from the Figma snapshot (npm run tokens): CSS variables + Tailwind theme. */
+@import "./design-tokens/avila-tokens.css";
+@import "./design-tokens/tailwind-theme.css";
 @import "./styles/design-system-tailwind.css";
 @import "./styles/design-system.css";
-body { font-family: var(--typography-family-font-family-font); }
+@import "./styles/scroll-fade.css";
+
+body {
+  font-family: var(--avila-semantic-typography-family-default);
+  background: var(--avila-semantic-color-neutral-background-surface-level-0);
+  color: var(--avila-semantic-color-neutral-text-default);
+}

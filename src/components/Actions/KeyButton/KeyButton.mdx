@@ -1,0 +1,105 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Controls } from '../../../docs/NativeControls';
+import { DocHeader } from '../../../docs/DocHeader';
+import { DocTabs, DocPanel } from '../../../docs/DocTabs';
+import * as Stories from './KeyButton.stories';
+
+<Meta of={Stories} />
+
+<DocHeader category="Acciones" title="KeyButton" description="Un botón con aspecto de tecla para mostrar o ejecutar un atajo." figmaUrl="https://www.figma.com/design/RVWrmLTShZ3UuEg2nzmqrg/?node-id=19989-418" />
+
+<DocTabs>
+<DocPanel id="overview" label="Overview">
+
+## Uso
+
+Usa KeyButton en accesos rápidos o paneles de acciones. Para enviar un formulario, usa Button. Aunque tenga aspecto de tecla, sigue siendo un botón: para navegar a otra página necesitas un enlace.
+
+`Overlay` destaca el botón sobre el fondo; `Flat` lo integra a la superficie. Usa `chip` para un dato breve y conserva la etiqueta de la acción.
+
+## Ejemplos
+
+### Prueba las variantes
+
+Usa los controles para probar etiqueta, icono, superficie y chip.
+
+<Canvas of={Stories.Playground} />
+
+#### API & Props
+
+Ajusta las props y prueba el resultado.
+
+<Controls of={Stories.Playground} />
+
+### Acciones agrupadas
+
+Mantén etiquetas y superficies coherentes dentro del mismo grupo. Cada botón conserva una acción y un nombre propios.
+
+<Canvas of={Stories.ActionGroup} />
+
+### Superficie plana
+
+Úsala cuando el grupo no necesita elevación.
+
+<Canvas of={Stories.Flat} />
+
+### Con información de apoyo
+
+La etiqueta sigue identificando la acción aunque aparezca un chip.
+
+<Canvas of={Stories.WithChip} />
+
+## Anatomía
+
+- **Superficie interactiva:** botón que agrupa icono y etiqueta.
+- **Icono:** aparece sobre el texto.
+- **Etiqueta:** identifica el resultado de la acción.
+- **Chip opcional:** se sitúa fuera del botón, en la esquina superior.
+
+</DocPanel>
+<DocPanel id="accessibility" label="Accessibility">
+
+## Accesibilidad
+
+El botón tiene foco visible y utiliza la etiqueta como nombre accesible. El chip está fuera del botón y no forma parte de ese nombre: si comunica información necesaria, inclúyela con `aria-describedby` o en una etiqueta accesible completa.
+
+Usa `Tab` y `Mayús + Tab` para recorrer los controles habilitados; `Enter` o `Espacio` ejecutan la acción del botón enfocado. El conjunto no implementa navegación mediante flechas ni roles de menú; cada acción sigue el recorrido normal de tabulación.
+
+Mantén etiquetas breves para evitar truncados que oculten el significado. `disabled` bloquea la interacción y retira el botón del recorrido de tabulación.
+
+</DocPanel>
+<DocPanel id="implementation" label="Implementation">
+
+## Implementación
+
+El componente define `type="button"` por defecto y acepta atributos nativos. `className` se aplica al contenedor exterior, por ejemplo para ajustar su ancho; `ref` apunta al botón.
+
+Agrega siempre una `label` propia: el valor de ejemplo predeterminado es «Placeholder». El icono puede ser un nombre de Lucide o un nodo React; si se omite, aparece `LayoutGrid`. `chipColor` cambia la intención del chip, pero no modifica la acción del botón.
+
+Los estados `Hover` y `Pressed` de `state` están obsoletos. Usa el valor predeterminado y deja que los estilos respondan al puntero y la pulsación.
+
+```tsx
+import { KeyButton } from './src/components';
+
+export function Explorar({ onExplore }: { onExplore: () => void }) {
+  return <KeyButton icon="LayoutGrid" label="Explorar" variant="Flat" onClick={onExplore} />;
+}
+```
+
+Los cambios de superficie, elevación y presión tienen una transición corta sin cambiar el layout. Las transiciones respetan la preferencia de movimiento reducido. Consulta [Motion](?path=/docs/foundations-motion--docs).
+
+</DocPanel>
+<DocPanel id="resources" label="Resources">
+
+## Relacionados
+
+- [Button](?path=/docs/components-actions-button--docs): para acciones de formulario.
+- [ActionIcon](?path=/docs/components-actions-actionicon--docs): para una acción compacta.
+- [Chip](?path=/docs/components-data-display-chip--docs): para información breve de apoyo.
+
+## Referencia
+
+[Ver KeyButton en Figma](https://www.figma.com/design/RVWrmLTShZ3UuEg2nzmqrg/?node-id=19989-418).
+
+</DocPanel>
+</DocTabs>

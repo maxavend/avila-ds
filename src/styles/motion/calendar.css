@@ -1,24 +1,24 @@
 /* Calendar motion stays on stable wrappers and uses theme-owned timing. */
 
 .t-calendar-month {
-  --calendar-month-duration: var(--motion-duration-calendar);
+  --calendar-month-duration: var(--duration-fast);
   animation-fill-mode: both;
 }
 
 .t-calendar-month[data-direction='forward'][data-cycle='0'] {
-  animation: t-calendar-month-forward-a var(--calendar-month-duration) var(--ease-orion-content) both;
+  animation: t-calendar-month-forward-a var(--calendar-month-duration) var(--ease-smooth-out) both;
 }
 
 .t-calendar-month[data-direction='forward'][data-cycle='1'] {
-  animation: t-calendar-month-forward-b var(--calendar-month-duration) var(--ease-orion-content) both;
+  animation: t-calendar-month-forward-b var(--calendar-month-duration) var(--ease-smooth-out) both;
 }
 
 .t-calendar-month[data-direction='backward'][data-cycle='0'] {
-  animation: t-calendar-month-backward-a var(--calendar-month-duration) var(--ease-orion-content) both;
+  animation: t-calendar-month-backward-a var(--calendar-month-duration) var(--ease-smooth-out) both;
 }
 
 .t-calendar-month[data-direction='backward'][data-cycle='1'] {
-  animation: t-calendar-month-backward-b var(--calendar-month-duration) var(--ease-orion-content) both;
+  animation: t-calendar-month-backward-b var(--calendar-month-duration) var(--ease-smooth-out) both;
 }
 
 .t-calendar-month-page {
@@ -49,8 +49,8 @@
 .t-calendar-view[data-cycle='1'],
 .t-calendar-header-view[data-cycle='0'],
 .t-calendar-header-view[data-cycle='1'] {
-  animation-duration: var(--motion-duration-feedback);
-  animation-timing-function: var(--ease-orion-content);
+  animation-duration: var(--duration-quick);
+  animation-timing-function: var(--ease-smooth-out);
   animation-fill-mode: both;
 }
 
@@ -84,12 +84,12 @@
 }
 
 .t-calendar-digit-group[data-cycle='0'] .t-calendar-digit {
-  animation: t-calendar-digit-in-a var(--motion-duration-digit) var(--ease-orion-content) both;
+  animation: t-calendar-digit-in-a var(--digit-dur) var(--ease-smooth-out) both;
   animation-delay: var(--calendar-digit-delay, 0ms);
 }
 
 .t-calendar-digit-group[data-cycle='1'] .t-calendar-digit {
-  animation: t-calendar-digit-in-b var(--motion-duration-digit) var(--ease-orion-content) both;
+  animation: t-calendar-digit-in-b var(--digit-dur) var(--ease-smooth-out) both;
   animation-delay: var(--calendar-digit-delay, 0ms);
 }
 
@@ -105,8 +105,8 @@
 
 .t-calendar-cell {
   transition-property: color, background-color, border-color;
-  transition-duration: var(--motion-duration-feedback);
-  transition-timing-function: var(--ease-orion-content);
+  transition-duration: var(--duration-quick);
+  transition-timing-function: var(--ease-smooth-out);
 }
 
 .t-calendar-cell:is(:focus, :focus-visible, :disabled, [aria-disabled='true'], [data-disabled='true']) {

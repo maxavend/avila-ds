@@ -1,0 +1,110 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Controls } from '../../../docs/NativeControls';
+import { DocHeader } from '../../../docs/DocHeader';
+import { DocTabs, DocPanel } from '../../../docs/DocTabs';
+import * as Stories from './Switch.stories';
+
+<Meta of={Stories} />
+
+<DocHeader category="Formularios" title="Switch" description="Un interruptor para activar o desactivar una preferencia." figmaUrl="https://www.figma.com/design/RVWrmLTShZ3UuEg2nzmqrg/?node-id=19989-1800" />
+
+<DocTabs>
+<DocPanel id="overview" label="Overview">
+
+## Uso
+
+Usa Switch para activar o desactivar una preferencia. Conserva la misma etiqueta en ambos estados. Si las opciones se envían juntas al guardar un formulario, considera Checkbox.
+
+Aclara si el cambio se aplica al activar el switch o después de guardar. Tu aplicación debe guardar el valor y confirmar el resultado.
+
+## Ejemplos
+
+### Playground
+
+Alterna el estado de la preferencia.
+
+<Canvas of={Stories.Playground} />
+
+#### API & Props
+
+Ajusta las props y prueba el resultado.
+
+<Controls of={Stories.Playground} />
+
+### Disabled
+
+Explica el motivo de indisponibilidad fuera del control.
+
+<Canvas of={Stories.Disabled} />
+
+### Active
+
+La preferencia comienza activada y puede cambiarse.
+
+<Canvas of={Stories.Active} />
+
+### Uncontrolled
+
+Sin isActive, el componente conserva la selección localmente.
+
+<Canvas of={Stories.Uncontrolled} />
+
+## Anatomía
+
+- **Etiqueta:** nombra la configuración.
+- **Pista:** representa el estado.
+- **Indicador móvil:** cambia de posición con el valor.
+
+</DocPanel>
+<DocPanel id="accessibility" label="Accessibility">
+
+## Accesibilidad
+
+El componente usa un input checkbox nativo asociado a la etiqueta. Puede activarse con Espacio cuando tiene foco. Si no hay etiqueta visible, agrega `aria-label` o `aria-labelledby`.
+
+La posición y el texto del contexto deben permitir comprender el estado sin depender solo del color. El input se anuncia con su semántica nativa de casilla.
+
+### Keyboard
+
+Tab enfoca el control y Espacio alterna su valor. El input es una casilla nativa, sin rol `switch` añadido automáticamente. Usa `isActive` como única fuente del valor visual cuando controles el componente y evita combinarlo con otra prop `checked`.
+
+</DocPanel>
+<DocPanel id="implementation" label="Implementation">
+
+## Implementación
+
+Con `isActive` y `onToggle`, la aplicación controla el estado. Si se omite `isActive`, el componente conserva el estado internamente. El callback `onToggle` recibe un booleano; `onChange` conserva el evento nativo.
+
+### Controlled & Uncontrolled
+
+Usa `isActive` para controlar la selección y `onToggle` para recibir el próximo booleano. Cuando omites `isActive`, el estado interno empieza desactivado. No uses `defaultChecked` para inicializarlo: la selección ya se establece mediante `checked` internamente.
+
+`state` admite únicamente `Default` y `Disabled`; `disabled` tiene prioridad. No hay tamaños ni estados de carga o error. Si el cambio se guarda de forma asíncrona, la aplicación debe mostrar el progreso, el resultado y la recuperación ante un error en el contexto de la preferencia.
+
+```tsx
+import { useState } from 'react';
+import { Switch } from './src/components';
+
+export function NotificationSetting() {
+  const [enabled, setEnabled] = useState(false);
+  return <Switch label="Recibir novedades" name="updates"
+    isActive={enabled} onToggle={setEnabled} />;
+}
+```
+
+El thumb viaja con un rebote suave al cambiar de estado. No reproduce la vuelta al montarse ni al quedar deshabilitado. Las transiciones respetan la preferencia de movimiento reducido. Consulta [Motion](?path=/docs/foundations-motion--docs).
+
+</DocPanel>
+<DocPanel id="resources" label="Resources">
+
+## Relacionados
+
+- [Checkbox](?path=/docs/components-forms-checkbox--docs): para elecciones independientes o aceptación dentro de un formulario.
+- [Toggle Button](?path=/docs/components-actions-togglebutton--docs): para alternar el estado de una acción con etiqueta visible.
+
+## Referencia
+
+[Ver Switch en Figma](https://www.figma.com/design/RVWrmLTShZ3UuEg2nzmqrg/?node-id=19989-1800).
+
+</DocPanel>
+</DocTabs>

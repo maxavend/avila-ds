@@ -87,28 +87,29 @@ export interface ButtonProps extends React.ComponentProps<'button'> {
 // STYLES
 // ============================================================================
 
-const HOVER_SHADOW = "hover:shadow-button-interaction";
+const HOVER_SHADOW = "hover:shadow-elevation-down-s";
 
+// Colores por variante y estado según Figma › Button (Size × Variant × State).
 const VARIANT_STYLES: Record<ButtonVariant, string> = {
   Primary: cn(
-    "bg-(--color-theme-background-primary) text-(--color-neutral-text-contrast)",
-    "hover:bg-(--color-theme-background-hover)",
-    "active:bg-(--color-theme-background-pressed)"
+    "bg-primary-background-default text-neutral-text-contrast",
+    "hover:bg-primary-background-state-hover",
+    "active:bg-primary-background-state-pressed"
   ),
   Secondary: cn(
-    "bg-(--color-theme-background-soft) text-(--color-theme-text-primary)",
-    `hover:bg-(--color-theme-background-soft) hover:text-(--color-theme-text-strong) ${HOVER_SHADOW}`,
-    "active:bg-(--color-theme-background-soft) active:text-(--color-theme-text-strong) active:shadow-none"
+    "bg-primary-background-subtle text-primary-text-default",
+    `hover:bg-primary-background-subtle ${HOVER_SHADOW}`,
+    "active:bg-primary-background-soft active:shadow-none"
   ),
   Tertiary: cn(
-    "bg-transparent text-(--color-theme-text-primary) underline shadow-none",
-    "hover:text-(--color-theme-text-strong)",
-    "active:text-(--color-theme-text-strong) active:shadow-none"
+    "bg-transparent text-primary-text-default underline shadow-none",
+    "hover:text-primary-text-strong",
+    "active:text-primary-text-strong active:shadow-none"
   ),
   Destructive: cn(
-    "bg-(--color-red-background-default) text-(--color-neutral-text-contrast)",
-    "hover:bg-(--color-red-background-hover)",
-    "active:bg-(--color-red-background-pressed)"
+    "bg-transparent text-danger-text-default",
+    "hover:bg-danger-background-subtle",
+    "active:bg-danger-background-soft"
   ),
 };
 
@@ -180,19 +181,21 @@ export const Button = React.memo(({
       className={cn(
         "inline-flex items-center justify-center whitespace-nowrap overflow-hidden text-ellipsis t-control-colors",
         "font-sans font-medium",
-        "rounded-(--radius-button) border-none",
+        "rounded-medium border-none",
         "gap-2",
         "shadow-none",
         "  ",
         "cursor-pointer",
-        "focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-focus-primary disabled:transition-none",
-        size === 'L' && "h-[52px] px-6 text-base leading-5",
-        size === 'M' && "h-11 px-6 text-base leading-5",
-        size === 'S' && "h-8 px-4 text-sm leading-4",
+        "focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-effect-focus disabled:transition-none",
+        size === 'L' && "h-[52px] px-6 text-body-base leading-5",
+        size === 'M' && "h-11 px-6 text-body-base leading-5",
+        size === 'S' && "h-8 px-4 text-body-small leading-4",
         VARIANT_STYLES[variant],
-        isInactive && cn(
-          "text-(--color-neutral-text-disabled) opacity-100 cursor-not-allowed pointer-events-none border-none shadow-none",
-          variant !== 'Tertiary' && "bg-(--color-neutral-background-disabled)"
+        // Figma: Loading conserva los colores de la variante; solo Disabled cambia a neutro.
+        isLoaderActive && !isDisabled && "cursor-progress pointer-events-none",
+        isDisabled && cn(
+          "text-neutral-text-state-disabled opacity-100 cursor-not-allowed pointer-events-none border-none shadow-none",
+          (variant === 'Primary' || variant === 'Secondary') && "bg-neutral-background-state-disabled"
         ),
         className
       )}

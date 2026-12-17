@@ -1,0 +1,114 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Controls } from '../../../docs/NativeControls';
+import { DocHeader } from '../../../docs/DocHeader';
+import { DocTabs, DocPanel } from '../../../docs/DocTabs';
+import { DocTable } from '../../../docs/DocTable';
+import * as Stories from './Divider.stories';
+
+<Meta of={Stories} />
+
+<DocHeader category="Presentación de datos" title="Divider" description="Una línea para separar grupos de contenido." figmaUrl="https://www.figma.com/design/RVWrmLTShZ3UuEg2nzmqrg/?node-id=19989-4695" />
+
+<DocTabs>
+<DocPanel id="overview" label="Overview">
+
+## Uso
+
+Usa Divider cuando el espacio no alcance para distinguir dos grupos. Evita agregar una línea entre cada elemento. Para titular una sección, usa un encabezado; el texto del divisor no lo reemplaza.
+
+Elige la orientación según la disposición del contenido. El contenedor debe aportar el ancho o alto necesario para que la línea tenga espacio.
+
+### Separación y contenido
+
+Agrupa primero mediante proximidad, encabezados y espaciado; añade el divisor cuando esa agrupación necesite un límite más explícito. Una línea entre grupos debe representar siempre el mismo tipo de separación dentro de la pantalla.
+
+Si usas `text`, escribe una expresión breve como «O bien»; una explicación larga o un título de sección debe aparecer fuera del separador para conservar su lectura y jerarquía.
+
+### Variantes y comportamiento
+
+<DocTable
+  label="Variantes y comportamiento de Divider"
+  columns={["Orientación", "Espacio necesario", "Uso"]}
+  rows={[["Horizontal", "Ancho disponible en el contenedor.", "Separar bloques apilados."], ["Vertical", "Altura definida o estirada por el padre.", "Separar grupos contiguos en una fila."], ["Con etiqueta", "Espacio suficiente para el texto sin envolver.", "Nombrar una separación breve, no una sección del documento."]]}
+/>
+
+## Ejemplos
+
+### Separación horizontal
+
+El ejemplo aporta un ancho explícito para mostrar el divisor.
+
+<Canvas of={Stories.Playground} />
+
+#### API & Props
+
+Cambia `position` para comparar orientaciones dentro de un contenedor con dimensiones adecuadas. `text` introduce una etiqueta visual y no convierte el separador en un encabezado ni en un control.
+
+<Controls of={Stories.Playground} />
+
+### Con etiqueta
+
+Úsalo para aclarar una separación breve, como una alternativa.
+
+<Canvas of={Stories.WithLabel} />
+
+### Separación vertical
+
+El padre define la altura y la disposición en fila.
+
+<Canvas of={Stories.Vertical} />
+
+## Anatomía
+
+- Contenedor: define la orientación y expone el separador semántico.
+- Segmentos de línea: ocupan el espacio disponible.
+- Etiqueta opcional: interrumpe la línea visualmente.
+
+</DocPanel>
+<DocPanel id="accessibility" label="Accessibility">
+
+## Accesibilidad
+
+El componente expone `role="separator"` y `aria-orientation` según `position`. No recibe foco ni ejecuta acciones. El texto dentro de un separador puede no anunciarse como contenido independiente; si es esencial, colócalo también como texto o encabezado fuera del componente.
+
+Para una línea puramente decorativa, ocúltala con `aria-hidden="true"`. Mantén agrupaciones y encabezados adecuados aunque no se perciba la línea.
+
+### Sin interacción
+
+Un separador estático no necesita `tabIndex`, manejadores de teclado ni un valor ajustable. Si la interfaz permite redimensionar paneles, necesita un control distinto con su semántica, rango y teclado; Divider solo presenta la separación.
+
+</DocPanel>
+<DocPanel id="implementation" label="Implementation">
+
+## Implementación
+
+`position` admite `Horizontal` o `Vertical`. `text` es opcional. El ancho horizontal depende del contenedor; en vertical, agrega una altura al padre o al propio componente.
+
+```tsx
+import { Divider } from './src/components';
+
+<section>
+  <h2>Datos del proyecto</h2>
+  <p>Información general del proyecto.</p>
+  <Divider />
+  <h3>Responsables</h3>
+  <p>Equipo a cargo del proyecto.</p>
+</section>
+```
+
+Los segmentos y la etiqueta acompañan los cambios de color del tema sin alterar su geometría. Las transiciones respetan la preferencia de movimiento reducido. Consulta [Motion](?path=/docs/foundations-motion--docs).
+
+</DocPanel>
+<DocPanel id="resources" label="Resources">
+
+## Relacionados
+
+- [ItemList](?path=/docs/components-data-display-itemlist--docs): para filas que pueden incorporar un divisor.
+- [Text](?path=/docs/components-data-display-text--docs): para dar jerarquía al contenido.
+
+## Referencia
+
+[Ver Divider en Figma](https://www.figma.com/design/RVWrmLTShZ3UuEg2nzmqrg/?node-id=19989-4695).
+
+</DocPanel>
+</DocTabs>

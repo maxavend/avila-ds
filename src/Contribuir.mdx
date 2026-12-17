@@ -1,0 +1,81 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { DocHeader } from './docs/DocHeader';
+import { DocTable } from './docs/DocTable';
+
+<Meta title="Resources/Contributing" />
+
+<DocHeader category="Resources" kind="Guía" title="Contributing" description="Cómo agregar o cambiar componentes y mantener sus ejemplos y documentación al día." />
+
+## Voz y redacción
+
+Escribe como si le explicaras el componente a alguien de tu equipo.
+
+- Empieza por lo útil: para qué sirve, cuándo usarlo y qué hay que conectar.
+- Usa frases cortas, verbos directos y palabras habituales. «Usa» antes que «consume»; «cómo funciona» antes que «contrato de comportamiento».
+- Incluye ejemplos concretos. «Eliminar proyecto» explica más que «acción con intención destructiva».
+- Quita las introducciones que repiten el título, los adjetivos sin información y las invitaciones genéricas a explorar.
+- Mantén las advertencias que cambian una decisión: límites de teclado, estado que debe controlar la aplicación o datos que no se guardan. Explícalas donde se necesitan.
+- Conserva los nombres exactos de props, variantes, tokens y API. Las explicaciones van en español.
+
+## Dónde documentar
+
+Mantén el componente, su archivo `*.stories.tsx` y su página `*.mdx` juntos. La página MDX se asocia mediante `Meta of` a sus stories: debe existir una sola página de documentación por componente público.
+
+Conserva los nombres de API y los grupos de Figma en los títulos de las stories. El menú **Components** y las cabeceras separan las palabras para facilitar la lectura: Icon Toggle Button. Usa `formatComponentName` de `src/docs/componentLabels.ts` para mantener el mismo formato. El código conserva el nombre exacto de API: IconToggleButton. Conserva en inglés los términos técnicos estándar: Playground, API, props, tokens, variants y estados como Loading o Disabled. Escribe las explicaciones en español y usa el mismo nombre para cada prop, variante o estado. Si cambias un título de Storybook, actualiza los enlaces que dependen de su identificador.
+
+## Estructura de una página
+
+<DocTable label="Estructura de una página"
+  columns={["Sección", "Qué debe resolver"]}
+  rows={[
+    ["Encabezado", "Nombre, categoría y propósito mediante DocHeader."],
+    ["Uso", "Cuándo elegir el componente, qué alternativa usar y cómo redactar su contenido."],
+    ["Ejemplos", "Playground y stories que permitan probar decisiones o estados relevantes."],
+    ["Anatomía", "Partes visibles y opcionales, nombradas de forma consistente."],
+    ["Accesibilidad", "Comportamiento implementado, responsabilidades de integración y límites conocidos."],
+    ["Implementación", "Ejemplo TSX autocontenido, estado controlado cuando aplique y API & Props."],
+    ["Relacionados", "Enlaces internos con una explicación de cuándo elegir cada alternativa."],
+    ["Referencia", "Nodo Figma de la familia."],
+  ]}
+/>
+
+Agrupa las secciones con `DocTabs` y `DocPanel`: Overview (Uso, Ejemplos y Anatomía), Accessibility (Accesibilidad), Implementation (Implementación) y Resources (Relacionados y Referencia). Usa la misma estructura en todos los componentes.
+
+Usa encabezados de nivel 2 para las secciones y de nivel 3 para variantes y subsecciones. Las guías y patrones pueden adaptar su estructura al contenido; deben mantener el encabezado común y enlaces a las guías relacionadas.
+
+## Escribe ejemplos que se puedan copiar
+
+Importa desde la entrada pública `./src/components` en los snippets: la ruta representa el código fuente desde la raíz de este repositorio, ya que el paquete todavía es privado. Incluye los imports de React que utilices. Los snippets TSX se comprueban contra los tipos reales.
+
+Una story que demuestra selección debe actualizar su estado. Una story de carga debe explicar quién controla el inicio y el final de la operación. Usa textos de interfaz en español; conserva los valores de las props tal como existen en la API.
+
+Describe cada limitación con su consecuencia y una alternativa aplicable. No presentes una story como una integración con servidor ni declares auditorías, paridad visual o conformidad que no se hayan verificado.
+
+## Qué explicar en cada componente
+
+Usa Toggle Button como referencia: explica para qué sirve, cuándo elegirlo, qué partes tiene y cómo integrarlo. Si hay estado, muestra un ejemplo controlado. Detalla qué resuelve en accesibilidad y qué debe completar la aplicación.
+
+- Explica qué decide cada variante y tamaño; evita repetir únicamente el nombre de la prop.
+- Incluye ejemplos de los estados relevantes que ya implementa la familia: selección, carga, error, cierre o bloqueo. Una matriz visual sirve para comparar apariencias; una story controlada sirve para probar la interacción.
+- Identifica quién conserva el estado y quién ejecuta validaciones o peticiones. El ejemplo TSX debe incluir los imports y callbacks que muestra.
+- Describe el teclado según el elemento real. No asignes a una superficie visual el comportamiento de un menú o diálogo que todavía no implementa.
+- Enlaza alternativas con su criterio de elección y el nodo Figma existente. Las familias del diseño todavía sin implementación no se presentan como componentes disponibles.
+
+En Foundations, explica los valores y cómo elegirlos. En Patterns, muestra cómo combinar los componentes en una tarea. Adapta la estructura a cada guía y comprueba sus ejemplos.
+
+## Valida el cambio
+
+```bash
+npm run check:docs
+npm run check
+```
+
+`check:docs` verifica cobertura de los componentes públicos, secciones comunes, referencias a stories, ejemplos TSX y destinos internos. `check` añade tokens, tipos, pruebas, compilación de Storybook y la comprobación de enlaces contra el índice compilado.
+
+Prueba también los ejemplos en el navegador y con tecnologías de asistencia. Anota qué revisaste y qué queda pendiente. En `docs/contributing.md` y `docs/components.md` están los detalles técnicos y el estado de la comparación con Figma.
+
+## Continúa
+
+- [Primeros pasos](?path=/docs/get-started-overview--docs).
+- [Catálogo de componentes](?path=/docs/components-overview--docs).
+- [Accesibilidad](?path=/docs/resources-accessibility--docs).

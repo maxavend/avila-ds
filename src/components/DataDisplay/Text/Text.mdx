@@ -1,0 +1,112 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Controls } from '../../../docs/NativeControls';
+import { DocHeader } from '../../../docs/DocHeader';
+import { DocTabs, DocPanel } from '../../../docs/DocTabs';
+import { DocTable } from '../../../docs/DocTable';
+import * as Stories from './Text.stories';
+
+<Meta of={Stories} />
+
+<DocHeader category="Presentación de datos" title="Text" description="Los estilos de texto del sistema, con control sobre el elemento HTML." figmaUrl="https://www.figma.com/design/RVWrmLTShZ3UuEg2nzmqrg/?node-id=19989-4693" />
+
+<DocTabs>
+<DocPanel id="overview" label="Overview">
+
+## Uso
+
+Elige `variant` según el estilo que necesites: título, etiqueta, párrafo o texto secundario. Con `as` puedes cambiar el elemento HTML sin cambiar su apariencia.
+
+Mantén el significado de los tonos en toda la interfaz. Para enlaces y acciones usa elementos interactivos adecuados; una apariencia tipográfica no les aporta comportamiento.
+
+### Escribe con jerarquía
+
+Usa títulos que describan la sección y párrafos cortos para explicarla. Reserva `caption` para texto secundario. Las instrucciones necesarias deben seguir siendo fáciles de leer.
+
+El tono comunica una función estable: por ejemplo, usa `danger` para texto de error y acompáñalo de una explicación. `contrast` requiere una superficie que mantenga contraste suficiente; no es un color universal para todos los fondos.
+
+### Variantes y comportamiento
+
+<DocTable codeColumns={[1]}
+  label="Variantes y comportamiento de Text"
+  columns={["Rol visual", "Elemento predeterminado", "Uso habitual"]}
+  rows={[["display y heading-lg", "h2", "Títulos con mayor jerarquía visual."], ["heading-md", "h3", "Subsecciones."], ["label y label-sm", "span", "Texto breve de interfaz; no asocia campos."], ["body y body-sm", "p", "Párrafos y descripciones."], ["caption", "p", "Información secundaria."]]}
+/>
+
+## Ejemplos
+
+### Cuerpo de texto
+
+Prueba el rol, el tono y el peso.
+
+<Canvas of={Stories.Playground} />
+
+#### API & Props
+
+Elige primero `variant` y luego `as` según la estructura del documento. `tone` y `weight` ajustan la apariencia; `truncate` necesita un ancho limitado para que la elipsis resulte visible.
+
+<Controls of={Stories.Playground} />
+
+### Título semántico
+
+El ejemplo combina el estilo `heading-lg` con un encabezado `h2`.
+
+<Canvas of={Stories.Heading} />
+
+### Texto con límite de líneas
+
+El contenido completo permanece en el DOM; comprueba que la interfaz permita consultarlo cuando sea necesario.
+
+<Canvas of={Stories.Truncated} />
+
+## Anatomía
+
+- Elemento HTML: predeterminado según el rol, o definido mediante `as`.
+- Rol tipográfico: tamaño, interlineado y peso de base.
+- Tono: color semántico que responde al tema.
+- Contenido: texto o nodos secundarios.
+
+</DocPanel>
+<DocPanel id="accessibility" label="Accessibility">
+
+## Accesibilidad
+
+Mantén una jerarquía de encabezados lógica. `display` y `heading-lg` usan `h2` por defecto; usa `as="h1"` cuando corresponda al título principal. `label` usa `span` y no crea una etiqueta de formulario asociada.
+
+El truncado es visual y no añade un mecanismo para expandir el texto. Evítalo en instrucciones esenciales y comprueba el contraste del tono con el fondo real de la composición.
+
+### Semántica y lectura
+
+Text no incorpora interacción por teclado. El contenido conserva la semántica del elemento elegido mediante `as`; revisa la estructura final si utilizas elementos distintos de los predeterminados. Para un campo de formulario, usa el componente de campo con su etiqueta en lugar de simularla solo con `variant="label"`.
+
+</DocPanel>
+<DocPanel id="implementation" label="Implementation">
+
+## Implementación
+
+`as` cambia el elemento sin alterar el estilo. `truncate={true}` o `truncate={1}` limita a una línea; un número mayor limita la cantidad de líneas. El peso `bold` se conserva como alias de `semibold`.
+
+```tsx
+import { Text } from './src/components';
+
+<header>
+  <Text as="h1" variant="heading-lg">Preferencias</Text>
+  <Text variant="body" tone="soft">Elige cómo recibir novedades.</Text>
+</header>
+```
+
+Los cambios de tono tienen una transición de color; el texto conserva su posición y se puede leer desde el primer render. Las transiciones respetan la preferencia de movimiento reducido. Consulta [Motion](?path=/docs/foundations-motion--docs).
+
+</DocPanel>
+<DocPanel id="resources" label="Resources">
+
+## Relacionados
+
+- [HelpText](?path=/docs/components-forms-helptext--docs): para ayuda y mensajes de un campo.
+- [ItemList](?path=/docs/components-data-display-itemlist--docs): para contenido con una jerarquía de fila.
+
+## Referencia
+
+[Ver Text en Figma](https://www.figma.com/design/RVWrmLTShZ3UuEg2nzmqrg/?node-id=19989-4693).
+
+</DocPanel>
+</DocTabs>

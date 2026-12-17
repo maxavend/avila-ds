@@ -36,27 +36,27 @@ export interface KeyButtonProps extends React.ButtonHTMLAttributes<HTMLButtonEle
 
 const VARIANT_STYLES: Record<KeyButtonVariant, string> = {
   Overlay: cn(
-    "bg-neutral-bg-surface-level-2 shadow-overlay-s",           // Base
-    "hover:bg-neutral-bg-surface-level-2 hover:shadow-overlay-l", // Hover
-    "active:bg-neutral-bg-action-soft-pressed active:shadow-none" // Pressed
+    "bg-neutral-background-surface-level-0 shadow-elevation-down-m",           // Base
+    "hover:bg-neutral-background-surface-level-0 hover:shadow-elevation-down-l", // Hover
+    "active:bg-neutral-background-soft active:shadow-none" // Pressed
   ),
   Flat: cn(
-    "bg-neutral-bg-subtle",                                     // Base
-    "hover:bg-neutral-bg-action-soft-hover",                    // Hover
-    "active:bg-neutral-bg-action-soft-pressed"                  // Pressed
+    "bg-neutral-background-subtle",                                     // Base
+    "hover:bg-neutral-background-subtle",                    // Hover
+    "active:bg-neutral-background-soft"                  // Pressed
   ),
 };
 
 const STATE_FORCED_STYLES: Record<KeyButtonVariant, Record<KeyButtonState, string>> = {
   Overlay: {
-    Default: "shadow-overlay-s",
-    Hover: "shadow-overlay-l",
-    Pressed: "bg-neutral-bg-action-soft-pressed shadow-none",
+    Default: "shadow-elevation-down-m",
+    Hover: "shadow-elevation-down-l",
+    Pressed: "bg-neutral-background-soft shadow-none",
   },
   Flat: {
     Default: "",
-    Hover: "bg-neutral-bg-action-soft-hover",
-    Pressed: "bg-neutral-bg-action-soft-pressed",
+    Hover: "bg-neutral-background-subtle",
+    Pressed: "bg-neutral-background-soft",
   },
 };
 
@@ -122,27 +122,27 @@ export const KeyButton = React.memo(({
         disabled={isInactive}
         className={cn(
           "group/keybutton inline-flex flex-col items-center justify-center gap-1 cursor-pointer t-control-colors",
-          "px-2 py-3 rounded-container-md",
+          "px-2 py-3 rounded-base",
           "w-full h-full",
           "  ",
-          "focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-primary disabled:transition-none",
+          "focus:outline-none focus-visible:ring-2 focus-visible:ring-effect-focus disabled:transition-none",
           !isForced ? VARIANT_STYLES[variant] : STATE_FORCED_STYLES[variant][state],
-          isInactive && "bg-neutral-bg-action-disabled text-neutral-text-action-disabled shadow-none opacity-100 cursor-not-allowed pointer-events-none"
+          isInactive && "bg-neutral-background-state-disabled text-neutral-text-state-disabled shadow-none opacity-100 cursor-not-allowed pointer-events-none"
         )}
         {...props}
       >
         <div className="flex flex-col items-center gap-1 flex-1 w-full min-w-0 z-0">
           <span className={cn(
             "flex min-h-8 min-w-8 items-center justify-center shrink-0",
-            isInactive ? "text-neutral-text-action-disabled" : "text-neutral-text-default",
+            isInactive ? "text-neutral-text-state-disabled" : "text-neutral-text-default",
           )}>
             {renderIcon()}
           </span>
 
           <span className={cn(
-            "block w-full font-sans font-regular text-base/[20px] text-center truncate group-hover/keybutton:font-medium",
+            "block w-full font-sans font-regular text-body-base/[20px] text-center truncate group-hover/keybutton:font-medium",
             state === 'Hover' && "font-medium",
-            isInactive ? "text-neutral-text-action-disabled" : "text-neutral-text-default",
+            isInactive ? "text-neutral-text-state-disabled" : "text-neutral-text-default",
           )}>
             {label}
           </span>

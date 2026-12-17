@@ -1,0 +1,42 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { DocHeader } from '../docs/DocHeader';
+import { ElevationSamples, FocusSample, BlurSamples } from '../docs/foundations/FoundationSamples';
+
+<Meta title="Foundations/Elevation" />
+
+<DocHeader category="Foundations" kind="Guide" title="Elevation" description="Sombras, foco y desenfoque: qué hace cada efecto y cuándo usarlo." />
+
+## Sombras y dirección
+
+Cada sombra combina desplazamiento, desenfoque, expansión y el color Effect/Shadow/Soft. Down la proyecta hacia abajo; Up, hacia arriba. S, M y L son los tres niveles disponibles.
+
+<ElevationSamples />
+
+Usa sombra para distinguir un panel que aparece sobre otro contenido. En una tarjeta estática puede bastar con un borde o un cambio de fondo. La sombra no indica por sí sola que se pueda hacer clic.
+
+## Focus
+
+Effect/Focus identifica la interacción de teclado. Su sombra tiene una expansión de 4 px y usa el color semántico de foco. La receta de foco de los componentes conserva además la separación respecto al control; no reemplaces esa receta solo por una sombra decorativa.
+
+<FocusSample />
+
+El foco debe permanecer visible en la superficie real y no quedar recortado por un contenedor. Es independiente de Hover, Pressed y Selected.
+
+## Blur
+
+Blur tiene tres radios: 12, 48 y 96 px. Las muestras los aplican al mismo círculo para que puedas compararlos. Mantén la información necesaria fuera del área desenfocada.
+
+<BlurSamples />
+
+`filter: blur(...)` afecta al elemento; `backdrop-filter` afecta a lo que hay detrás. El token aporta el radio, no elige una de estas propiedades ni crea por sí solo una capa modal.
+
+## Implementación
+
+```css
+.flotante {
+  background: var(--avila-semantic-color-neutral-background-surface-level-1);
+  box-shadow: var(--avila-effect-elevation-down-m);
+}
+```
+
+En Tailwind: `bg-neutral-background-surface-level-1 shadow-elevation-down-m`. Para desenfoque: `blur-soft`, `blur-medium` o `blur-strong` cuando la utilidad corresponda al efecto deseado. Revisa [Colors](?path=/docs/foundations-colors--docs) y [Accessibility](?path=/docs/resources-accessibility--docs) al elegir los pares de superficie, texto y foco.

@@ -34,9 +34,9 @@ export interface ChipProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 const SIZE_STYLES: Record<ChipSize, string> = {
-  L: "h-7 px-2 py-1 gap-1 text-base leading-[20px] font-medium rounded-container-sm",
-  M: "h-6 px-2 py-1 gap-1 text-sm leading-[16px] font-medium rounded-container-sm",
-  S: "h-[22px] px-2 py-1 gap-1 text-xs leading-[14px] font-medium rounded-container-sm",
+  L: "h-7 px-2 py-1 gap-1 text-body-base leading-[20px] font-medium rounded-small",
+  M: "h-6 px-2 py-1 gap-1 text-body-small leading-[16px] font-medium rounded-small",
+  S: "h-[22px] px-2 py-1 gap-1 text-body-caption leading-[14px] font-medium rounded-small",
 };
 
 const L_ICON_SIZE: Record<ChipSize, number> = {
@@ -53,40 +53,40 @@ const CLOSE_ICON_SIZE: Record<ChipSize, number> = {
 
 const COLOR_STYLES: Record<ChipColor, Record<ChipVariant, string>> = {
   Neutral: {
-    Solid: "bg-neutral-bg-default text-neutral-text-contrast",
-    Soft: "bg-neutral-bg-subtle text-neutral-text-default",
+    Solid: "bg-neutral-background-default text-neutral-text-contrast",
+    Soft: "bg-neutral-background-subtle text-neutral-text-default",
   },
   Primary: {
-    Solid: "bg-primary-bg-default text-neutral-text-contrast",
-    Soft: "bg-primary-bg-soft text-primary-text-brand",
+    Solid: "bg-primary-background-default text-neutral-text-contrast",
+    Soft: "bg-primary-background-soft text-primary-text-default",
   },
   Secondary: {
-    Solid: "bg-secondary-bg-default text-neutral-text-contrast",
-    Soft: "bg-secondary-bg-soft text-secondary-text-strong",
+    Solid: "bg-info-background-default text-neutral-text-contrast",
+    Soft: "bg-info-background-soft text-info-text-strong",
   },
   Accent: {
-    Solid: "bg-accent-bg-default text-neutral-text-contrast",
-    Soft: "bg-accent-bg-soft text-accent-text-default",
+    Solid: "bg-accent-background-default text-neutral-text-contrast",
+    Soft: "bg-accent-background-soft text-accent-text-default",
   },
   Info: {
-    Solid: "bg-info-bg-default text-neutral-text-contrast",
-    Soft: "bg-info-bg-soft text-info-text-default",
+    Solid: "bg-info-background-default text-neutral-text-contrast",
+    Soft: "bg-info-background-soft text-info-text-default",
   },
   Success: {
-    Solid: "bg-success-bg-default text-neutral-text-contrast",
-    Soft: "bg-success-bg-subtle text-success-text-default",
+    Solid: "bg-success-background-default text-neutral-text-contrast",
+    Soft: "bg-success-background-subtle text-success-text-default",
   },
   Warning: {
-    Solid: "bg-warning-bg-default text-neutral-text-headline",
-    Soft: "bg-warning-bg-soft text-warning-text-default",
+    Solid: "bg-warning-background-default text-[var(--ds-warning-foreground)]",
+    Soft: "bg-warning-background-soft text-warning-text-default",
   },
   Error: {
-    Solid: "bg-danger-bg-soft border border-danger-border-default text-primary-text-default",
-    Soft: "bg-neutral-bg-surface-level-2 border border-danger-border-default text-danger-text-default",
+    Solid: "bg-danger-background-soft border border-danger-border-default text-primary-text-default",
+    Soft: "bg-neutral-background-surface-level-0 border border-danger-border-default text-danger-text-default",
   },
   Disabled: {
-    Solid: "bg-neutral-bg-action-disabled text-neutral-text-action-disabled",
-    Soft: "bg-neutral-bg-action-disabled text-neutral-text-action-disabled opacity-disabled",
+    Solid: "bg-neutral-background-state-disabled text-neutral-text-state-disabled",
+    Soft: "bg-neutral-background-state-disabled text-neutral-text-state-disabled opacity-disabled",
   },
 };
 
@@ -110,7 +110,7 @@ export const Chip = React.memo(({
     <div
       ref={ref}
       className={cn(
-        "inline-flex items-center justify-center  ",
+        "t-data-colors inline-flex items-center justify-center",
         SIZE_STYLES[size],
         COLOR_STYLES[color][variant],
         className
@@ -145,7 +145,7 @@ export const Chip = React.memo(({
           className={cn(
             "shrink-0 flex items-center justify-center hover:opacity-70 t-control-opacity p-0",
             "focus:transition-none focus-visible:transition-none",
-            "focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-focus-primary rounded-full"
+            "focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-effect-focus rounded-full"
           )}
           aria-label={`Close ${label}`}
         >

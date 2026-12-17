@@ -1,5 +1,6 @@
 import * as React from 'react';
 import { cn } from '../../../lib/utils';
+import { useScrollFade } from '../../../lib/useScrollFade';
 import { SelectableField } from './Atoms/SelectableField';
 import { EmptyStateContent, type DropdownSize } from './Atoms/EmptyStateContent';
 
@@ -52,6 +53,7 @@ export const Dropdown = React.memo(({
 }: DropdownProps) => {
   const isManyResults = variant === 'Many Results';
   const isAutoHeight = variant === 'Auto Height';
+  const scrollRef = useScrollFade();
 
   // ─── Render the inner content ─────────────────────────────────────────────
   function renderContent() {
@@ -61,7 +63,7 @@ export const Dropdown = React.memo(({
 
     const isCustom = variant === 'Custom';
     if (isCustom) {
-      return <div className="w-full">{children}</div>;
+      return <div ref={scrollRef} className="ds-scroll-fade w-full min-h-0 flex-1 overflow-auto custom-scrollbar">{children}</div>;
     }
 
     const placeholders = size === 'L' ? PLACEHOLDER_ITEMS_L : PLACEHOLDER_ITEMS_M;
@@ -76,8 +78,9 @@ export const Dropdown = React.memo(({
 
     return (
       <div
+        ref={scrollRef}
         className={cn(
-          'w-full min-h-0 flex-1 overflow-auto custom-scrollbar pr-[1px]',
+          'ds-scroll-fade w-full min-h-0 flex-1 overflow-auto custom-scrollbar',
           isManyResults ? 'h-[284px]' : (!isAutoHeight && 'max-h-[284px]')
         )}
       >
@@ -100,16 +103,16 @@ export const Dropdown = React.memo(({
       role={role}
       className={cn(
         // Layout
-        'inline-flex flex-col items-start',
+        'ds-dropdown inline-flex flex-col items-start',
         // Sizing
         isManyResults && 'w-[316px] h-[300px] max-h-[312px]',
         !isManyResults && !className?.includes('w-') && 'w-[316px]',
-        // Spacing: keep the native scrollbar 4px away from the panel edge.
-        'pl-2 py-2 pr-[4px]',
+        // 24px outer radius − 8px inset = 16px option radius, on every side.
+        'p-small',
         // Aesthetics
-        'bg-neutral-bg-surface-level-2',
-        'rounded-container-base',
-        'shadow-dropdown',
+        'bg-neutral-background-surface-level-1',
+        'rounded-large',
+        'shadow-elevation-down-m',
         // Clip: rounded corners only, scroll handled by ScrollArea
         'overflow-clip',
         className

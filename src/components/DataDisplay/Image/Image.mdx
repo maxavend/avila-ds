@@ -1,0 +1,113 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Controls } from '../../../docs/NativeControls';
+import { DocHeader } from '../../../docs/DocHeader';
+import { DocTabs, DocPanel } from '../../../docs/DocTabs';
+import { DocTable } from '../../../docs/DocTable';
+import * as Stories from './Image.stories';
+
+<Meta of={Stories} />
+
+<DocHeader category="Presentación de datos" title="Image" description="Una imagen con un respaldo visual mientras carga o si falla." figmaUrl="https://www.figma.com/design/RVWrmLTShZ3UuEg2nzmqrg/?node-id=19989-4696" />
+
+<DocTabs>
+<DocPanel id="overview" label="Overview">
+
+## Uso
+
+Usa Image para miniaturas y otras imágenes con los tamaños del sistema. Para fotos de personas, usa Avatar. Si la imagen contiene información necesaria, inclúyela también como texto para cuando no cargue.
+
+`objectFit="cover"` recorta para llenar la superficie. Usa `contain` si necesitas conservar toda la imagen, por ejemplo en un logotipo.
+
+### Contenido y ajuste
+
+Elige una imagen que siga siendo comprensible al tamaño final. No incrustes instrucciones o texto esencial en una miniatura. Para fotografías suele ser apropiado `cover`; para diagramas o marcas que no deban recortarse, utiliza `contain` y comprueba el espacio que queda libre.
+
+La descripción alternativa debe explicar la información de la imagen en su contexto, sin comenzar sistemáticamente por «Imagen de». Una imagen de apoyo puede usar `alt=""` si el texto adyacente ya transmite toda la información.
+
+### Variantes y comportamiento
+
+<DocTable
+  label="Variantes y comportamiento de Image"
+  columns={["Situación", "Comportamiento del componente", "Qué debe resolver la aplicación"]}
+  rows={[["Sin src o con isFilled=false", "Muestra el placeholder y no carga una imagen nueva.", "Mostrar la información esencial mediante texto."], ["Carga inicial", "Reserva el tamaño y muestra el respaldo hasta tener contenido.", "Elegir alt y la estrategia de carga."], ["Cambio de src", "Conserva la imagen anterior mientras carga la nueva.", "Relacionar la descripción con el contenido actual."], ["Error de carga", "Retira la capa fallida; conserva la anterior si existe.", "Usar onError para explicar el problema o permitir recuperarlo."]]}
+/>
+
+## Ejemplos
+
+### Placeholder
+
+`isFilled={false}` muestra el respaldo aunque exista una URL.
+
+<Canvas of={Stories.Playground} />
+
+#### API & Props
+
+Activa `isFilled` y agrega `src` para mostrar una imagen. Prueba `objectFit` con un contenido no cuadrado: el recorte cambia, pero el contenedor conserva el tamaño elegido.
+
+<Controls of={Stories.Playground} />
+
+### Imagen cargada
+
+La imagen de ejemplo está embebida y no depende de un servicio externo.
+
+<Canvas of={Stories.Filled} />
+
+### Conservar proporciones
+
+`contain` evita recortar el contenido de la imagen.
+
+<Canvas of={Stories.Contained} />
+
+## Anatomía
+
+- Contenedor: define el tamaño, el radio y el recorte.
+- Imagen: usa la estrategia de ajuste solicitada.
+- Placeholder: icono visual mientras no hay una imagen disponible.
+
+</DocPanel>
+<DocPanel id="accessibility" label="Accessibility">
+
+## Accesibilidad
+
+Define `alt` con la información que aporta la imagen. Usa `alt=""` para contenido decorativo o repetido por el texto adyacente. El icono del placeholder está oculto a tecnologías de asistencia y no comunica por sí solo que hubo un error.
+
+Si una imagen es esencial, agrega la misma información en texto y utiliza `onError` para gestionar una explicación o recuperación en la aplicación.
+
+### Comportamiento estático
+
+La imagen no recibe foco por defecto ni requiere un gesto de teclado. Si conduce a un destino, colócala en un enlace con nombre comprensible. La alternativa textual no debe depender de que el tooltip de un atributo `title` se muestre.
+
+</DocPanel>
+<DocPanel id="implementation" label="Implementation">
+
+## Implementación
+
+`isFilled` es `true` por defecto. Para cargar una imagen, agrega `src`; puedes usar también `srcSet`, `sizes`, `loading`, `onLoad` y `onError`. Los tamaños van de `XS` a `4XL`. El `ref` apunta al contenedor `div`, no al elemento `img`.
+
+```tsx
+import { Image } from './src/components';
+
+<Image
+  src="/imagenes/proyecto.jpg"
+  alt="Vista exterior del proyecto Ávila"
+  size="4XL"
+  objectFit="cover"
+/>
+```
+
+La imagen cargada aparece con crossfade y blur. La imagen anterior permanece visible mientras se carga el reemplazo. Las transiciones respetan la preferencia de movimiento reducido. Consulta [Motion](?path=/docs/foundations-motion--docs).
+
+</DocPanel>
+<DocPanel id="resources" label="Resources">
+
+## Relacionados
+
+- [Avatar](?path=/docs/components-data-display-avatar--docs): para representar personas.
+- [ItemList](?path=/docs/components-data-display-itemlist--docs): para miniaturas con contenido de apoyo.
+
+## Referencia
+
+[Ver Image en Figma](https://www.figma.com/design/RVWrmLTShZ3UuEg2nzmqrg/?node-id=19989-4696).
+
+</DocPanel>
+</DocTabs>

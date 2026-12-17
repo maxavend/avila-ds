@@ -7,13 +7,18 @@
   "scripts": {
     "dev": "storybook dev -p 6006",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build",
+    "build-storybook": "storybook build && node scripts/prepare-storybook-deploy.mjs && node scripts/check-deploy.mjs",
+    "deploy": "npm run build-storybook && wrangler deploy",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "check:tokens": "node scripts/check-tokens.mjs"
+    "tokens": "node scripts/build-tokens.mjs",
+    "check:tokens": "node scripts/check-tokens.mjs",
+    "check": "npm run check:tokens && npm run check:patterns && npm run check:docs && npm run typecheck && npm test && npm run build-storybook && node scripts/check-docs.mjs --built",
+    "check:docs": "node scripts/check-docs.mjs",
+    "check:patterns": "node scripts/check-patterns.mjs"
   },
   "dependencies": {
-    "@base-ui/react": "^1.7.0",
+    "@base-ui/react": "1.7.0",
     "clsx": "^2.1.1",
     "country-flag-icons": "^1.6.20",
     "date-fns": "^4.1.0",
@@ -26,16 +31,20 @@
     "@storybook/addon-docs": "^10.6.0",
     "@storybook/react-vite": "^10.6.0",
     "@tailwindcss/vite": "^4.2.2",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.8",
+    "@types/node": "^24.19.0",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
-    "@types/node": "^24.19.0",
     "@vitejs/plugin-react": "^6.1.1",
+    "happy-dom": "^21.0.4",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "storybook": "^10.6.0",
     "tailwindcss": "^4.2.2",
     "typescript": "~5.9.3",
     "vite": "^8.3.2",
-    "vitest": "4.1.11"
+    "vitest": "4.1.12",
+    "wrangler": "^4.154.0"
   }
 }

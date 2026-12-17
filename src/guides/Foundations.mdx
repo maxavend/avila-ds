@@ -1,0 +1,31 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { DocHeader } from '../docs/DocHeader';
+
+<Meta title="Foundations/Overview" />
+
+<DocHeader category="Foundations" kind="Guide" title="Foundations" description="Color, tipografía, espaciado, radios y efectos: los valores que usan los componentes." />
+
+## Explora los fundamentos
+
+Elige la guía según lo que estés resolviendo: color, texto, espaciado, radios o efectos. Las muestras usan los valores guardados en el repositorio; cada guía explica cómo aplicarlos.
+
+<div className="avila-doc-grid">
+  <a className="avila-doc-card" href="./?path=/docs/foundations-colors--docs" target="_top"><h3>Colors</h3><p>Paletas de marca, colores funcionales, neutros y un explorador de roles en cuatro modos.</p></a>
+  <a className="avila-doc-card" href="./?path=/docs/foundations-typography--docs" target="_top"><h3>Typography</h3><p>Familias, pesos y escala de texto con muestras que puedes editar.</p></a>
+  <a className="avila-doc-card" href="./?path=/docs/foundations-spacing--docs" target="_top"><h3>Spacing</h3><p>Escala de espaciado y criterios para relacionar contenido, controles y grupos.</p></a>
+  <a className="avila-doc-card" href="./?path=/docs/foundations-radius--docs" target="_top"><h3>Radius</h3><p>Formas de superficies y controles con sus siete roles de redondeo.</p></a>
+  <a className="avila-doc-card" href="./?path=/docs/foundations-elevation--docs" target="_top"><h3>Elevation</h3><p>Sombras, dirección, foco y desenfoque para distinguir planos.</p></a>
+  <a className="avila-doc-card" href="./?path=/docs/foundations-motion--docs" target="_top"><h3>Motion</h3><p>Actividad, transiciones y respuesta al movimiento reducido en la implementación.</p></a>
+</div>
+
+## Usa los tokens
+
+[Design tokens](?path=/docs/foundations-design-tokens--docs) explica la relación entre Primitive, Semantic y estilos compuestos, las equivalencias de CSS y Tailwind, y cómo declarar los cuatro temas. Es el punto de entrada para conectar la referencia visual con el código.
+
+Elige los roles semánticos por su función. Primary identifica la acción de marca, Neutral organiza la lectura y las superficies, y las familias funcionales mantienen el significado de los estados. Verifica la combinación real de texto, fondo, borde y contenido anidado en los modos que admita el producto.
+
+## Prueba los componentes juntos
+
+Usa [Components](?path=/docs/components-overview--docs) para consultar las piezas y [Patterns](?path=/docs/patterns-overview--docs) para verlas en un flujo completo. Una regla de composición no sustituye el contrato de cada componente: revisa sus props, estados y responsabilidades de integración.
+
+Sigue [Principles](?path=/docs/get-started-principles--docs) para mantener criterios compartidos y [Accessibility](?path=/docs/resources-accessibility--docs) para comprobar teclado, legibilidad, estados y movimiento reducido.

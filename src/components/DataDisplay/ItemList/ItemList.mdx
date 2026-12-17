@@ -1,0 +1,124 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Controls } from '../../../docs/NativeControls';
+import { DocHeader } from '../../../docs/DocHeader';
+import { DocTabs, DocPanel } from '../../../docs/DocTabs';
+import { DocTable } from '../../../docs/DocTable';
+import * as Stories from './ItemList.stories';
+
+<Meta of={Stories} />
+
+<DocHeader category="Presentación de datos" title="ItemList" description="Una fila con texto, iconos y acciones opcionales para armar listas." figmaUrl="https://www.figma.com/design/RVWrmLTShZ3UuEg2nzmqrg/?node-id=19989-4697" />
+
+<DocTabs>
+<DocPanel id="overview" label="Overview">
+
+## Uso
+
+Usa ItemList para filas de preferencias, resultados u otros elementos con la misma estructura. Mantén el orden del contenido entre filas y agrega un selector solo cuando se puedan seleccionar.
+
+La flecha final aparece por defecto, pero no crea navegación. Para filas informativas, retírala con `trailingItem={null}`. Para una acción explícita, incorpora un enlace o un botón con semántica nativa.
+
+### Jerarquía de contenido
+
+Escribe el título como nombre del elemento; usa `bodyText` para información de apoyo que ayude a distinguirlo y `overline` para una categoría breve cuando aporte contexto. No repitas el mismo dato en los tres niveles.
+
+El título se trunca en una línea y la descripción en dos. Si los detalles son necesarios para decidir, agrega una vista que permita consultarlos completos. No sugieras navegación mediante una flecha si la fila solo presenta información.
+
+### Variantes y comportamiento
+
+<DocTable
+  label="Variantes y comportamiento de ItemList"
+  columns={["Variante", "Presentación", "Separación"]}
+  rows={[["Base", "Sin padding ni superficie propia.", "El contenedor de la lista debe definir el espaciado."], ["Default", "Añade padding.", "Renderiza el divisor inferior cuando hasDivider es true."], ["Flat", "Superficie sutil con esquinas redondeadas.", "Usa espacio entre filas."], ["Outline", "Borde y superficie definidos.", "Útil cuando se necesita delimitar cada elemento."], ["Shadow", "Elevación y superficie definidas.", "Evita acumular elevaciones sin una jerarquía clara."]]}
+/>
+
+## Ejemplos
+
+### Estructura básica
+
+Prueba título, descripción y variantes visuales.
+
+<Canvas of={Stories.Playground} />
+
+#### API & Props
+
+Activa los slots con `hasSelector` o `hasSupportingItem` y agrega su contenido real. `trailingItem={null}` elimina la flecha; `hasDivider` solo afecta a la variante `Default`.
+
+<Controls of={Stories.Playground} />
+
+### Fila informativa
+
+Sin flecha final para evitar sugerir navegación inexistente.
+
+<Canvas of={Stories.Informative} />
+
+### Acción explícita
+
+Un enlace nativo aporta un destino y acceso mediante teclado.
+
+<Canvas of={Stories.WithAction} />
+
+### Selección con una casilla real
+
+El slot recibe un Checkbox controlado cuyo nombre accesible coincide con el título. La fila no añade un segundo manejador de clic.
+
+<Canvas of={Stories.Selectable} />
+
+## Anatomía
+
+- Selector opcional: se inserta mediante `selector` y `hasSelector`.
+- Contenido inicial opcional: avatar, imagen o icono.
+- Bloque de texto: texto superior, título y descripción.
+- Apoyo y contenido final opcionales: información adicional o una acción.
+- Divisor: se renderiza con `variant="Default"` y `hasDivider`.
+
+</DocPanel>
+<DocPanel id="accessibility" label="Accessibility">
+
+## Accesibilidad
+
+El contenedor es un `div`: `onClick` no aporta automáticamente foco, activación por teclado ni rol de botón. Prioriza un enlace o botón nativo dentro de la fila. No anides controles dentro de otro botón o enlace.
+
+`hasSelector` sin `selector` solo dibuja una caja visual; agrega un Checkbox o Radiobutton real con etiqueta. `state="Disabled"` aplica estilos y bloquea eventos del puntero, pero la aplicación debe deshabilitar también los controles internos y sus acciones de teclado.
+
+### Lista y acciones
+
+Si hay varios elementos, la aplicación debe aportar la estructura de lista (`ul` y `li`) cuando corresponda. Tab recorre los controles nativos que se inserten, no la fila por su cuenta. Una casilla mantiene su activación con Espacio; un enlace conserva Enter y su destino.
+
+Usa `aria-labelledby` o una etiqueta propia para cada selector. Evita que pulsar el botón de apoyo active además una acción de la fila: la propagación y las reglas de interacción pertenecen a la composición.
+
+</DocPanel>
+<DocPanel id="implementation" label="Implementation">
+
+## Implementación
+
+Las variantes son `Base`, `Default`, `Flat`, `Outline` y `Shadow`. `Hover` y `Pressed` son estados heredados obsoletos; usa la interacción real. La variante `Base` no incorpora padding ni divisor; `Default` añade padding y admite el divisor inferior.
+
+```tsx
+import { ItemList } from './src/components';
+
+<ItemList
+  title="Preferencias"
+  bodyText="Configura cómo recibir notificaciones"
+  variant="Outline"
+  trailingItem={<a href="/preferencias">Configurar</a>}
+/>
+```
+
+Las filas suavizan el feedback de color, borde y elevación sin alterar su geometría. Las transiciones respetan la preferencia de movimiento reducido. Consulta [Motion](?path=/docs/foundations-motion--docs).
+
+</DocPanel>
+<DocPanel id="resources" label="Resources">
+
+## Relacionados
+
+- [Avatar](?path=/docs/components-data-display-avatar--docs): para identificar a una persona en una fila.
+- [Checkbox](?path=/docs/components-forms-checkbox--docs): para añadir selección real.
+- [Divider](?path=/docs/components-data-display-divider--docs): para separar grupos de contenido.
+
+## Referencia
+
+[Ver ItemList en Figma](https://www.figma.com/design/RVWrmLTShZ3UuEg2nzmqrg/?node-id=19989-4697).
+
+</DocPanel>
+</DocTabs>

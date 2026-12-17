@@ -17,16 +17,17 @@ export interface SwitchProps extends Omit<React.ComponentProps<'input'>, 'value'
 }
 
 const TRACK_BASE = "relative box-border w-11 h-6 shrink-0 overflow-hidden rounded-full    cursor-pointer flex items-center justify-start px-0.5";
-const THUMB_BASE = "size-5 shrink-0 bg-white-white rounded-full    shadow-sm";
+const THUMB_BASE = "size-5 shrink-0 rounded-full shadow-elevation-down-s";
 
 const TRACK_VARIANTS: Record<SwitchState, { active: string, inactive: string }> = {
   Default: {
-    active: "bg-secondary-bg-default",
-    inactive: "bg-neutral-bg-soft",
+    active: "bg-primary-background-default",
+    inactive: "bg-neutral-background-soft",
   },
+  // Figma › Toggle: deshabilitado usa Neutral/Background/Soft en ambos valores.
   Disabled: {
-    active: "bg-neutral-bg-action-disabled",
-    inactive: "bg-neutral-bg-action-disabled",
+    active: "bg-neutral-background-soft",
+    inactive: "bg-neutral-background-soft",
   },
 };
 
@@ -51,6 +52,12 @@ export const Switch = React.memo(({
   const finalState: SwitchState = disabled ? 'Disabled' : forcedState;
   const isSelected = isControlled ? Boolean(isActive) : internalActive;
   const isDisabled = finalState === 'Disabled';
+  const [previousSelected, setPreviousSelected] = React.useState(isSelected);
+  const [hasChanged, setHasChanged] = React.useState(false);
+  if (previousSelected !== isSelected) {
+    setPreviousSelected(isSelected);
+    setHasChanged(true);
+  }
 
   const handleToggle = React.useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
     if (isDisabled) return;
@@ -64,7 +71,9 @@ export const Switch = React.memo(({
     ? TRACK_VARIANTS[finalState].active 
     : TRACK_VARIANTS[finalState].inactive;
 
-  const thumbColor = isDisabled ? "bg-neutral-bg-subtle" : "bg-neutral-bg-surface-level-0";
+  // On the Primary track the thumb takes Text/Contrast, which is dark on the pastel fills of dark modes.
+  // Off, it sits on Neutral/Background/Soft, which stays dark there, so it keeps the always-white Border/Contrast.
+  const thumbColor = isDisabled ? "bg-neutral-text-state-disabled" : isSelected ? "bg-neutral-text-contrast" : "bg-neutral-border-contrast";
 
   const toggleControl = (
     <div className="relative inline-flex items-center">
@@ -81,10 +90,11 @@ export const Switch = React.memo(({
       {/* Keep focus feedback for keyboard users; state changes are binary only. */}
       <div 
         className={cn(
-          "t-toggle-track",
+          "t-toggle t-toggle-track",
+          hasChanged && 'is-init',
           TRACK_BASE,
           trackStyles,
-          "peer-focus-visible:shadow-card-active-ring"
+          "peer-focus-visible:shadow-focus"
         )}
         data-on={String(isSelected)}
       >
@@ -106,8 +116,8 @@ export const Switch = React.memo(({
       {label && (
         <span 
           className={cn(
-            "font-sans font-normal text-base leading-[20px] text-neutral-text-default",
-            isDisabled && "text-neutral-text-action-disabled"
+            "font-sans font-regular text-body-base leading-[20px] text-neutral-text-default",
+            isDisabled && "text-neutral-text-state-disabled"
           )}
         >
           {label}

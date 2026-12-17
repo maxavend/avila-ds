@@ -22,35 +22,31 @@ export const RadiobuttonAtom = ({
     <div
       ref={ref}
       aria-hidden="true"
+      data-checked={isActive}
+      data-disabled={isInactive || undefined}
       className={cn(
         // Base geometry: 20x20px Fixed
-        "flex shrink-0 items-center justify-center size-5 rounded-full border border-solid t-control-colors",
+        "t-radio flex shrink-0 items-center justify-center size-5 rounded-full border border-solid t-control-colors",
         "  ",
 
         // Default Unchecked
         !isActive && !isInactive && "bg-transparent border-neutral-border-default",
         // Default Checked
-        isActive && !isInactive && "bg-secondary-bg-default border-transparent",
+        isActive && !isInactive && "bg-primary-background-default border-transparent",
         // Disabled (Checked or Unchecked)
-        isInactive && "bg-neutral-bg-action-disabled border-neutral-border-action-disabled !transition-none",
+        isInactive && "bg-neutral-background-state-disabled border-neutral-border-state-disabled !transition-none",
         
         className
       )}
       {...props}
     >
       {/* Dots Mapping */}
-      {!isActive && !isInactive && (
-        <div className="size-2 rounded-full bg-neutral-border-strong opacity-0 group-hover/radiobutton:opacity-100" />
-      )}
-
-      {isActive && (
         <div 
           className={cn(
-            "size-2 rounded-full",
-            isInactive ? "bg-neutral-text-action-disabled" : "bg-white-white" 
+            "t-radio-dot size-2 rounded-full",
+            isInactive ? "bg-neutral-text-state-disabled" : isActive ? "bg-neutral-text-contrast" : "bg-neutral-border-strong"
           )} 
         />
-      )}
     </div>
   );
 };

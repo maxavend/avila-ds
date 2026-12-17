@@ -50,9 +50,9 @@ export interface ItemListProps extends React.HTMLAttributes<HTMLDivElement> {
 const VARIANT_BASE_STYLES: Record<ItemListVariant, string> = {
   Base: 'bg-transparent relative border-none rounded-none',
   Default: 'bg-transparent relative border-none rounded-none p-3',
-  Flat: 'bg-neutral-bg-subtle rounded-container-base border border-transparent p-3',
-  Outline: 'bg-neutral-bg-surface-level-2 border border-neutral-border-soft rounded-container-base p-3',
-  Shadow: 'bg-neutral-bg-surface-level-2 rounded-container-base shadow-card-overlay-m border-none p-3',
+  Flat: 'bg-neutral-background-subtle rounded-large border border-transparent p-3',
+  Outline: 'bg-neutral-background-surface-level-0 border border-neutral-border-soft rounded-large p-3',
+  Shadow: 'bg-neutral-background-surface-level-0 rounded-large shadow-elevation-down-m border-none p-3',
 };
 
 // Estilos cuando se fuerza un estado estático (Hover o Pressed)
@@ -62,30 +62,30 @@ const STATE_OVERRIDE_STYLES: Record<ItemListVariant, Record<'Hover' | 'Pressed',
     Pressed: '',
   },
   Default: {
-    Hover: 'bg-neutral-bg-action-soft-hover',
-    Pressed: 'bg-neutral-bg-action-soft-pressed',
+    Hover: 'bg-neutral-background-subtle',
+    Pressed: 'bg-neutral-background-soft',
   },
   Flat: {
-    Hover: 'bg-neutral-bg-subtle border-neutral-border-soft',
-    Pressed: 'bg-neutral-bg-action-soft-pressed',
+    Hover: 'bg-neutral-background-subtle border-neutral-border-soft',
+    Pressed: 'bg-neutral-background-soft',
   },
   Outline: {
-    Hover: 'bg-neutral-bg-action-soft-hover border-secondary-border-soft',
-    Pressed: 'bg-neutral-bg-action-soft-pressed border-secondary-border-default',
+    Hover: 'bg-neutral-background-subtle border-primary-border-soft',
+    Pressed: 'bg-neutral-background-soft border-primary-border-default',
   },
   Shadow: {
-    Hover: 'bg-neutral-bg-action-soft-hover shadow-none',
-    Pressed: 'bg-neutral-bg-action-soft-pressed shadow-card-overlay-m',
+    Hover: 'bg-neutral-background-subtle shadow-none',
+    Pressed: 'bg-neutral-background-soft shadow-elevation-down-m',
   },
 };
 
 // Clases interactivas por CSS para cuando state === 'Default'
 const INTERACTIVE_STYLES: Record<ItemListVariant, string> = {
   Base: 'cursor-pointer ',
-  Default: 'hover:bg-neutral-bg-action-soft-hover active:bg-neutral-bg-action-soft-pressed cursor-pointer ',
-  Flat: 'hover:border-neutral-border-soft active:bg-neutral-bg-action-soft-pressed cursor-pointer ',
-  Outline: 'hover:bg-neutral-bg-action-soft-hover hover:border-secondary-border-soft active:bg-neutral-bg-action-soft-pressed active:border-secondary-border-default cursor-pointer ',
-  Shadow: 'hover:bg-neutral-bg-action-soft-hover hover:shadow-none active:bg-neutral-bg-action-soft-pressed active:shadow-card-overlay-m cursor-pointer ',
+  Default: 'hover:bg-neutral-background-subtle active:bg-neutral-background-soft cursor-pointer ',
+  Flat: 'hover:border-neutral-border-soft active:bg-neutral-background-soft cursor-pointer ',
+  Outline: 'hover:bg-neutral-background-subtle hover:border-primary-border-soft active:bg-neutral-background-soft active:border-primary-border-default cursor-pointer ',
+  Shadow: 'hover:bg-neutral-background-subtle hover:shadow-none active:bg-neutral-background-soft active:shadow-elevation-down-m cursor-pointer ',
 };
 
 // ============================================================================
@@ -165,17 +165,17 @@ export const ItemList = React.memo(({
         {/* Bloque de Textos */}
         <div className="flex flex-col gap-1 min-w-0 flex-1">
           {overline && (
-            <p className="font-sans font-normal text-sm/[16px] text-neutral-text-soft truncate">
+            <p className="font-sans font-regular text-body-small/[16px] text-neutral-text-soft truncate">
               {overline}
             </p>
           )}
           {title && (
-            <p className="font-sans font-medium text-base/[20px] text-neutral-text-headline truncate">
+            <p className="font-sans font-medium text-body-base/[20px] text-neutral-text-headline truncate">
               {title}
             </p>
           )}
           {bodyText && (
-            <p className="font-sans font-normal text-base/[20px] text-neutral-text-default line-clamp-2">
+            <p className="font-sans font-regular text-body-base/[20px] text-neutral-text-default line-clamp-2">
               {bodyText}
             </p>
           )}

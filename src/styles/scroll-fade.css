@@ -1,0 +1,12 @@
+/* Behavior reference: https://ui.shadcn.com/docs/utils/scroll-fade
+ * Apply to the inner viewport, leaving the panel and its shadow unmasked.
+ * Measured distances avoid permanently fading short lists in older browsers. */
+.ds-scroll-fade {
+  --ds-scroll-start: 0px;
+  --ds-scroll-end: 0px;
+  --ds-scroll-fade-size: var(--avila-semantic-spacing-base);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, var(--avila-primitive-color-neutral-black) min(var(--ds-scroll-fade-size), var(--ds-scroll-start)), var(--avila-primitive-color-neutral-black) calc(100% - min(var(--ds-scroll-fade-size), var(--ds-scroll-end))), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, var(--avila-primitive-color-neutral-black) min(var(--ds-scroll-fade-size), var(--ds-scroll-start)), var(--avila-primitive-color-neutral-black) calc(100% - min(var(--ds-scroll-fade-size), var(--ds-scroll-end))), transparent 100%);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}

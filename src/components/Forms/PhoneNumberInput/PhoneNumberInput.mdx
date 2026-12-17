@@ -1,0 +1,115 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Controls } from '../../../docs/NativeControls';
+import { DocHeader } from '../../../docs/DocHeader';
+import { DocTabs, DocPanel } from '../../../docs/DocTabs';
+import * as Stories from './PhoneNumberInput.stories';
+
+<Meta of={Stories} />
+
+<DocHeader category="Formularios" title="PhoneNumberInput" description="Un campo de teléfono con prefijo y selector de país." figmaUrl="https://www.figma.com/design/RVWrmLTShZ3UuEg2nzmqrg/?node-id=19989-1794" />
+
+<DocTabs>
+<DocPanel id="overview" label="Overview">
+
+## Uso
+
+Usa PhoneNumberInput cuando necesites un número con prefijo internacional. Explica para qué pides el teléfono y qué formato esperas. Para otros datos, usa TextInput.
+
+Ofrece solo los países admitidos por el servicio con `countries`. Si el país ya se conoce, considera un prefijo fijo mediante `hasDropdown={false}`.
+
+## Ejemplos
+
+### Playground
+
+La aplicación guarda el texto y el prefijo seleccionado.
+
+<Canvas of={Stories.Playground} />
+
+#### API & Props
+
+Ajusta las props y prueba el resultado.
+
+<Controls of={Stories.Playground} />
+
+### Fixed Country
+
+Retira el selector si no es necesario cambiar de país.
+
+<Canvas of={Stories.FixedCountry} />
+
+### With Error
+
+El mensaje explica qué revisar; el formato no garantiza que el teléfono exista.
+
+<Canvas of={Stories.Error} />
+
+### Compact
+
+El tamaño compacto conserva el valor y el prefijo.
+
+<Canvas of={Stories.Compact} />
+
+## Anatomía
+
+- **Etiqueta:** identifica el dato solicitado.
+- **Selector de país:** muestra una bandera y un control de apertura opcionales.
+- **Input telefónico:** presenta el número y su prefijo.
+- **Ayuda:** comunica formato o errores.
+
+</DocPanel>
+<DocPanel id="accessibility" label="Accessibility">
+
+## Accesibilidad
+
+La etiqueta se asocia al input de tipo `tel`. La ayuda usa `aria-describedby` y el estado de error establece `aria-invalid`. `isMandatory` muestra el asterisco; usa `required` para exigir el dato.
+
+El activador del selector de país usa actualmente un contenedor con interacción de clic y no tiene operación de teclado completa. Para un país fijo, `hasDropdown={false}` elimina ese paso. Si necesitas elegir país por teclado, agrega un selector accesible externo y pasa su código mediante `code`.
+
+### Keyboard
+
+El input de teléfono conserva las teclas de edición y el foco nativo. El selector integrado tiene la limitación de teclado descrita arriba; no lo presentes como un selector de países accesible completo. La bandera tampoco sustituye un nombre de país comprensible en el contexto.
+
+</DocPanel>
+<DocPanel id="implementation" label="Implementation">
+
+## Implementación
+
+Controla `value` con `onChange` y conserva `code` mediante `onCodeChange`. `onChange` entrega una cadena, no un evento: al reconocer un país, puede incluir el prefijo y formato, por ejemplo `+56 9 1234 5678`. No concatentes el prefijo otra vez sin normalizar. La aplicación valida, normaliza y persiste el teléfono.
+
+### Countries, States & Sizes
+
+`size` admite `L` (predeterminado) y `M`. `countries` requiere opciones con `code`, `name` y `countryCode`; agrega una lista no vacía y un `code` que exista en ella. La lista predeterminada contiene Chile, Argentina, Perú, Colombia, Ecuador, Brasil, México, España y Estados Unidos.
+
+`hasFlag` oculta o muestra la bandera; no cambia el valor del número. `hasDropdown={false}` fija el prefijo y evita borrarlo al editar. `Error` y `Success` comunican un resultado de validación, `ReadOnly` impide editar y `Disabled` bloquea el campo. `disabled` tiene prioridad; `Hover` y `Pressed` se conservan como valores heredados.
+
+El formateo adapta y limita dígitos para prefijos reconocidos. No comprueba que el número exista, pueda recibir mensajes o corresponda al usuario. El `onChange` recibe texto completo, incluso después de cambiar el país; mantén el código y el valor coherentes en la misma integración.
+
+```tsx
+import { useState } from 'react';
+import { PhoneNumberInput } from './src/components';
+
+export function ChilePhone() {
+  const [phone, setPhone] = useState('');
+  return <PhoneNumberInput label="Teléfono de contacto" name="phone"
+    value={phone} onChange={setPhone} code="+56" hasDropdown={false}
+    helpText="Incluye el prefijo +56 y tu número de teléfono." required />;
+}
+```
+
+El selector de país conserva su superficie durante la salida y anima el chevron; la ayuda despliega su altura. Las transiciones respetan la preferencia de movimiento reducido. Consulta [Motion](?path=/docs/foundations-motion--docs).
+
+</DocPanel>
+<DocPanel id="resources" label="Resources">
+
+## Relacionados
+
+- [Text Input](?path=/docs/components-forms-textinput--docs): para capturar un dato de una sola línea sin un comportamiento especializado.
+- [Select Input](?path=/docs/components-forms-selectinput--docs): para elegir una opción desde una lista desplegable.
+- [Help Text](?path=/docs/components-forms-helptext--docs): para presentar instrucciones o validación junto al campo.
+
+## Referencia
+
+[Ver PhoneNumberInput en Figma](https://www.figma.com/design/RVWrmLTShZ3UuEg2nzmqrg/?node-id=19989-1794).
+
+</DocPanel>
+</DocTabs>

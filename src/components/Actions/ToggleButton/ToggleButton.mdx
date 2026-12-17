@@ -1,0 +1,114 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Controls } from '../../../docs/NativeControls';
+import { DocHeader } from '../../../docs/DocHeader';
+import { DocTabs, DocPanel } from '../../../docs/DocTabs';
+import * as Stories from './ToggleButton.stories';
+
+<Meta of={Stories} />
+
+<DocHeader category="Acciones" title="ToggleButton" description="Un botón con etiqueta para activar o desactivar una opción." figmaUrl="https://www.figma.com/design/RVWrmLTShZ3UuEg2nzmqrg/?node-id=19989-415" />
+
+<DocTabs>
+<DocPanel id="overview" label="Overview">
+
+## Uso
+
+Usa ToggleButton para activar o desactivar una opción, como un filtro. Para ejecutar una acción, usa Button. Para una preferencia de encendido y apagado, considera Switch.
+
+La variante `Default` usa una superficie suave al seleccionar; `Outline` muestra un borde en reposo y un relleno del color principal al seleccionar. Usa una misma variante para opciones que pertenecen al mismo grupo.
+
+Mantén una etiqueta estable entre estados. `isActive` refleja el valor que entrega la aplicación; actualízalo desde `onClick`. El componente no gestiona la selección ni la exclusividad entre varios botones.
+
+## Ejemplos
+
+### Prueba las variantes
+
+Cambia `isActive` para comparar las apariencias.
+
+<Canvas of={Stories.Playground} />
+
+#### API & Props
+
+Ajusta las props y prueba el resultado.
+
+<Controls of={Stories.Playground} />
+
+### Selección controlada
+
+El ejemplo sincroniza el estado visual con aria-pressed.
+
+<Canvas of={Stories.Controlled} />
+
+### Variantes
+
+Compara las dos superficies con el mismo texto, primero sin seleccionar y después seleccionadas.
+
+<Canvas of={Stories.Variants} />
+
+### Deshabilitado
+
+La opción conserva su valor aunque no permita cambios.
+
+<Canvas of={Stories.Disabled} />
+
+## Anatomía
+
+- **Superficie interactiva:** botón con variante `Default` u `Outline`.
+- **Etiqueta:** describe la opción en ambos estados.
+- **Icono opcional:** aparece antes de la etiqueta.
+
+</DocPanel>
+<DocPanel id="accessibility" label="Accessibility">
+
+## Accesibilidad
+
+El componente usa un `button` nativo con foco visible, pero no establece `aria-pressed` automáticamente. Pasa `aria-pressed={isActive}` para exponer la selección a las tecnologías de asistencia.
+
+Usa `Tab` y `Mayús + Tab` para recorrer los controles habilitados; `Enter` o `Espacio` activan o desactivan la opción enfocada. La aplicación debe mantener sincronizados el estado visual y el estado accesible.
+
+Usa una etiqueta estable, por ejemplo «Solo favoritos», y agrega `type="button"` cuando el control no deba enviar un formulario. `disabled` o `state="Disabled"` bloquean la interacción.
+
+</DocPanel>
+<DocPanel id="implementation" label="Implementation">
+
+## Implementación
+
+Los tamaños son `L`, `M` y `S`. Gestiona el valor con estado React y actualiza `isActive` y `aria-pressed` a la vez. Para varios botones independientes, conserva un estado por opción; las relaciones y reglas del grupo son responsabilidad de la aplicación.
+
+`state="Hover"` permite inspeccionar una apariencia en Storybook; no representa una selección. En la aplicación, deja el estado predeterminado y usa `isActive` para el valor de la opción. `icon` recibe un nodo React, por ejemplo un icono de Lucide; no recibe su nombre como una cadena.
+
+```tsx
+import { useState } from 'react';
+import { ToggleButton } from './src/components';
+
+export function FiltroFavoritos() {
+  const [active, setActive] = useState(false);
+  return (
+    <ToggleButton
+      type="button"
+      label="Solo favoritos"
+      isActive={active}
+      aria-pressed={active}
+      onClick={() => setActive(value => !value)}
+    />
+  );
+}
+```
+
+Los cambios de selección conservan el feedback de color y la transición de iconos. Las transiciones respetan la preferencia de movimiento reducido. Consulta [Motion](?path=/docs/foundations-motion--docs).
+
+</DocPanel>
+<DocPanel id="resources" label="Resources">
+
+## Relacionados
+
+- [Button](?path=/docs/components-actions-button--docs): para una acción puntual.
+- [IconToggleButton](?path=/docs/components-actions-icontogglebutton--docs): para una opción representada por un icono.
+- [Switch](?path=/docs/components-forms-switch--docs): para configuraciones de encendido o apagado.
+
+## Referencia
+
+[Ver ToggleButton en Figma](https://www.figma.com/design/RVWrmLTShZ3UuEg2nzmqrg/?node-id=19989-415).
+
+</DocPanel>
+</DocTabs>

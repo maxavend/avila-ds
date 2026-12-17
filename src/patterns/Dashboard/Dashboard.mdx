@@ -1,0 +1,144 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Controls } from '../../docs/NativeControls';
+import { DocHeader } from '../../docs/DocHeader';
+import { DocTabs, DocPanel } from '../../docs/DocTabs';
+import { DocTable } from '../../docs/DocTable';
+import * as Stories from './Dashboard.stories';
+
+<Meta of={Stories} />
+
+<DocHeader category="Patrones" kind="Patrón" title="Dashboard" description="Un resumen de proyectos con filtros, indicadores, responsables y fechas de entrega." />
+
+<DocTabs>
+<DocPanel id="overview" label="Overview">
+
+## Uso
+
+Usa Dashboard para revisar proyectos y decidir cuáles necesitan atención. Al buscar o filtrar por estado, se actualizan los indicadores, la tabla y las personas a cargo con los proyectos que coinciden.
+
+Cada indicador debe servir para decidir algo. «En revisión» cuenta los proyectos pendientes de aprobación. «Progreso promedio» calcula el promedio de los proyectos visibles; no mide una tendencia ni pondera su esfuerzo.
+
+Los datos son ficticios y quedan en memoria. Tu aplicación debe conectar la fuente de datos, definir los estados y agregar permisos, consultas, exportación o guardado según lo que necesite.
+
+## Ejemplos
+
+### Playground
+
+Busca por nombre, código o responsable. Selecciona un estado para combinar filtros; elimina un Chip o usa «Limpiar filtros» para recuperar el conjunto completo. «Ver proyecto» abre un diálogo con su contexto, responsable, estado, avance y fecha. «Marcar como revisado» añade una marca de sesión y un mensaje de confirmación. La tarjeta de prioridades resume los proyectos visibles y permite consultar los que están en revisión.
+
+<Canvas of={Stories.Playground} />
+
+### Empty
+
+Un conjunto vacío conserva el marco y muestra indicadores en cero. La ausencia de coincidencias después de filtrar tiene un mensaje diferente y una acción para restablecer la selección.
+
+<Canvas of={Stories.Empty} />
+
+### Loading
+
+Durante la carga se muestra un mensaje y un Spinner, sin presentar ceros como si fueran resultados ya recibidos. Este estado permanece activo mientras `loading` sea `true`; no hay temporizadores ni solicitudes simuladas.
+
+<Canvas of={Stories.Loading} />
+
+## Anatomía
+
+- **Cabecera:** nombre de la vista, propósito y aviso de datos demostrativos.
+- **Filtros:** Search Input para nombre, código o responsable; Select Input para estado; Chips para retirar filtros activos.
+- **Indicadores:** proyectos visibles, proyectos en curso, proyectos en revisión y progreso promedio del conjunto filtrado.
+- **Tabla de proyectos:** nombre, responsable, estado, avance, fecha de entrega y acceso al detalle.
+- **Prioridades del equipo:** tarjeta de marca con textura estática, resumen de revisiones, próxima entrega pendiente y personas a cargo, derivados de los proyectos filtrados. «Ver en revisión» aplica el filtro sin borrar la búsqueda.
+- **Detalle del proyecto:** diálogo modal con descripción, estado, responsable, avance, fecha de entrega y una marca de revisión local.
+- **Personas a cargo:** Avatar e Item List agrupan responsables y cuentan sus proyectos visibles; Divider separa cada persona.
+- **Confirmación:** Toast informa el resultado de la interacción y puede retirarse con «Cerrar mensaje».
+
+</DocPanel>
+<DocPanel id="accessibility" label="Accessibility">
+
+Los indicadores usan Primary Default del tema. El encabezado de la tabla combina Neutral Background Soft y texto Headline para separarse del canvas mediante la superficie, sin añadir contornos al contenedor. El arte de la tarjeta de prioridades es decorativo; la información del equipo está en el texto superpuesto.
+
+## Accesibilidad
+
+El contenedor es una `section` con nombre derivado de su encabezado. En modo independiente usa `h1`; con `embedded` usa `h2`, para integrarse bajo el encabezado de una aplicación. Los identificadores se generan con `useId`, de modo que varias instancias pueden coexistir.
+
+La tabla usa `caption`, cabeceras de columna con `scope="col"` y nombres de proyecto con `scope="row"`. Su contenedor permite desplazamiento horizontal y recibe foco para consultar columnas en pantallas angostas. Los estados incluyen texto: no dependen solo del color del Badge.
+
+Search Input tiene una etiqueta nativa asociada por identificador. Select Input usa búsqueda y un nombre accesible específico; Flecha arriba y Flecha abajo cambian la opción activa, Enter selecciona y Escape solicita cerrar. Los Chips conservan el nombre de cierre que define el componente base, actualmente en inglés.
+
+El recuento filtrado se anuncia mediante una región viva y el Toast comunica las acciones locales. «Ver proyecto» abre un Dialog modal de Base UI, nombrado por el título y descrito por el contexto del proyecto. El foco entra en el título, permanece dentro del diálogo y regresa al botón que lo abrió al cerrar. Escape, un clic fuera o los controles «Cerrar» permiten salir.
+
+«Marcar como revisado» conserva el foco en el botón y anuncia el resultado dentro del diálogo. Después de registrar la revisión, el control usa `aria-disabled` y deja de ejecutar la acción; la marca no modifica el estado del proyecto ni representa una aprobación de negocio. Al retirar el Toast con «Cerrar mensaje», el foco vuelve al título del dashboard.
+
+Durante Loading, la sección establece `aria-busy` y el mensaje expone un estado de carga. Comprueba el contraste y el recorrido completo por teclado con el tema y los contenidos de la integración; esta composición no sustituye esa verificación.
+
+</DocPanel>
+<DocPanel id="implementation" label="Implementation">
+
+## Implementación
+
+`DashboardPattern` importa componentes desde la entrada pública del sistema y compone el layout con HTML y tokens. La tabla es HTML nativo; no se introduce un componente Table público ni una librería de gráficos. Los porcentajes se muestran como texto para facilitar la comparación sin inventar una visualización de datos.
+
+La distribución bento responde al ancho del contenedor mediante `dashboard.css`: los cuatro indicadores tienen igual ancho y pasan de una columna a dos y cuatro. En un contenedor amplio, la tabla ocupa ocho de doce columnas y dos filas; prioridades y responsables ocupan las cuatro columnas restantes. En un ancho intermedio, la tabla usa todo el ancho y las dos tarjetas comparten la fila siguiente. En móvil, las tarjetas se apilan. La tabla conserva un ancho mínimo legible y permite desplazamiento horizontal cuando lo necesita.
+
+El detalle utiliza `@base-ui/react/dialog`, ya instalado: Trigger, Portal, Backdrop, Viewport, Popup, Title, Description y Close aportan el comportamiento modal. La transición adapta la receta CSS del sistema a los estados de montaje y cierre de Base UI y respeta movimiento reducido. El cierre no necesita temporizadores propios.
+
+<DocTable codeColumns={[0]}
+  label="Dashboard Pattern — API"
+  columns={['Prop', 'Contrato']}
+  rows={[
+    [<code>projects</code>, 'Array opcional de DashboardProject. Por defecto se usa dashboardDemoProjects; un array vacío muestra Empty.'],
+    [<code>loading</code>, 'Booleano, false por defecto. Sustituye filtros y resultados por el estado de carga.'],
+    [<code>embedded</code>, 'Booleano, false por defecto. Usa h2 y omite el marco de página para incrustarse en un App Shell.'],
+  ]}
+/>
+
+Cada proyecto requiere `id` único, `name`, `description`, `owner` con nombre e iniciales, `status` (`active`, `review` o `done`), `progress` y `dueDate` en formato `YYYY-MM-DD`. Los avances se limitan al rango de 0 a 100 para presentar resultados; valida los datos de entrada antes de pasarlos al patrón. Las fechas de demostración son un conjunto fijo y se formatean en español de Chile.
+
+La tarjeta de prioridades calcula la próxima entrega entre los proyectos visibles sin completar. «Pendientes de consultar» descuenta únicamente las marcas locales; no altera el recuento de proyectos en revisión ni su estado de negocio.
+
+Los filtros, la apertura del selector y las marcas de revisión son estado local. Cada disparador controla su diálogo mediante Base UI. Al desmontar, se pierden. `onOptionSelect` actualiza la opción elegida y `onOpenChange` controla la apertura de Select Input; `onClear` vacía también el valor controlado de Search Input. No hay props para dirigir esos valores externamente: amplía el patrón si el producto necesita filtros en la URL o acciones persistentes.
+
+```tsx
+import { DashboardPattern } from './src/patterns/Dashboard/Dashboard';
+
+export function OperationsPage() {
+  return <DashboardPattern />;
+}
+```
+
+Para incrustarlo en un App Shell que ya agrega el área principal y un título de página:
+
+```tsx
+import { DashboardPattern, dashboardDemoProjects } from './src/patterns/Dashboard/Dashboard';
+
+export function OperationsContent() {
+  return <DashboardPattern embedded projects={dashboardDemoProjects} loading={false} />;
+}
+```
+
+### API & Props
+
+Modifica la carga y el modo de integración desde los controles. Los filtros se prueban dentro de la propia vista.
+
+<Canvas of={Stories.Playground} story={{ __primary: true }} />
+
+<Controls of={Stories.Playground} />
+
+</DocPanel>
+<DocPanel id="resources" label="Resources">
+
+## Relacionados
+
+- [Search Input](?path=/docs/components-forms-searchinput--docs): consulta controlada y limpieza de búsqueda.
+- [Select Input](?path=/docs/components-forms-selectinput--docs): opciones filtrables y apertura controlada.
+- [Badge](?path=/docs/components-data-display-badge--docs): estado textual de cada proyecto.
+- [Chip](?path=/docs/components-data-display-chip--docs): filtros activos que pueden retirarse.
+- [Item List](?path=/docs/components-data-display-itemlist--docs): composición de responsable y recuento.
+- [Divider](?path=/docs/components-data-display-divider--docs): separación entre responsables.
+- [Toast](?path=/docs/components-feedback-toast--docs): resultado de las acciones locales.
+
+## Referencia
+
+La implementación se encuentra en `src/patterns/Dashboard/Dashboard.tsx`; las variantes se publican desde `Dashboard.stories.tsx`. Los datos son ficticios y no pertenecen a una cuenta conectada. Esta composición no tiene una pantalla de Figma específica: usa las referencias de los componentes relacionados para consultar su origen visual.
+
+</DocPanel>
+</DocTabs>

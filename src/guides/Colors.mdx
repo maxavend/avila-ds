@@ -1,0 +1,73 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { DocHeader } from '../docs/DocHeader';
+import { DocTable } from '../docs/DocTable';
+import { PrimitivePalettes, SemanticColorExplorer } from '../docs/foundations/ColorReference';
+import { FunctionalColors, NeutralColors } from '../docs/foundations/ColorUseCases';
+
+<Meta title="Foundations/Colors" />
+
+<DocHeader category="Foundations" kind="Guide" title="Colors" description="Paletas, roles de color y ejemplos para elegir texto, fondos, bordes y estados." />
+
+## Un sistema, dos niveles
+
+Las **paletas primitivas** guardan los colores. Los **roles semánticos** indican para qué usarlos: acción, texto, fondo, borde o estado. Usa estos roles en componentes y pantallas para que se adapten al cambiar de tema.
+
+Por ejemplo, `Color/Primary/Background/Default` apunta a Valle en Avila y a Blue en Base. Una acción principal sigue siendo Primary en ambos temas. Info conserva su significado informativo aunque también use Blue.
+
+## Brand colors
+
+**Valle** es la paleta de Avila; **Blue** es la de Base. El tono de una acción depende del rol y del modo: consulta la referencia semántica antes de elegir un valor de la escala por su posición. Valle 25 (`#f7fdf9`) amplía localmente la escala hacia un tono más claro, mezclando Valle 50 y White al 50 % en sRGB. Está separado del snapshot de Figma hasta su sincronización. Selecciona una muestra para copiar su HEX.
+
+<PrimitivePalettes families={['Valle', 'Blue']} />
+
+## Functional colors
+
+Elige un estado para ver su color, icono y mensaje en una interfaz.
+
+<FunctionalColors />
+
+## Neutral colors
+
+Los neutros se usan en fondos, texto y campos. **Avila usa Neutral; Base usa Slate**, una escala de grises fríos. Cambia el tema para comparar la misma interfaz con ambas paletas.
+
+<NeutralColors />
+
+## Primitive palettes
+
+Estas escalas muestran la materia prima del sistema. Los valores del snapshot y las extensiones locales Valle 25 y Slate no cambian con el tema; lo que cambia es la referencia de los tokens semánticos. Todas las paletas se muestran juntas para comparar sus escalas. El número identifica el tono dentro de su familia y no garantiza por sí solo un uso o un contraste.
+
+<PrimitivePalettes />
+
+Los valores transparentes incluyen el canal alfa en formato HEX de ocho dígitos. Su apariencia depende del fondo sobre el que se componen; aquí se presentan sobre blanco, separados en Transparent / White y Transparent / Black.
+
+## Semantic reference
+
+Las bandas agrupan los roles por familia y función, con la misma lectura de las paletas primitivas. Elige una familia y busca dentro de ella por nombre, variable, paleta de origen o HEX. Selecciona un modo para consultar su valor resuelto; pulsar una banda copia la variable CSS sin abrir un detalle adicional. El selector de esta referencia controla estas muestras; no altera el tema del resto de Storybook.
+
+`Primary/Text/Subtle` utiliza un tono más claro que Soft en todos los temas. En los modos claros, Text Subtle usa el tono 500 frente a Soft 700. Border Soft usa 400 y Border Subtle 200, por debajo del borde Default 600. Esta corrección global se aplica como una capa local de aliases sobre el snapshot. En dark se conserva la progresión existente de Soft 300 a Subtle 200. Text Subtle se reserva para texto grande o decorativo: para lectura y texto pequeño usa Default o Soft. Las muestras muestran los valores efectivos consumidos por los componentes.
+
+<SemanticColorExplorer />
+
+## Uso y contraste
+
+<DocTable label="Cómo elegir un rol de color" columns={['Necesidad', 'Punto de partida', 'Comprobar en la composición']} rows={[
+  ['Acción de marca', 'Primary / Background / Default', 'Nombre de la acción, contenido sobre el botón y estados Hover y Pressed.'],
+  ['Lectura', 'Neutral / Text / Default sobre Surface / Level 0', 'Texto largo, enlaces y contenido secundario en los temas admitidos.'],
+  ['Contexto fuerte', 'Primary / Background / Strong con Neutral / Text / Contrast', 'Texto, iconos y controles anidados que puedan sobrescribir la herencia.'],
+  ['Resultado', 'Info, Success, Warning, Caution o Danger', 'Mensaje e icono además del color; una forma de continuar cuando sea necesario.'],
+  ['Foco de teclado', 'Color / Effect / Focus', 'Visibilidad, separación y recorte del indicador. Consulta Elevation para el efecto completo.'],
+]} />
+
+Comprueba el contraste sobre la superficie final, también en hover, selección y modo oscuro. Las transparencias y los elementos anidados pueden cambiar el resultado. Sigue [Accessibility](?path=/docs/resources-accessibility--docs) para revisar la experiencia completa.
+
+## Implementación
+
+```css
+.panel {
+  background: var(--avila-semantic-color-neutral-background-surface-level-0);
+  color: var(--avila-semantic-color-neutral-text-default);
+  border: 1px solid var(--avila-semantic-color-neutral-border-subtle);
+}
+```
+
+Las utilidades equivalentes son `bg-neutral-background-surface-level-0`, `text-neutral-text-default` y `border-neutral-border-subtle`. Consulta [Design tokens](?path=/docs/foundations-design-tokens--docs) para cargar estilos, configurar temas y actualizar el snapshot.

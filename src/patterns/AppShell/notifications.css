@@ -1,0 +1,16 @@
+.pattern-notifications-positioner { z-index: 50; width: min(400px, calc(100vw - 32px)); max-width: var(--available-width, calc(100vw - 32px)); }
+.pattern-notifications-popup { outline: none; transform-origin: var(--transform-origin, top right); }
+.pattern-notifications-popup[data-closed] { pointer-events: none; }
+.pattern-notifications { box-sizing: border-box; width: 100%; max-height: var(--available-height, calc(100dvh - 32px)); color: var(--avila-semantic-color-neutral-text-default); font-family: var(--avila-semantic-typography-family-default); }
+.pattern-notifications-heading { display: flex; align-items: center; gap: var(--avila-semantic-spacing-small); padding: var(--avila-semantic-spacing-small) var(--avila-semantic-spacing-medium) 0; }
+.pattern-notifications-heading h2 { margin: 0; font-size: 1rem; line-height: 1.5; font-weight: 500; color: var(--avila-semantic-color-neutral-text-headline); }
+.pattern-notifications-heading button { margin-left: auto; }
+.pattern-notifications-description { margin: var(--avila-semantic-spacing-small) var(--avila-semantic-spacing-medium) var(--avila-semantic-spacing-base); color: var(--avila-semantic-color-neutral-text-soft); font-size: .8125rem; line-height: 1.6; }
+.pattern-notifications-list { margin: 0; padding: 0; list-style: none; }
+.pattern-notifications-list li { display: flex; align-items: start; gap: var(--avila-semantic-spacing-medium); padding: var(--avila-semantic-spacing-base) var(--avila-semantic-spacing-medium); border-top: 1px solid var(--avila-semantic-color-neutral-border-subtle); }
+.pattern-notifications-list li[data-unread] { background: var(--avila-semantic-color-primary-background-subtle); }
+.pattern-notifications-list li > :first-child { flex-shrink: 0; }
+.pattern-notifications-list h3 { margin: 0; font-size: .875rem; line-height: 1.6; font-weight: 500; color: var(--avila-semantic-color-neutral-text-headline); }
+.pattern-notifications-list p { margin: var(--avila-semantic-spacing-extra-small) 0 0; font-size: .8125rem; line-height: 1.6; color: var(--avila-semantic-color-neutral-text-soft); }
+.pattern-notifications-list .pattern-notifications-time { font-size: .75rem; }
+.pattern-notifications-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--avila-semantic-spacing-small); padding: var(--avila-semantic-spacing-medium); border-top: 1px solid var(--avila-semantic-color-neutral-border-subtle); }

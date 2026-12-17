@@ -68,7 +68,7 @@ export const Tooltip = React.memo(({
   ref,
   ...props
 }: TooltipProps & { ref?: React.Ref<HTMLDivElement> }) => {
-  const bgColor = 'var(--color-neutral-bg-opacity-thick, rgba(0, 0, 0, 0.6))';
+  const bgColor = 'var(--avila-semantic-color-neutral-background-opacity-strong, rgba(0, 0, 0, 0.6))';
   const isOpen = open ?? defaultOpen;
   const lockedByScroll = React.useSyncExternalStore(subscribeScrollLock, getScrollLock, () => false);
   const [dismissedByScroll, setDismissedByScroll] = React.useState(false);
@@ -123,7 +123,7 @@ export const Tooltip = React.memo(({
     "t-tt absolute flex flex-col gap-2 p-3",
     "max-w-[324px] select-text z-50",
     bodyText ? "w-[294px]" : "w-max",
-    "text-neutral-text-contrast rounded-container-base shadow-card-overlay-m",
+    "text-neutral-text-contrast rounded-large shadow-elevation-down-m",
 
     position === 'Top' && "bottom-full",
     position === 'Top' && align === 'Start'  && "left-[-14px]",

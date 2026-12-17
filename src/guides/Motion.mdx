@@ -1,0 +1,160 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { DocHeader } from '../docs/DocHeader';
+import { DocTable } from '../docs/DocTable';
+import { MotionComparison } from '../docs/foundations/MotionComparison';
+import { MotionSample } from '../docs/foundations/FoundationSamples';
+import * as Stories from '../Motion.stories';
+
+<Meta of={Stories} />
+
+<DocHeader category="Foundations" kind="Guide" title="Motion" description="Cómo se mueven los componentes, qué puedes ajustar y cómo responden al movimiento reducido." />
+
+## Cuándo animar
+
+Anima lo que cambia: un panel que se abre, una opción que se selecciona o un mensaje que aparece. El movimiento debe ayudar a reconocer ese cambio.
+
+Usa desplazamientos cortos. Deja títulos, párrafos y separadores visibles desde el inicio. Actualiza el valor, la selección y el foco al ejecutar la acción, sin esperar a que termine la animación.
+
+## Elegir el comportamiento
+
+<DocTable label="Comportamientos de movimiento por intención" columns={['Intención', 'Comportamiento', 'Dónde se utiliza']} rows={[
+  ['Mostrar contenido relacionado', 'La superficie crece desde el disparador y gana opacidad. Al cerrar, reduce ligeramente su escala.', 'Dropdown, Select Input, Search Input, Phone Number Input y Date Picker.'],
+  ['Cambiar una selección', 'El indicador viaja o se dibuja hasta el nuevo estado, manteniendo estable el control.', 'Tabs, Bottom Navbar, Checkbox, Radiobutton y Switch.'],
+  ['Sustituir un elemento', 'El icono anterior sale mientras el nuevo aparece; las imágenes conservan el contenido cargado hasta revelar el reemplazo.', 'Icon Toggle Button, Password Input, Avatar e Image.'],
+  ['Dar contexto o confirmar', 'Una entrada breve diferencia la información nueva. La ayuda junto a un campo despliega el espacio que necesita.', 'Tooltip, Toast y Help Text.'],
+  ['Actualizar un dato', 'Solo los dígitos que cambian vuelven a entrar. La etiqueta accesible comunica el valor completo.', 'Badge numérico.'],
+  ['Comunicar una espera', 'El indicador mantiene actividad mientras la operación está pendiente, con un texto que explica el proceso.', 'Spinner y estados de carga de Button.'],
+]} />
+
+Evita añadir rebotes, desenfoques o entradas a toda una pantalla para señalar un cambio pequeño. Una variación de color suele ser suficiente para hover; una superficie flotante necesita además una relación espacial con su control.
+
+## Entrada, cambio y salida
+
+- **Entrada:** muestra el origen del elemento y termina en una posición estable. Un dropdown abre en 250 ms; un tooltip añade un retardo breve antes de aparecer.
+- **Cambio:** conserva la continuidad de la pieza que ya está en pantalla. El indicador de pestaña se desplaza entre las posiciones medidas y el switch mueve su thumb.
+- **Salida:** comienza en cuanto se cierra el elemento. El dropdown usa 150 ms para retirarse y el tooltip comienza a ocultarse sin retardo de espera.
+
+Cerrar y volver a abrir durante una transición debe mantener el último estado solicitado. El contenido en salida deja de aceptar interacción y los componentes con presencia lo retiran al terminar su transición CSS.
+
+## Duración
+
+Usa tiempos cortos para cambios pequeños, como hover. La apertura de un panel puede durar algo más para que se reconozca de dónde viene. Esta escala sirve de referencia; cada componente tiene sus propios ajustes.
+
+<MotionComparison kind="duration" />
+
+<DocTable label="Escala compartida de duraciones" columns={['Token', 'Valor', 'Uso']} codeColumns={[0]} rows={[
+  ['--duration-stagger', '40 ms', 'Separación entre partes de un mensaje o dígitos.'],
+  ['--duration-micro', '80 ms', 'Retardo breve de aparición, como en Tooltip.'],
+  ['--duration-quick', '150 ms', 'Feedback de color y cierre de dropdown.'],
+  ['--duration-fast', '250 ms', 'Apertura de dropdown, iconos, pestañas y navegación de calendario.'],
+  ['--duration-medium', '350 ms', 'Referencia intermedia para superficies y énfasis.'],
+  ['--duration-slow', '400 ms', 'Revelado del contenido de una imagen.'],
+  ['--duration-very-slow', '500 ms', 'Referencia para contadores y aparición de notificaciones.'],
+]} />
+
+Un retardo indica cuándo empieza una transición; una duración indica cuánto tarda en completarse. No añadas un retardo a una acción para hacer que la interfaz parezca más pausada.
+
+## Curvas de movimiento
+
+La curva define cómo cambia la velocidad durante una transición. Compara las cuatro curvas con la misma duración y distancia antes de elegir una.
+
+<MotionComparison kind="easing" />
+
+<DocTable label="Curvas compartidas de movimiento" columns={['Token', 'Sensación', 'Uso']} codeColumns={[0]} rows={[
+  ['--ease-smooth-out', 'Avanza rápido al principio y se asienta suavemente.', 'Aperturas, cierres, cambios de posición y desplazamiento de indicadores.'],
+  ['--ease-in-out', 'Suaviza tanto el inicio como el final.', 'Intercambio de iconos y revelado de imágenes.'],
+  ['--ease-out', 'Desacelera al llegar al estado final.', 'Aparición y cierre de Tooltip.'],
+  ['--ease-linear', 'Conserva una velocidad constante.', 'Rotación continua de Spinner.'],
+]} />
+
+Switch y los badges superpuestos tienen curvas de rebote propias. Úsalas en esos cambios de estado; evita extender el rebote a campos de texto, lectura o superficies de navegación.
+
+## Ajustes por componente
+
+Estos son los tiempos que usa cada componente. Algunos toman un valor de la escala y otros tienen un ajuste propio.
+
+<DocTable label="Duraciones implementadas por componente" columns={['Componente', 'Duración', 'Variables de ajuste']} rows={[
+  ['Dropdown y selectores', '250 ms al abrir; 150 ms al cerrar.', '--dropdown-open-dur / --dropdown-close-dur'],
+  ['Tooltip', '150 ms de entrada con 80 ms de retardo; 50 ms de salida.', '--tt-in-dur / --tt-delay / --tt-out-dur'],
+  ['Toast', '350 ms al entrar; 250 ms al salir.', '--toast-open / --toast-close'],
+  ['Checkbox', '150 ms para el relleno; 350 ms para dibujar la marca.', '--check-box / --check-draw'],
+  ['Switch', '350 ms para el recorrido con rebote.', '--toggle-dur'],
+  ['Tabs', '250 ms para desplazar el indicador.', '--tabs-dur'],
+  ['Imagen', '400 ms al revelar el contenido cargado.', '--reveal-dur'],
+  ['Badge numérico', '500 ms por dígito que cambia, con un escalonamiento breve.', '--digit-dur'],
+  ['Spinner', '800 ms por vuelta, mientras continúe la operación.', '--motion-duration-spin'],
+]} />
+
+Las variables de tiempo no definen cuánto permanece un aviso en pantalla ni cuánto tarda una petición. La aplicación decide cuándo mostrar y cerrar un Toast y cuándo terminar un estado de carga.
+
+## Prueba los componentes
+
+El laboratorio presenta una interacción a la vez. Elige un caso en el menú y sigue «Cómo probar». «Qué observar» explica la parte que se anima y la información que debe permanecer estable. Todos los ejemplos usan los componentes reales con estado local.
+
+<Canvas of={Stories.Playground} />
+
+Repite las acciones antes de que termine la animación. El resultado debe coincidir con la última elección, sin paneles antiguos, espacios vacíos ni controles invisibles que sigan activos.
+
+## Actividad y resultado
+
+<MotionSample />
+
+Acompaña la carga con un texto que explique qué se está procesando. En una acción de envío, Button conserva su ancho y bloquea los envíos repetidos mientras `loading` está activo. Al terminar, comunica el resultado real y permite continuar o reintentar según corresponda.
+
+## Movimiento reducido
+
+Los componentes responden a `prefers-reduced-motion: reduce`. Se retiran las transiciones, los rebotes y las rotaciones; los valores, la selección y el contenido siguen actualizándose. Spinner conserva su gráfico estático y su contexto textual. Los comparadores de esta página también cambian de estado inmediatamente.
+
+Activa la preferencia de movimiento reducido del sistema y repite el ejemplo. Comprueba que cada acción se entiende por su etiqueta, estado y mensaje, incluso sin animación. El foco visible debe aparecer inmediatamente; una superficie que se cierra debe dejar de aceptar interacción.
+
+## Implementación
+
+Importa `src/index.css` una vez para cargar los estilos y la escala de movimiento. Los componentes ya incorporan sus transiciones. Ajusta una variable en el contenedor más cercano cuando necesites una variación concreta:
+
+```css
+.selector-compacto {
+  --dropdown-open-dur: var(--duration-fast);
+  --dropdown-close-dur: var(--duration-quick);
+}
+```
+
+Para animar la salida de Toast, conserva el componente en el árbol y controla `open`. El componente gestiona su retirada al terminar:
+
+```tsx
+import { useState } from 'react';
+import { Button, Toast } from './src/components';
+
+export function AvisoGuardado() {
+  const [visible, setVisible] = useState(false);
+
+  return (
+    <div>
+      <Button label="Mostrar confirmación" onClick={() => setVisible(true)} />
+      <Toast
+        open={visible}
+        onClose={() => setVisible(false)}
+        color="Success"
+        mainText="Cambios guardados"
+        primaryAction=""
+        secondaryAction=""
+      />
+    </div>
+  );
+}
+```
+
+Si el componente desaparece mediante una condición externa, como `{visible && <Toast />}`, React lo retira antes de que pueda dibujar su salida. Deja que `open` controle ese ciclo y conserva el comportamiento de foco que necesite tu aplicación.
+
+## Criterios de revisión
+
+1. La respuesta visual comienza al ejecutar la acción y termina en el estado elegido.
+2. Repetir, cancelar o invertir la acción durante la transición no deja capas antiguas ni cambia el valor final.
+3. El teclado conserva el foco visible y puede operar los controles durante el flujo.
+4. El movimiento reducido conserva la misma información y permite completar la tarea.
+5. Los cuatro temas, los textos largos y los anchos estrechos mantienen el contenido legible.
+
+## Relacionados
+
+- [Design tokens](?path=/docs/foundations-design-tokens--docs): variables, temas y opciones de implementación. La escala de movimiento se mantiene en código y es independiente del snapshot de Figma.
+- [Accessibility](?path=/docs/resources-accessibility--docs): revisión del flujo, teclado y continuidad del foco.
+- [Select Input](?path=/docs/components-forms-selectinput--docs), [Tooltip](?path=/docs/components-data-display-tooltip--docs) y [Toast](?path=/docs/components-feedback-toast--docs): estados y responsabilidades de cada superficie.

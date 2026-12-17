@@ -5,6 +5,7 @@
 import * as React from 'react';
 import { User } from 'lucide-react';
 import { cn } from '../../../lib/utils';
+import { LoadedMedia } from '../Media/LoadedMedia';
 
 // ============================================================================
 // TYPES
@@ -42,10 +43,11 @@ const SIZE_STYLES: Record<AvatarSize, string> = {
   S: 'size-[32px]',
 };
 
+// Figma: las iniciales usan Nunito Bold (UI/24-20, UI/20-20, UI/16-20).
 const TEXT_SIZE_STYLES: Record<AvatarSize, string> = {
-  L: 'text-2xl',
-  M: 'text-xl',
-  S: 'text-base',
+  L: 'text-ui-avatar-l',
+  M: 'text-ui-avatar-m',
+  S: 'text-ui-avatar-s',
 };
 
 const ICON_SIZE_STYLES: Record<AvatarSize, number> = {
@@ -75,23 +77,25 @@ export const Avatar = ({
     <div
       ref={ref}
       className={cn(
-        'relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full',
+        't-avatar t-data-colors relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full',
         isImage
           ? 'border-1 border-neutral-border-subtle'
-          : 'border-2 border-neutral-border-contrast bg-secondary-bg-soft text-secondary-text-default',
+          : 'bg-info-background-soft text-info-text-default',
         SIZE_STYLES[size],
         className,
       )}
       {...props}
     >
       {isImage ? (
-        <img
+        <LoadedMedia
           src={src}
           alt={alt}
           className="absolute inset-0 size-full object-cover"
+          imageClassName="size-full object-cover"
+          placeholder={<span className="flex size-full items-center justify-center bg-info-background-soft text-info-text-default"><User size={ICON_SIZE_STYLES[size]} aria-hidden="true" /></span>}
         />
       ) : isName ? (
-        <span className={cn('select-none font-bold leading-none', TEXT_SIZE_STYLES[size])}>
+        <span className={cn('select-none font-avatar font-bold', TEXT_SIZE_STYLES[size])}>
           {initials}
         </span>
       ) : (

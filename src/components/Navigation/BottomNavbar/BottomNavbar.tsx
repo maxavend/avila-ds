@@ -92,13 +92,13 @@ export const BottomNavbar = ({
     >
       <nav
         ref={navRef}
-        className="backdrop-blur-dense bg-neutral-bg-transparency-dense shadow-navbar flex items-center justify-center gap-0 px-3 rounded-container-full shrink-0 w-full h-[74px] relative z-[2] overflow-visible"
+        className="backdrop-blur-strong bg-neutral-background-transparency-strong shadow-elevation-up-m flex items-center justify-center gap-0 px-3 rounded-full shrink-0 w-full h-[74px] relative z-[2] overflow-visible"
         role="tablist"
         aria-label="Navegación principal"
       >
         <div
           aria-hidden="true"
-          className="t-bottom-navbar-indicator absolute top-[11px] left-0 size-[52px] bg-primary-bg-default rounded-full z-0 pointer-events-none"
+          className="t-bottom-navbar-indicator absolute top-[11px] left-0 size-[52px] bg-primary-background-default rounded-full z-0 pointer-events-none"
           style={{
             opacity: indicatorX === null ? 0 : 1,
             transform: `translate3d(${indicatorX ?? 0}px, -50%, 0)`,

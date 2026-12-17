@@ -1,0 +1,119 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Controls } from '../../../docs/NativeControls';
+import { DocTable } from '../../../docs/DocTable';
+import { DocHeader } from '../../../docs/DocHeader';
+import { DocTabs, DocPanel } from '../../../docs/DocTabs';
+import * as Stories from './Checkbox.stories';
+
+<Meta of={Stories} />
+
+<DocHeader category="Formularios" title="Checkbox" description="Una casilla para elegir opciones independientes o aceptar una condición." figmaUrl="https://www.figma.com/design/RVWrmLTShZ3UuEg2nzmqrg/?node-id=19989-1789" />
+
+<DocTabs>
+<DocPanel id="overview" label="Overview">
+
+## Uso
+
+Usa Checkbox cuando se puedan elegir varias opciones, una sola o ninguna. Para elegir solo una entre opciones visibles, usa Radiobutton. Para activar una preferencia, considera Switch.
+
+Escribe cada opción en positivo y de forma que se entienda sola. Usa el estado indeterminado cuando una casilla agrupe opciones y solo algunas estén seleccionadas.
+
+## Ejemplos
+
+### Playground
+
+La aplicación conserva el valor seleccionado.
+
+<Canvas of={Stories.Playground} />
+
+#### API & Props
+
+Ajusta las props y prueba el resultado.
+
+<Controls of={Stories.Playground} />
+
+### Indeterminate
+
+Representa una selección parcial del grupo; la aplicación calcula ese estado.
+
+<Canvas of={Stories.Indeterminate} />
+
+### Disabled
+
+La casilla no puede cambiar ni recibir foco.
+
+<Canvas of={Stories.Disabled} />
+
+### Checked
+
+Una selección inicial activa que sigue siendo editable.
+
+<Canvas of={Stories.Checked} />
+
+## Anatomía
+
+- **Casilla:** muestra selección, ausencia de selección o estado parcial.
+- **Etiqueta:** describe la opción y amplía el área de activación.
+
+</DocPanel>
+<DocPanel id="accessibility" label="Accessibility">
+
+## Accesibilidad
+
+El control usa un input checkbox nativo dentro de una etiqueta. Si omites `label`, agrega un nombre accesible con `aria-label` o `aria-labelledby`.
+
+`isIndeterminate` establece la propiedad nativa `indeterminate`. Para un grupo, usa `fieldset` y `legend`. No dependas del color para explicar una selección parcial.
+
+### Keyboard
+
+Tab lleva el foco a cada casilla y Espacio cambia su selección. La etiqueta también activa la casilla. Si incluyes un enlace en la etiqueta, mantén un texto de enlace explícito: el clic en ese enlace conserva su propia navegación.
+
+</DocPanel>
+<DocPanel id="implementation" label="Implementation">
+
+## Implementación
+
+El componente es controlado: agrega `checked` y actualízalo mediante `onChange`. `checked` tiene prioridad sobre `isActive`. La prop `isIndeterminate` no calcula ni modifica las selecciones del grupo.
+
+### Selection & State
+
+<DocTable codeColumns={[0]}
+  label="Checkbox — opciones de implementación"
+  columns={["Prop", "Comportamiento"]}
+  rows={[
+    [<><code>checked</code></>, <>Valor booleano controlado; tiene prioridad sobre <code>isActive</code>.</>],
+    [<><code>isActive</code></>, <>Valor de selección cuando no se agrega <code>checked</code>.</>],
+    [<><code>isIndeterminate</code></>, <>Presentación parcial y propiedad nativa <code>indeterminate</code>; la aplicación calcula el grupo.</>],
+    [<><code>disabled</code></>, "Impide cambios y retira el input del recorrido de foco."],
+  ]}
+/>
+
+La casilla siempre recibe un valor de selección. No uses `defaultChecked` para intentar convertirla en no controlada: agrega el valor y `onChange`. Si se omite el callback, se marca el input como solo lectura. No hay prop de tamaño ni estados propios de error: comunica una validación de grupo con texto asociado al grupo.
+
+```tsx
+import { useState } from 'react';
+import { Checkbox } from './src/components';
+
+export function Consent() {
+  const [accepted, setAccepted] = useState(false);
+  return <Checkbox label="Acepto las condiciones" name="terms" required
+    checked={accepted} onChange={(event) => setAccepted(event.target.checked)} />;
+}
+```
+
+La selección rellena la caja y dibuja el check. El estado indeterminado mantiene su marca independiente. Las transiciones respetan la preferencia de movimiento reducido. Consulta [Motion](?path=/docs/foundations-motion--docs).
+
+</DocPanel>
+<DocPanel id="resources" label="Resources">
+
+## Relacionados
+
+- [Radiobutton](?path=/docs/components-forms-radiobutton--docs): para elegir una opción entre alternativas visibles y excluyentes.
+- [Switch](?path=/docs/components-forms-switch--docs): para activar o desactivar una preferencia.
+
+## Referencia
+
+[Ver Checkbox en Figma](https://www.figma.com/design/RVWrmLTShZ3UuEg2nzmqrg/?node-id=19989-1789).
+
+</DocPanel>
+</DocTabs>

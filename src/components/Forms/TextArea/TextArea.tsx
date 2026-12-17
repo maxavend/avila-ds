@@ -31,11 +31,11 @@ export interface TextAreaProps extends Omit<React.TextareaHTMLAttributes<HTMLTex
 // ============================================================================
 
 const CONTAINER_STATE_STYLES: Record<TextAreaState, string> = {
-  Default: 'bg-neutral-bg-surface-level-2 border-neutral-border-soft shadow-none',
-  Hover: 'bg-neutral-bg-surface-level-2 border-neutral-border-soft shadow-card-overlay-s',
-  Pressed: 'bg-neutral-bg-surface-level-2 border-secondary-border-default shadow-card-active-ring',
-  Error: 'bg-neutral-bg-surface-level-2 border-danger-border-default shadow-none text-danger-text-default',
-  Disabled: 'bg-neutral-bg-action-disabled border-neutral-border-action-disabled shadow-none cursor-not-allowed',
+  Default: 'bg-neutral-background-surface-level-0 border-neutral-border-soft shadow-none',
+  Hover: 'bg-neutral-background-surface-level-0 border-neutral-border-soft shadow-elevation-down-s',
+  Pressed: 'bg-neutral-background-surface-level-0 border-primary-border-default',
+  Error: 'bg-neutral-background-surface-level-0 border-danger-border-default shadow-none text-danger-text-default',
+  Disabled: 'bg-neutral-background-surface-level-0 border-neutral-border-state-disabled shadow-none cursor-not-allowed',
 };
 
 const TEXT_STATE_STYLES: Record<TextAreaState, string> = {
@@ -43,7 +43,7 @@ const TEXT_STATE_STYLES: Record<TextAreaState, string> = {
   Hover: 'text-neutral-text-default',
   Pressed: 'text-neutral-text-default',
   Error: 'text-neutral-text-default',
-  Disabled: 'text-neutral-text-action-disabled',
+  Disabled: 'text-neutral-text-state-disabled',
 };
 
 // ============================================================================
@@ -204,7 +204,7 @@ export const TextArea = React.memo(({
       <>
         {normalText}
         {overflowText && (
-          <span className="text-danger-text-default bg-danger-bg-subtle/20">
+          <span className="text-danger-text-default bg-danger-background-subtle/20">
             {overflowText}
           </span>
         )}
@@ -220,8 +220,8 @@ export const TextArea = React.memo(({
         <label
           htmlFor={inputId}
           className={cn(
-            'flex items-center w-full font-sans font-medium text-base/[20px] mb-1 px-0.5 overflow-hidden',
-            isDisabled ? 'text-neutral-text-action-disabled' : 'text-neutral-text-headline'
+            'flex items-center w-full font-sans font-medium text-body-base/[20px] mb-1 px-0.5 overflow-hidden',
+            isDisabled ? 'text-neutral-text-state-disabled' : 'text-neutral-text-headline'
           )}
         >
           <span className="truncate">{label}</span>
@@ -234,9 +234,9 @@ export const TextArea = React.memo(({
       {/* INPUT CONTAINER */}
       <div
         className={cn(
-          't-input flex items-start w-full relative overflow-clip border border-solid rounded-container-md   group px-3 py-2 min-h-[92px] self-stretch',
+          't-input flex items-start w-full relative overflow-clip border border-solid rounded-base   group px-3 py-2 min-h-[92px] self-stretch',
           CONTAINER_STATE_STYLES[finalState],
-          !isDisabled && finalState === 'Default' && '[&:hover:not(:focus-within)]:border-neutral-border-soft [&:hover:not(:focus-within)]:shadow-card-overlay-s focus-within:border-secondary-border-default focus-within:shadow-card-active-ring',
+          !isDisabled && finalState === 'Default' && '[&:hover:not(:focus-within)]:border-neutral-border-soft [&:hover:not(:focus-within)]:shadow-elevation-down-s focus-within:border-primary-border-default',
           (finalState === 'Pressed' || finalState === 'Hover') && 'z-20'
         )}
         data-filled={isFilled ? 'true' : undefined}
@@ -250,7 +250,7 @@ export const TextArea = React.memo(({
               ref={backdropRef}
               aria-hidden="true"
               className={cn(
-                'absolute inset-0 size-full pointer-events-none select-none overflow-hidden break-words whitespace-pre-wrap font-sans font-normal text-base/[20px] py-0 border-none outline-none text-neutral-text-default box-border',
+                'absolute inset-0 size-full pointer-events-none select-none overflow-hidden break-words whitespace-pre-wrap font-sans font-regular text-body-base/[20px] py-0 border-none outline-none text-neutral-text-default box-border',
                 hasActiveScroll ? 'pr-1' : 'pr-0'
               )}
             >
@@ -271,10 +271,10 @@ export const TextArea = React.memo(({
             aria-describedby={helpText ? helpTextId : undefined}
             rows={rows}
             className={cn(
-              'absolute inset-0 size-full bg-transparent outline-none border-none resize-none font-sans font-normal text-base/[20px] scrollbar-none overflow-y-auto py-0 box-border',
+              'absolute inset-0 size-full bg-transparent outline-none border-none resize-none font-sans font-regular text-body-base/[20px] scrollbar-none overflow-y-auto py-0 box-border',
               showBackdrop ? 'text-transparent caret-neutral-text-headline' : TEXT_STATE_STYLES[finalState],
               'placeholder:text-neutral-text-soft',
-              isDisabled && 'placeholder:text-neutral-text-action-disabled',
+              isDisabled && 'placeholder:text-neutral-text-state-disabled',
               hasActiveScroll ? 'pr-1' : 'pr-0'
             )}
             {...props}
@@ -302,12 +302,12 @@ export const TextArea = React.memo(({
           {/* Helper Text */}
           <div className="flex-1 min-w-0">
             <div
-              className="ds-disclosure-text t-stagger"
+              className="ds-disclosure-text t-acc-panel t-stagger"
               data-state={helpText ? 'open' : 'closed'}
               aria-hidden={!helpText}
               ref={helpTextPresence.disclosureRef}
             >
-              <div className="ds-disclosure-text__content">
+              <div className="ds-disclosure-text__content t-acc-panel-inner">
                 {helpTextPresence.isMounted && (
                   <HelpText id={helpTextId} state={helpTextPresence.state}>
                     {helpTextPresence.children}
@@ -321,9 +321,9 @@ export const TextArea = React.memo(({
           {showCounter && maxLength !== undefined && (
             <span
               className={cn(
-                'shrink-0 font-sans font-normal text-base/[20px] ml-4 min-w-[76px] text-right',
+                'shrink-0 font-sans font-regular text-body-base/[20px] ml-4 min-w-[76px] text-right',
                 isDisabled 
-                  ? 'text-neutral-text-action-disabled' 
+                  ? 'text-neutral-text-state-disabled'
                   : isOverLimit 
                     ? 'text-danger-text-default' 
                     : 'text-neutral-text-default'

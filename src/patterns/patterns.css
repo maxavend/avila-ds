@@ -1,0 +1,131 @@
+/* Login keeps a deep reading surface independently of pastel solid controls. */
+:root, [data-brand][data-appearance] { --pattern-brand-foreground: var(--avila-semantic-color-neutral-text-contrast); --pattern-login-background: var(--avila-semantic-color-primary-background-strong); }
+[data-brand][data-appearance="dark"] { --pattern-brand-foreground: var(--avila-semantic-color-neutral-text-headline); --pattern-login-background: var(--avila-semantic-color-primary-background-subtle); }
+/* Composición de Patterns. Los componentes mantienen sus estilos y tokens propios. */
+.pattern-page { box-sizing: border-box; width: 100%; min-height: 100%; padding: var(--avila-semantic-spacing-extra-large); background: var(--avila-semantic-color-neutral-background-canvas); color: var(--avila-semantic-color-neutral-text-default); font-family: var(--avila-semantic-typography-family-default); }
+.pattern-page *, .pattern-shell * { box-sizing: border-box; }
+.pattern-kicker { margin: 0 0 var(--avila-semantic-spacing-small); color: var(--avila-semantic-color-neutral-text-soft); font-size: 1rem; font-weight: 300; line-height: 1.5; }
+.pattern-title { margin: 0; color: var(--avila-semantic-color-neutral-text-headline); font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.2; font-weight: 500; letter-spacing: -.04em; }
+.pattern-lead { margin: .75rem 0 0; max-width: 65ch; color: var(--avila-semantic-color-neutral-text-soft); font-size: .9375rem; line-height: 1.75; }
+.pattern-surface { padding: clamp(1rem, 2vw, 1.5rem); border: 1px solid var(--avila-semantic-color-neutral-border-subtle); border-radius: var(--avila-semantic-radius-large); background: var(--avila-semantic-color-neutral-background-surface-level-0); color: var(--avila-semantic-color-neutral-text-default); }
+/* Recetas de contraste compartidas con Login: contexto de marca y lectura. */
+.pattern-feature { padding: clamp(1rem, 2vw, 1.5rem); border: 1px solid var(--avila-semantic-color-primary-background-strong); border-radius: var(--avila-semantic-radius-large); background: var(--avila-semantic-color-primary-background-strong); color: var(--avila-semantic-color-neutral-text-contrast); }
+.pattern-feature :is(.pattern-kicker, .pattern-title, .pattern-lead) { color: inherit; }
+.pattern-accent-icon { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; padding: .5rem; border-radius: var(--avila-semantic-radius-medium); background: var(--avila-semantic-color-primary-background-strong); color: var(--avila-semantic-color-neutral-text-contrast); }
+.pattern-panel-heading { margin: 0; color: var(--avila-semantic-color-neutral-text-headline); font-size: 1.125rem; line-height: 1.4; font-weight: 500; letter-spacing: -.02em; }
+.pattern-feature .pattern-panel-heading { color: inherit; }
+.pattern-stack { display: grid; gap: var(--avila-semantic-spacing-medium); }
+.pattern-inline { display: flex; align-items: center; flex-wrap: wrap; gap: var(--avila-semantic-spacing-medium); }
+/* Proximidad: 4–8 px dentro de controles, 12–16 px dentro de grupos,
+   24 px entre grupos y 32 px entre secciones de contenido. */
+.pattern-shell { position: relative; min-height: 100dvh; display: flex; color: var(--avila-semantic-color-neutral-text-default); background: var(--avila-semantic-color-neutral-background-canvas); font-family: var(--avila-semantic-typography-family-default); }
+/* The outer rail paints the complete shell; only its controls stay in view. */
+.pattern-shell-sidebar { position: relative; align-self: stretch; border-right: 1px solid var(--avila-semantic-color-neutral-border-subtle); background: var(--avila-semantic-color-neutral-background-surface-level-0); color: var(--avila-semantic-color-neutral-text-default); flex: 0 0 auto; }
+.pattern-shell-sidebar-frame { position: sticky; top: 0; display: flex; flex-direction: column; height: 100dvh; min-height: 0; }
+.pattern-shell-sidebar-header { flex-shrink: 0; display: grid; gap: var(--avila-semantic-spacing-small); padding: var(--avila-semantic-spacing-base); }
+.pattern-shell-sidebar-content { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 0 var(--avila-semantic-spacing-base) var(--avila-semantic-spacing-large); }
+.pattern-shell-brand-row { display: flex; align-items: center; justify-content: space-between; min-height: 40px; gap: var(--avila-semantic-spacing-small); }
+.pattern-shell :is(.pattern-shell-brand, .pattern-shell-account) { display: flex; align-items: center; width: 100%; min-width: 0; gap: var(--avila-semantic-spacing-medium); border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: var(--avila-semantic-radius-small); }
+.pattern-shell-brand { padding: var(--avila-semantic-spacing-extra-small) 0; }
+.pattern-shell-brand-icon { display: grid; place-items: center; flex: 0 0 48px; width: 48px; }
+.pattern-shell-brand img { width: 34px; height: auto; flex-shrink: 0; }
+.pattern-shell-label { min-width: 0; }
+.pattern-shell-label strong, .pattern-shell-label > span { display: block; }
+.pattern-shell-label strong { font-size: .8125rem; font-weight: 500; line-height: 1.6; }
+.pattern-shell-label > span { font-size: .75rem; line-height: 1.6; color: var(--avila-semantic-color-neutral-text-soft); }
+.pattern-shell-brand strong { font-size: 1rem; line-height: 1.2; }
+.pattern-shell-brand .pattern-shell-label > span { line-height: 1.25; }
+.pattern-shell-label-row > svg { margin-left: auto; flex-shrink: 0; color: var(--avila-semantic-color-neutral-text-soft); }
+.pattern-shell-navigation { margin-top: 0; display: grid; gap: var(--avila-semantic-spacing-large); }
+.pattern-shell-nav-group { display: grid; gap: var(--avila-semantic-spacing-small); }
+.pattern-shell-group-title { margin: 0; padding-inline: var(--avila-semantic-spacing-medium); color: var(--avila-semantic-color-neutral-text-soft); font-size: .75rem; font-weight: 400; line-height: 1.5; }
+.pattern-shell-nav { display: grid; gap: var(--avila-semantic-spacing-extra-small); }
+.pattern-shell-nav button { display: flex; align-items: center; gap: var(--avila-semantic-spacing-medium); width: 100%; min-height: 44px; padding: var(--avila-semantic-spacing-medium); text-align: left; border: 0; border-radius: var(--avila-semantic-radius-medium); background: transparent; color: inherit; font: inherit; font-size: .875rem; cursor: pointer; }
+.pattern-shell-nav button > svg { flex-shrink: 0; }
+.pattern-shell-nav button:hover, .pattern-shell-account:hover, .pattern-shell-brand:hover { background: var(--avila-semantic-color-neutral-background-subtle); }
+.pattern-shell-nav button[aria-current="page"] { background: var(--avila-semantic-color-primary-background-subtle); color: var(--avila-semantic-color-primary-text-default); font-weight: 500; }
+.pattern-shell-nav button[aria-current="page"] > svg { color: var(--avila-semantic-color-primary-text-default); }
+.pattern-shell :is(.pattern-shell-nav button, .pattern-shell-brand, .pattern-shell-account, .pattern-shell-search-results button):focus-visible { outline: 2px solid var(--avila-semantic-color-effect-focus); outline-offset: 2px; }
+.pattern-shell-footer { flex-shrink: 0; margin-top: auto; padding: var(--avila-semantic-spacing-base); border-top: 1px solid var(--avila-semantic-color-neutral-border-subtle); }
+.pattern-shell-account { min-height: 48px; padding: var(--avila-semantic-spacing-small); }
+.pattern-shell-body { flex: 1; min-width: 0; }
+.pattern-shell-toolbar { position: sticky; top: 0; z-index: 20; height: 64px; min-height: 64px; display: flex; align-items: center; gap: var(--avila-semantic-spacing-base); padding: 0 var(--avila-semantic-spacing-extra-large); border-bottom: 1px solid var(--avila-semantic-color-neutral-border-subtle); background: var(--avila-semantic-color-neutral-background-surface-level-0); }
+.pattern-shell-desktop-toggle, .pattern-shell-mobile-toggle { flex-shrink: 0; }
+.pattern-shell-desktop-toggle { width: 48px; display: flex; justify-content: center; }
+.pattern-shell-mobile-toggle { display: none; }
+.pattern-shell-breadcrumb { flex: 1; min-width: 0; width: auto; padding: 0; flex-wrap: nowrap; }
+.pattern-shell-tools { display: flex; align-items: center; gap: var(--avila-semantic-spacing-medium); min-width: 0; flex-shrink: 0; margin-left: auto; }
+.pattern-shell-tools form { position: relative; width: clamp(240px, 24vw, 360px); min-width: 0; }
+.pattern-shell-content { width: 100%; max-width: 1344px; margin-inline: auto; padding: var(--avila-semantic-spacing-extra-large); min-width: 0; }
+.pattern-shell-content:focus { outline: none; }
+.pattern-shell-content:focus-visible { outline: 2px solid var(--avila-semantic-color-effect-focus); outline-offset: -4px; }
+.pattern-shell-search-results { position: absolute; top: calc(100% + var(--avila-semantic-spacing-small)); left: 0; z-index: 30; width: 100%; padding: var(--avila-semantic-spacing-small); background: var(--avila-semantic-color-neutral-background-surface-level-1); border: 1px solid var(--avila-semantic-color-neutral-border-subtle); box-shadow: var(--avila-effect-elevation-down-m); border-radius: var(--avila-semantic-radius-medium); }
+.pattern-shell-search-results p { margin: var(--avila-semantic-spacing-extra-small) var(--avila-semantic-spacing-small) var(--avila-semantic-spacing-small); font-size: .75rem; color: var(--avila-semantic-color-neutral-text-soft); }
+.pattern-shell-search-results ul { list-style: none; padding: 0; margin: 0; }
+.pattern-shell-search-results button { display: flex; align-items: center; gap: var(--avila-semantic-spacing-medium); border: 0; min-height: 44px; padding: var(--avila-semantic-spacing-medium); width: 100%; text-align: left; background: transparent; color: var(--avila-semantic-color-neutral-text-default); border-radius: var(--avila-semantic-radius-small); font: inherit; font-size: .875rem; cursor: pointer; }
+.pattern-shell-search-results button:hover { background: var(--avila-semantic-color-neutral-background-subtle); }
+.pattern-shell-skip { position: absolute; left: var(--avila-semantic-spacing-base); top: var(--avila-semantic-spacing-small); z-index: 40; padding: var(--avila-semantic-spacing-medium); background: var(--avila-semantic-color-neutral-background-surface-level-0); color: var(--avila-semantic-color-primary-text-default); transform: translateY(-200%); }
+.pattern-shell-skip:focus { transform: none; }
+.pattern-shell-settings { width: 100%; max-width: 960px; margin-inline: auto; }
+.pattern-shell-settings h2 { font-size: 1.5rem; font-weight: 500; margin: 0; }
+.pattern-shell-form-actions { display: flex; justify-content: flex-end; margin-top: var(--avila-semantic-spacing-medium); }
+.pattern-shell-mobile-dialog { width: min(320px, calc(100vw - 32px)); height: 100dvh; max-width: none; max-height: 100dvh; margin: 0; padding: 0; border: 0; border-right: 1px solid var(--avila-semantic-color-neutral-border-subtle); background: var(--avila-semantic-color-neutral-background-surface-level-0); color: var(--avila-semantic-color-neutral-text-default); }
+.pattern-shell-mobile-dialog::backdrop { background: var(--avila-semantic-color-neutral-background-opacity-backdrop); }
+.pattern-shell-mobile-content { display: flex; flex-direction: column; height: 100%; }
+/* Las columnas responden al espacio de contenido, también dentro del shell. */
+.pattern-home, .pattern-dashboard { container-type: inline-size; }
+.pattern-home-activity { display: grid; gap: var(--avila-semantic-spacing-large); }
+.pattern-home-activity li { display: flex; align-items: start; gap: var(--avila-semantic-spacing-medium); }
+.pattern-home-activity p { margin: 0; overflow-wrap: anywhere; }
+.pattern-home-activity p + p { margin-top: var(--avila-semantic-spacing-extra-small); }
+.pattern-home-activity .pattern-activity-context { color: var(--avila-semantic-color-neutral-text-soft); font-size: .8125rem; line-height: 1.6; }
+.pattern-home-activity .pattern-activity-title { color: var(--avila-semantic-color-neutral-text-headline); font-size: .875rem; line-height: 1.6; font-weight: 500; }
+.pattern-dashboard { max-width: 1280px; margin-inline: auto; width: 100%; }
+.pattern-dashboard.pattern-stack { gap: var(--avila-semantic-spacing-extra-large); }
+@media (max-width: 1100px) and (min-width: 901px) {
+ .pattern-shell-toolbar { padding-inline: var(--avila-semantic-spacing-large); }
+ .pattern-shell-breadcrumb > div:first-child { display: none; }
+ .pattern-shell-content { padding: var(--avila-semantic-spacing-large); }
+}
+@media (max-width: 900px) {
+ .pattern-shell { display: block; }
+ .pattern-shell-sidebar, .pattern-shell-desktop-toggle { display: none; }
+ .pattern-shell-mobile-toggle { display: block; }
+ .pattern-shell-toolbar { padding: 0 var(--avila-semantic-spacing-base); }
+ .pattern-shell-content { padding: var(--avila-semantic-spacing-large); }
+}
+@media (max-width: 600px) {
+ .pattern-shell-toolbar { height: auto; padding-block: var(--avila-semantic-spacing-compact); flex-wrap: wrap; gap: var(--avila-semantic-spacing-medium); }
+ .pattern-shell-breadcrumb { flex: 1; }
+ .pattern-shell-tools { width: 100%; }
+ .pattern-shell-tools form { width: auto; flex: 1; }
+ .pattern-shell-content { padding: var(--avila-semantic-spacing-base); }
+}
+
+@media (max-width: 600px) { .pattern-page { padding: var(--avila-semantic-spacing-base); } }
+
+/* Full-bleed brand surfaces: artwork below a stable reading veil. */
+.pattern-dashboard-detail, .pattern-home-preview { position: relative; isolation: isolate; display: flex; align-items: flex-end; min-height: 300px; padding: 0; overflow: hidden; border: 0; border-radius: var(--avila-semantic-radius-large); background: var(--avila-semantic-color-primary-background-strong); color: var(--avila-semantic-color-neutral-text-contrast); }
+.pattern-home-preview > .pattern-brand-art, .pattern-dashboard-detail > .pattern-brand-art, .pattern-login-feature > .pattern-brand-art { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; border-radius: inherit; z-index: -2; }
+.pattern-home-preview::after, .pattern-dashboard-detail::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, color-mix(in srgb, var(--avila-semantic-color-primary-background-strong) 80%, transparent), color-mix(in srgb, var(--avila-semantic-color-primary-background-strong) 12%, transparent) 35%, color-mix(in srgb, var(--avila-semantic-color-primary-background-strong) 92%, transparent) 65%); }
+.pattern-login-feature::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, color-mix(in srgb, var(--pattern-login-background) 80%, transparent), color-mix(in srgb, var(--pattern-login-background) 12%, transparent) 35%, color-mix(in srgb, var(--pattern-login-background) 94%, transparent) 65%); }
+.pattern-dashboard-detail-copy { position: relative; width: 100%; padding: var(--avila-semantic-spacing-large); }
+.pattern-dashboard-detail-copy > p { line-height: 1.7; }
+.pattern-dashboard-detail-copy > .pattern-kicker { font-size: .875rem; color: inherit; }
+.pattern-dashboard-metric-icon { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; padding: var(--avila-semantic-spacing-small); border-radius: var(--avila-semantic-radius-medium); background: var(--avila-semantic-color-primary-background-default); color: var(--avila-semantic-color-neutral-text-contrast); }
+.pattern-dashboard-table-panel { border: 0; }
+.pattern-dashboard-table-head { background: var(--avila-semantic-color-neutral-background-soft); color: var(--avila-semantic-color-neutral-text-headline); border: 0; }
+.pattern-dashboard-table-head th { font-weight: 500; }
+.pattern-login-feature { position: relative; isolation: isolate; overflow: hidden; padding: var(--avila-semantic-spacing-large); border: 0; border-radius: var(--avila-semantic-radius-large); background: var(--pattern-login-background); color: var(--pattern-brand-foreground); }
+.pattern-login-feature > p:first-child { padding-right: var(--avila-semantic-spacing-extra-huge); margin-bottom: auto; }
+.pattern-login-feature-copy { margin-top: var(--avila-semantic-spacing-hero); }
+
+
+.pattern-home-preview { min-height: 240px; }
+.pattern-home-preview-copy { position: relative; width: 100%; padding: var(--avila-semantic-spacing-large); }
+.pattern-home-preview-copy p { line-height: 1.7; max-width: 60ch; }
+/* Search and Select share the exact same label rhythm and M control height. */
+.pattern-dashboard-filters { align-items: start; }
+.pattern-dashboard-search-field { display: flex; flex-direction: column; gap: var(--avila-semantic-spacing-extra-small); }
+.pattern-dashboard-filters label { margin: 0; min-height: 20px; line-height: 20px; font-size: 1rem; font-weight: 500; }
+.pattern-dashboard-filters .t-input { box-sizing: border-box; height: calc(var(--avila-semantic-spacing-extra-large) + var(--avila-semantic-spacing-medium) + var(--avila-semantic-spacing-tiny)); }

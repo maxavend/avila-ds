@@ -47,9 +47,9 @@ export const Radiobutton = React.memo(({
           isActive={isActive} 
           state={isInactive ? 'Disabled' : state}
           className={cn(
-            "peer-focus-visible:shadow-card-active-ring",
+            "peer-focus-visible:shadow-focus",
             !isActive && !isInactive && "peer-hover:border-neutral-border-strong",
-            isActive && !isInactive && "peer-hover:bg-secondary-bg-action-hover"
+            isActive && !isInactive && "peer-hover:bg-primary-background-state-hover"
           )} 
         />
       </div>
@@ -79,17 +79,17 @@ export const Radiobutton = React.memo(({
         isActive={isActive} 
         state={isInactive ? 'Disabled' : state}
         className={cn(
-          "peer-focus-visible:shadow-card-active-ring",
+          "peer-focus-visible:shadow-focus",
           !isActive && !isInactive && "peer-hover:border-neutral-border-strong",
-          isActive && !isInactive && "peer-hover:bg-secondary-bg-action-hover"
+          isActive && !isInactive && "peer-hover:bg-primary-background-state-hover"
         )} 
       />
       
       {label && (
         <span 
           className={cn(
-            "font-sans font-normal text-base leading-[20px] text-neutral-text-default",
-            isInactive && "text-neutral-text-action-disabled"
+            "font-sans font-regular text-body-base leading-[20px] text-neutral-text-default",
+            isInactive && "text-neutral-text-state-disabled"
           )}
         >
           {label}

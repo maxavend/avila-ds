@@ -1,0 +1,51 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { DocHeader } from '../docs/DocHeader';
+import { DocTable } from '../docs/DocTable';
+import { FigmaLibrary, figmaCommunityUrl } from '../docs/FigmaLibrary';
+
+<Meta title="Get started/For designers" />
+
+<DocHeader category="Get started" kind="Guide" title="For designers" description="Cómo elegir componentes, diseñar sus estados y preparar la entrega a desarrollo." figmaUrl={figmaCommunityUrl} />
+
+## Explora la librería de Figma
+
+Abre [Avila Design System en Figma Community](https://www.figma.com/community/file/1696942908191373710) para acceder a la librería publicada. En el visor puedes navegar la librería, cambiar de página, ampliar los componentes y consultar sus variantes sin salir de la guía.
+
+<FigmaLibrary />
+
+## Parte de una tarea
+
+Antes de elegir un componente, define qué necesita hacer la persona. Revisa [Principles](?path=/docs/get-started-principles--docs) para los criterios generales y [Components](?path=/docs/components-overview--docs) para comparar opciones.
+
+Por ejemplo, usa Button para guardar y Toggle Button para un filtro que queda activo. Elige los campos según el dato que piden y cómo se completa. En Overview encontrarás cuándo usar cada componente y sus alternativas.
+
+## Usa los componentes y tokens disponibles
+
+Consulta [Foundations](?path=/docs/foundations-overview--docs) para la base visual y [Design tokens](?path=/docs/foundations-design-tokens--docs) para sus nombres y usos. Elige roles semánticos que expresen intención: texto, superficie, acción, error o éxito. Conserva esos roles al cambiar de tema.
+
+La referencia Figma de cada componente está en su cabecera y en Resources. El catálogo mantiene los grupos Actions, Data Display, Feedback, Forms y Navigation. Usa los mismos nombres de variantes y tamaños para que una decisión de diseño pueda encontrarse en la API.
+
+### Diseña también los estados
+
+<DocTable label="Estados que conviene diseñar" columns={['Situación', 'Decisión que debes hacer visible']} rows={[
+  ['Inicio y contenido real', 'Etiqueta, jerarquía, contenido largo y una distribución que funcione en pantallas angostas.'],
+  ['Interacción', 'Foco, selección y resultado de activar el control.'],
+  ['Carga', 'Qué operación está en curso, qué acciones siguen disponibles y cómo aparece el resultado.'],
+  ['Error', 'Qué ocurrió, dónde se explica y cómo se conserva el trabajo para corregirlo.'],
+  ['Sin resultados', 'Qué puede hacer la persona para continuar o cambiar su búsqueda.'],
+  ['Temas', 'Cómo se leen texto, iconos, bordes y estados en las superficies de Avila, Base y sus modos oscuros.'],
+]} />
+
+## Combina los componentes
+
+Los cuatro [Patterns](?path=/docs/patterns-overview--docs) muestran acceso, inicio de trabajo, estructura de aplicación y seguimiento de proyectos. Explóralos para entender cómo se relacionan las piezas y dónde empieza la responsabilidad del producto.
+
+Las superficies de esos patrones combinan HTML y tokens. El catálogo no publica componentes Card, Table, Chart o Modal. Si tu diseño necesita una pieza nueva o un comportamiento que todavía no existe, registra el caso y la API necesaria antes de tratarla como parte disponible del sistema.
+
+## Qué incluir en la entrega
+
+En la entrega, incluye componente, variante, tamaño, tokens, textos y estados. Explica qué pasa después de cada acción: «Al guardar, mostrar carga; si falla, conservar los campos y permitir reintentar».
+
+Revisa [Accessibility](?path=/docs/resources-accessibility--docs) junto con la documentación del componente. Define nombres comprensibles, orden de foco, relaciones entre campos y mensajes, y una forma de reconocer la selección o el error además del color. Comprueba el contraste de las combinaciones que utiliza la composición, incluidos los estados y los temas.
+
+Acompaña la entrega con las referencias de Figma y Storybook de las piezas utilizadas. Para proponer cambios compartidos, sigue [Contributing](?path=/docs/resources-contributing--docs).

@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { IconSwap } from '../../Actions/IconSwap';
 import { Eye, EyeOff } from 'lucide-react';
 import { HelpText, type HelpTextState } from '../../Feedback/HelpText/HelpText';
 import { useHelpTextPresence } from '../../Feedback/HelpText/useHelpTextPresence';
@@ -42,13 +43,13 @@ const SIZE_STYLES: Record<PasswordInputSize, string> = {
 };
 
 const STATE_STYLES: Record<PasswordInputState, string> = {
-  Default: "bg-neutral-bg-surface-level-2 border-neutral-border-soft shadow-none",
-  Hover: "bg-neutral-bg-surface-level-2 border-neutral-border-soft shadow-card-overlay-s",
-  Pressed: "bg-neutral-bg-surface-level-2 border-secondary-border-default shadow-card-active-ring",
-  Error: "bg-neutral-bg-surface-level-2 border-danger-border-default shadow-none",
-  Success: "bg-neutral-bg-surface-level-2 border-success-border-default shadow-none",
-  ReadOnly: "bg-neutral-bg-subtle border-neutral-border-action-disabled shadow-none",
-  Disabled: "bg-neutral-bg-action-disabled border-neutral-border-action-disabled shadow-none cursor-not-allowed",
+  Default: "bg-neutral-background-surface-level-0 border-neutral-border-soft shadow-none",
+  Hover: "bg-neutral-background-surface-level-0 border-neutral-border-soft shadow-elevation-down-s",
+  Pressed: "bg-neutral-background-surface-level-0 border-primary-border-default",
+  Error: "bg-neutral-background-surface-level-0 border-danger-border-default shadow-none",
+  Success: "bg-neutral-background-surface-level-0 border-success-border-default shadow-none",
+  ReadOnly: "bg-neutral-background-surface-level-0 border-neutral-border-state-disabled shadow-none",
+  Disabled: "bg-neutral-background-surface-level-0 border-neutral-border-state-disabled shadow-none cursor-not-allowed",
 };
 
 const TEXT_STYLES: Record<PasswordInputState, string> = {
@@ -58,7 +59,7 @@ const TEXT_STYLES: Record<PasswordInputState, string> = {
   Error: "text-neutral-text-default",
   Success: "text-neutral-text-default",
   ReadOnly: "text-neutral-text-default",
-  Disabled: "text-neutral-text-action-disabled",
+  Disabled: "text-neutral-text-state-disabled",
 };
 
 // ============================================================================
@@ -120,8 +121,8 @@ export const PasswordInput = React.memo(({
         <label 
           htmlFor={inputId}
           className={cn(
-            "flex items-center w-full font-sans font-medium text-base leading-[20px] overflow-hidden",
-            (isDisabled || isReadOnly || finalState === 'ReadOnly') ? "text-neutral-text-action-disabled" : "text-neutral-text-headline"
+            "flex items-center w-full font-sans font-medium text-body-base leading-[20px] overflow-hidden",
+            (isDisabled || isReadOnly || finalState === 'ReadOnly') ? "text-neutral-text-state-disabled" : "text-neutral-text-headline"
           )}
         >
           <span className="truncate">{label}</span>
@@ -134,11 +135,11 @@ export const PasswordInput = React.memo(({
       {/* INPUT CONTAINER */}
       <div 
         className={cn(
-          "t-input flex items-center w-full relative overflow-clip border border-solid rounded-input-default   group gap-2 self-stretch",
+          "t-input flex items-center w-full relative overflow-clip border border-solid rounded-medium   group gap-2 self-stretch",
           SIZE_STYLES[size],
           STATE_STYLES[finalState],
-          !isDisabled && !isReadOnly && forcedState === 'Default' && "[&:hover:not(:focus-within)]:shadow-card-overlay-s",
-          !isDisabled && !isReadOnly && forcedState === 'Default' && "focus-within:border-secondary-border-default focus-within:shadow-card-active-ring"
+          !isDisabled && !isReadOnly && forcedState === 'Default' && "[&:hover:not(:focus-within)]:shadow-elevation-down-s",
+          !isDisabled && !isReadOnly && forcedState === 'Default' && "focus-within:border-primary-border-default"
 
         )}
         data-error={isInvalid ? 'true' : undefined}
@@ -156,10 +157,10 @@ export const PasswordInput = React.memo(({
           aria-required={isMandatory}
           className={cn(
             "flex-1 min-w-0 bg-transparent outline-none border-none",
-            "font-sans font-normal text-base leading-[20px]",
+            "font-sans font-regular text-body-base leading-[20px]",
             TEXT_STYLES[finalState],
             "placeholder:text-neutral-text-soft",
-            (isDisabled || isReadOnly || finalState === 'ReadOnly') && "placeholder:text-neutral-text-action-disabled"
+            (isDisabled || isReadOnly || finalState === 'ReadOnly') && "placeholder:text-neutral-text-state-disabled"
           )}
           value={value}
           defaultValue={defaultValue}
@@ -174,23 +175,23 @@ export const PasswordInput = React.memo(({
             onClick={togglePasswordVisibility}
             aria-label={showPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
             className={cn(
-              "shrink-0 flex items-center justify-center size-[20px]  bg-transparent border-none outline-none focus-visible:shadow-card-active-ring rounded-sm cursor-pointer disabled:cursor-not-allowed",
-              isDisabled ? "text-neutral-text-action-disabled" : (isReadOnly ? "text-neutral-text-default" : "text-neutral-text-soft hover:text-neutral-text-default")
+              "shrink-0 flex items-center justify-center size-[20px]  bg-transparent border-none outline-none focus-visible:shadow-focus rounded-extra-small cursor-pointer disabled:cursor-not-allowed",
+              isDisabled ? "text-neutral-text-state-disabled" : (isReadOnly ? "text-neutral-text-default" : "text-neutral-text-soft hover:text-neutral-text-default")
             )}
           >
-            {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+            <IconSwap value={showPassword ? <EyeOff size={20} /> : <Eye size={20} />} renderIcon={(value) => <>{value}</>} style={{ fontSize: 20 }} />
           </button>
         )}
       </div>
 
       {/* HELP TEXT SLOT — CSS GRID TRANSITION */}
       <div
-        className="ds-disclosure-text t-stagger"
+        className="ds-disclosure-text t-acc-panel t-stagger"
         data-state={helpText ? 'open' : 'closed'}
         aria-hidden={!helpText}
         ref={helpTextPresence.disclosureRef}
       >
-        <div className="ds-disclosure-text__content">
+        <div className="ds-disclosure-text__content t-acc-panel-inner">
           {helpTextPresence.isMounted && (
             <HelpText
               id={helpTextId}

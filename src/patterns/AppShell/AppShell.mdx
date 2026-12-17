@@ -1,0 +1,112 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { DocHeader } from '../../docs/DocHeader';
+import { DocTabs, DocPanel } from '../../docs/DocTabs';
+import { DocTable } from '../../docs/DocTable';
+import * as Stories from './AppShell.stories';
+
+<Meta of={Stories} />
+
+<DocHeader category="Patrones" kind="Pattern" title="App Shell" description="La estructura de una aplicación con navegación lateral, búsqueda, notificaciones y contenido." />
+
+<DocTabs>
+<DocPanel id="overview" label="Overview">
+
+## Uso
+
+Usa este patrón cuando varias áreas de un producto comparten identidad, navegación y herramientas. La estructura permanece visible mientras cambia el contenido principal. Para una pantalla de acceso independiente, utiliza Login.
+
+### Playground
+
+Cambia entre Inicio, Dashboard y Preferencias. Contrae el sidebar para ganar espacio, busca una sección por su nombre, abre las notificaciones o guarda las preferencias del espacio. En pantallas angostas, abre la navegación desde el botón de menú. Los cambios se conservan durante la sesión de cada vista; el ejemplo no tiene servicio ni persistencia.
+
+<Canvas of={Stories.Playground} />
+
+### Dashboard
+
+El shell puede abrir directamente en una sección. `initialSection` establece el estado inicial de la demostración.
+
+<Canvas of={Stories.Dashboard} />
+
+## Anatomía
+
+- **Sidebar:** marca arriba; navegación principal y administración en grupos separados; cuenta al pie. La superficie neutra conserva los colores Primary del tema en la sección activa. El header y el perfil permanecen fijos; solo el área central de navegación se desplaza.
+- **Toolbar:** ubicación actual, búsqueda de secciones y notificaciones. El control para contraer está en el header del sidebar.
+- **Breadcrumb:** ubicación dentro del espacio, integrada en la toolbar.
+- **Main:** contenido de la sección activa, con un punto de entrada de foco.
+- **Responsive navigation:** hasta 900 px, el sidebar se abre como un diálogo modal. En escritorio puede contraerse a una columna de iconos con nombres accesibles.
+
+### Espaciado y agrupación
+
+La proximidad distingue lo que pertenece a una misma tarea. Usa Extra Small (4 px) entre opciones de navegación, Small (8 px) entre el nombre de un grupo y sus opciones, Medium (12 px) entre icono y etiqueta y Large (24 px) entre grupos. El contenido usa Extra Large (32 px) entre secciones y reduce sus márgenes a Large o Base (16 px) cuando hay menos espacio.
+
+El formulario de preferencias ocupa el ancho disponible hasta 960 px y se centra cuando supera ese límite. Home y Dashboard usan una retícula bento que ajusta sus columnas al ancho disponible dentro del shell, con tarjetas y separaciones compartidas de 24 px. Los proyectos de Home se presentan en filas compactas; el Dashboard combina tabla, prioridades y responsables. «Ver proyecto» abre el detalle en un modal, y Divider separa a las personas a cargo.
+
+</DocPanel>
+<DocPanel id="accessibility" label="Accessibility">
+
+## Accesibilidad
+
+El enlace «Saltar al contenido» permite omitir la navegación repetida. La navegación principal tiene nombre y marca la sección activa con `aria-current="page"`. Sus controles nativos se recorren con Tab y se activan con Enter o Espacio.
+
+Al cambiar de sección, el foco se dirige al área principal sin desplazar la página. Cada vista incrustada usa un encabezado de nivel 2 bajo el nombre de página del shell. El buscador tiene una etiqueta propia y sus resultados son botones con el nombre de la sección.
+
+El cambio de ancho replica ClaroDS: 300 ms con curva `cubic-bezier(0.16, 1, 0.3, 1)`. Las etiquetas permanecen montadas, se desplazan 8 px y cambian su opacidad en 150 ms; la entrada de las etiquetas del menú espera 70 ms. El perfil no aplica ese retardo. La navegación empieza directamente bajo la marca y el control de contraer. Los títulos de grupo se convierten en divisores al contraer, sin mover los iconos ni las filas. Con movimiento reducido, estos estados cambian inmediatamente.
+
+El botón de contraer conserva nombres accesibles para los iconos. La navegación móvil usa un elemento `dialog` nativo: contiene el foco mientras está abierto, se cierra con Escape o con su botón de cierre y devuelve el foco al disparador. Al elegir otra sección, el foco pasa al contenido. Si el viewport vuelve al tamaño de escritorio, el diálogo se cierra.
+
+Notificaciones usa Dropdown sobre un Popover no modal, anclado a la campana y fuera del flujo del contenido. Buscador y campana comparten size M dentro de una toolbar de 64 px. El buscador usa Canvas para distinguirse de la superficie en dark. El disparador expone el estado abierto y la relación con el panel; el cierre exterior y Escape los gestiona Base UI. El botón de cerrar devuelve el foco a la campana. La acción Ver Dashboard dirige el foco al contenido. Marcar como leídas actualiza solo esta instancia de demostración.
+
+</DocPanel>
+<DocPanel id="implementation" label="Implementation">
+
+## Implementación
+
+`AppShell` es el contenedor controlado: recibe la sección activa, el callback de navegación y el contenido. `AppShellPattern` compone el ejemplo completo con estado local, Home, Dashboard y un formulario de preferencias.
+
+```tsx
+import { useState } from 'react';
+import { AppShell, type ShellSection } from './src/patterns/AppShell/AppShell';
+import { DashboardPattern } from './src/patterns/Dashboard/Dashboard';
+import './src/patterns/patterns.css';
+
+export function EspacioDeTrabajo() {
+  const [section, setSection] = useState<ShellSection>('dashboard');
+  return (
+    <AppShell section={section} onNavigate={setSection}>
+      {section === 'dashboard'
+        ? <DashboardPattern embedded />
+        : <section><h2>{section === 'home' ? 'Inicio' : 'Preferencias'}</h2></section>}
+    </AppShell>
+  );
+}
+```
+
+<DocTable codeColumns={[0]} label="Contrato de App Shell" columns={["Prop", "Responsabilidad"]} rows={[
+  ["section", "Identifica home, dashboard o settings; la aplicación conserva el valor."],
+  ["onNavigate", "Solicita el cambio de sección. En una aplicación, conecta la navegación con su router."],
+  ["children", "Contenido real de la sección; conserva un encabezado y el orden de lectura."],
+  ["announcement", "Mensaje opcional para confirmar un cambio mediante una región de estado."],
+  ["AppShellPattern.initialSection", "Sección inicial del ejemplo completo. Cambiar la prop después del montaje no controla la navegación."],
+]} />
+
+Importa `src/index.css` y `src/patterns/patterns.css` al usar estas composiciones. El ejemplo lee el símbolo desde `public/avila-symbol.svg`; incluye ese recurso al copiar el patrón. Conecta sesión, permisos y navegación desde la aplicación. La búsqueda actual recorre las secciones del shell; para buscar datos de producto, agrega una vista y un servicio específicos.
+
+</DocPanel>
+<DocPanel id="resources" label="Resources">
+
+## Componentes utilizados
+
+- [Avatar](?path=/docs/components-data-display-avatar--docs), [Badge](?path=/docs/components-data-display-badge--docs) y [Breadcrumb](?path=/docs/components-navigation-breadcrumb--docs): identidad, avisos y ubicación.
+- [Dropdown](?path=/docs/components-forms-dropdown--docs): superficie de notificaciones, posicionada con Popover de Base UI.
+- [Search Input](?path=/docs/components-forms-searchinput--docs) e [Icon Button](?path=/docs/components-actions-iconbutton--docs): herramientas de la cabecera.
+- [Text Input](?path=/docs/components-forms-textinput--docs), [Switch](?path=/docs/components-forms-switch--docs) y [Button](?path=/docs/components-actions-button--docs): preferencias del espacio.
+
+## Relacionados
+
+- [Home](?path=/docs/patterns-home--docs): punto de partida del trabajo.
+- [Dashboard](?path=/docs/patterns-dashboard--docs): resumen y exploración de proyectos.
+- [Login](?path=/docs/patterns-login--docs): acceso independiente al producto.
+- [Patterns overview](?path=/docs/patterns-overview--docs): alcance y combinaciones posibles.
+
+</DocPanel>
+</DocTabs>

@@ -1,0 +1,109 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Controls } from '../../../docs/NativeControls';
+import { DocHeader } from '../../../docs/DocHeader';
+import { DocTabs, DocPanel } from '../../../docs/DocTabs';
+import * as Stories from './Radiobutton.stories';
+
+<Meta of={Stories} />
+
+<DocHeader category="Formularios" title="Radiobutton" description="Una opción dentro de un grupo donde solo se puede elegir una." figmaUrl="https://www.figma.com/design/RVWrmLTShZ3UuEg2nzmqrg/?node-id=19989-1795" />
+
+<DocTabs>
+<DocPanel id="overview" label="Overview">
+
+## Uso
+
+Usa Radiobutton cuando solo se pueda elegir una opción y convenga verlas todas. Para elegir varias, usa Checkbox. Si la lista es larga, considera SelectInput.
+
+Dale un nombre al grupo y una etiqueta clara a cada opción. Tu aplicación debe mantener una sola opción seleccionada.
+
+## Ejemplos
+
+### Playground
+
+Las dos opciones comparten name y una única selección controlada.
+
+<Canvas of={Stories.Playground} />
+
+#### API & Props
+
+Ajusta las props y prueba el resultado.
+
+<Controls of={Stories.Playground} />
+
+### Disabled
+
+El grupo conserva el contexto aunque las opciones no estén disponibles.
+
+<Canvas of={Stories.Disabled} />
+
+### Unselected
+
+El grupo inicia con la segunda opción seleccionada.
+
+<Canvas of={Stories.Unselected} />
+
+## Anatomía
+
+- **Control circular:** indica si la opción está seleccionada.
+- **Etiqueta:** describe la alternativa.
+- **Grupo:** reúne opciones con un mismo propósito.
+
+</DocPanel>
+<DocPanel id="accessibility" label="Accessibility">
+
+## Accesibilidad
+
+El componente usa un input radio nativo. Agrupa opciones con un mismo `name` y usa `fieldset` con `legend` para explicar la elección. Si omites la etiqueta visible, agrega un nombre accesible.
+
+La agrupación nativa permite recorrer las opciones con el teclado; conserva el foco visible y comprueba el comportamiento con las restricciones de tu formulario.
+
+### Keyboard
+
+Tab entra en el grupo; las flechas recorren y seleccionan las opciones que comparten `name`, con el comportamiento nativo del navegador. Espacio activa la opción enfocada. Mantén el mismo nombre solo dentro del grupo: dos decisiones independientes necesitan nombres distintos.
+
+</DocPanel>
+<DocPanel id="implementation" label="Implementation">
+
+## Implementación
+
+Agrega `isActive` y `onChange` para mantener una única selección. Los valores de negocio se conservan en el estado de la aplicación; la API tipada de este componente no admite la prop nativa `value`.
+
+### Selection & State
+
+La aplicación conserva una única selección y deriva `isActive` para cada opción. No uses `defaultChecked`: el componente ya agrega un valor controlado a su input. Sin `onChange`, el input se marca como solo lectura; no se implementa una selección interna.
+
+`state="Disabled"` y `disabled` bloquean la opción. El componente no expone tamaño, estado indeterminado ni validación de grupo. Conserva los identificadores de negocio fuera de la prop `label` para que cambiar la redacción no cambie el valor guardado.
+
+```tsx
+import { useState } from 'react';
+import { Radiobutton } from './src/components';
+
+export function DeliveryChoice() {
+  const [choice, setChoice] = useState('delivery');
+  return <fieldset>
+    <legend>Tipo de entrega</legend>
+    <Radiobutton name="delivery" label="Envío a domicilio"
+      isActive={choice === 'delivery'} onChange={() => setChoice('delivery')} />
+    <Radiobutton name="delivery" label="Retiro en tienda"
+      isActive={choice === 'pickup'} onChange={() => setChoice('pickup')} />
+  </fieldset>;
+}
+```
+
+El punto de selección conserva su nodo y anima opacidad y escala al cambiar el valor. Las transiciones respetan la preferencia de movimiento reducido. Consulta [Motion](?path=/docs/foundations-motion--docs).
+
+</DocPanel>
+<DocPanel id="resources" label="Resources">
+
+## Relacionados
+
+- [Checkbox](?path=/docs/components-forms-checkbox--docs): para elecciones independientes o aceptación dentro de un formulario.
+- [Select Input](?path=/docs/components-forms-selectinput--docs): para elegir una opción desde una lista desplegable.
+
+## Referencia
+
+[Ver Radiobutton en Figma](https://www.figma.com/design/RVWrmLTShZ3UuEg2nzmqrg/?node-id=19989-1795).
+
+</DocPanel>
+</DocTabs>

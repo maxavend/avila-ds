@@ -1,0 +1,125 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Controls } from '../../../docs/NativeControls';
+import { DocHeader } from '../../../docs/DocHeader';
+import { DocTabs, DocPanel } from '../../../docs/DocTabs';
+import { IconToggleButtonShowcase } from '../../../docs/examples/IconToggleButtonShowcase';
+import * as Stories from './IconToggleButton.stories';
+
+<Meta of={Stories} />
+
+<DocHeader category="Acciones" title="IconToggleButton" description="Un botón con icono para activar o desactivar una opción, como marcar un favorito." figmaUrl="https://www.figma.com/design/RVWrmLTShZ3UuEg2nzmqrg/?node-id=19989-414" />
+
+<DocTabs>
+<DocPanel id="overview" label="Overview">
+
+## Uso
+
+Usa IconToggleButton para marcar favoritos o activar un modo. El botón queda seleccionado hasta que se vuelva a cambiar la opción. Ese estado indica una selección, no una carga.
+
+- Para ejecutar una acción puntual, elige **IconButton**.
+- Si el icono necesita una etiqueta visible para entenderse, elige **ToggleButton**.
+
+<aside className="avila-doc-note">
+  <strong>La aplicación controla la selección</strong>
+  <p>Actualiza <code>isActive</code> cuando la persona pulse el botón. El componente representa ese valor; la aplicación conserva el estado.</p>
+</aside>
+
+## Ejemplos
+
+### Prueba la selección
+
+Activa cualquiera de estas opciones. Cada una conserva su propio estado; pulsa de nuevo para desactivarla.
+
+<IconToggleButtonShowcase />
+
+### Explora el componente
+
+Ajusta las propiedades con los controles de esta vista previa. Despliega el código de cada ejemplo para copiarlo.
+
+<Canvas of={Stories.Playground} />
+
+#### API & Props
+
+Ajusta las props y prueba el resultado.
+
+<Controls of={Stories.Playground} />
+
+### Selección controlada
+
+Pulsa el botón para activar o desactivar la opción.
+
+<Canvas of={Stories.Controlled} />
+
+### Variantes
+
+Compara `Primary`, `Secondary` y `Outline` en reposo y seleccionadas.
+
+<Canvas of={Stories.Variants} />
+
+### Deshabilitado
+
+El estado seleccionado puede permanecer visible aunque la opción no sea editable.
+
+<Canvas of={Stories.Disabled} />
+
+## Anatomía
+
+- **Superficie interactiva:** botón con variante `Primary`, `Secondary` u `Outline`.
+- **Icono:** representa la opción.
+
+La variante `Primary` da mayor énfasis a la selección; `Secondary` usa un fondo suave y `Outline` muestra un borde en reposo.
+
+</DocPanel>
+<DocPanel id="accessibility" label="Accessibility">
+
+## Accesibilidad
+
+El componente establece `aria-pressed` a partir de `isActive`. Agrega un nombre accesible estable mediante `aria-label` o `aria-labelledby`, por ejemplo «Favorito». Ese nombre identifica la opción en ambos estados.
+
+Usa `Tab` y `Mayús + Tab` para recorrer los controles habilitados; `Enter` o `Espacio` activan o desactivan la opción enfocada. No cambies el nombre a «Quitar favorito» cuando se seleccione: el estado ya se comunica mediante `aria-pressed`.
+
+Utiliza `disabled` para bloquear la interacción. Comprueba que el foco sea visible en el contexto donde lo integres y que el icono resulte comprensible.
+
+</DocPanel>
+<DocPanel id="implementation" label="Implementation">
+
+## Implementación
+
+Gestiona la selección con estado React y un manejador `onClick`. Los tamaños son `L`, `M` y `S`. El botón define `type="button"` por defecto; acepta otros atributos nativos.
+
+El componente no ofrece `defaultActive` ni un callback específico de cambio de selección. Mantén `isActive` en la aplicación y no sobrescribas `aria-pressed` con un valor diferente. Si varios botones son independientes, conserva un valor por opción; la exclusividad de un grupo debe resolverse en la aplicación.
+
+```tsx
+import { useState } from 'react';
+import { IconToggleButton } from './src/components';
+
+export function Favorito() {
+  const [active, setActive] = useState(false);
+  return (
+    <IconToggleButton
+      icon="Heart"
+      aria-label="Favorito"
+      isActive={active}
+      onClick={() => setActive(value => !value)}
+    />
+  );
+}
+```
+
+Los iconos se intercambian con crossfade, escala y blur; la capa saliente se retira al terminar. Las transiciones respetan la preferencia de movimiento reducido. Consulta [Motion](?path=/docs/foundations-motion--docs).
+
+</DocPanel>
+<DocPanel id="resources" label="Resources">
+
+## Relacionados
+
+- [IconButton](?path=/docs/components-actions-iconbutton--docs): para una acción puntual.
+- [ToggleButton](?path=/docs/components-actions-togglebutton--docs): para alternar una opción con texto.
+- [Switch](?path=/docs/components-forms-switch--docs): para una configuración de encendido o apagado.
+
+## Referencia
+
+[Ver IconToggleButton en Figma](https://www.figma.com/design/RVWrmLTShZ3UuEg2nzmqrg/?node-id=19989-414).
+
+</DocPanel>
+</DocTabs>

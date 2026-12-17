@@ -1,0 +1,119 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Controls } from '../../../docs/NativeControls';
+import { DocHeader } from '../../../docs/DocHeader';
+import { DocTabs, DocPanel } from '../../../docs/DocTabs';
+import * as Stories from './Toast.stories';
+
+<Meta of={Stories} />
+
+<DocHeader category="Feedback" title="Toast" description="Un aviso breve para confirmar una acción o comunicar un problema." figmaUrl="https://www.figma.com/design/RVWrmLTShZ3UuEg2nzmqrg/?node-id=19989-4700" />
+
+<DocTabs>
+<DocPanel id="overview" label="Overview">
+
+## Uso
+
+Usa Toast para confirmar una acción o mostrar un aviso breve. Empieza por lo que pasó: «Cambios guardados». Agrega una acción solo si ayuda a resolver algo.
+
+### Escribe el resultado y el siguiente paso
+
+Elige `Success` para confirmar, `Warning` para advertir y `Danger` para un error. El color cambia el icono y su apariencia, pero no cómo se anuncia el mensaje. Si agregas «Deshacer», conecta la acción y deja tiempo para usarla.
+
+No dependas de un aviso temporal para explicar errores que bloquean una tarea o instrucciones imprescindibles. El componente no administra una cola, temporizadores ni su posición en la pantalla; esas decisiones pertenecen a la aplicación.
+
+## Ejemplos
+
+### Prueba las variantes
+
+Usa los controles para cambiar el mensaje, el color y la presencia de acciones.
+
+<Canvas of={Stories.Playground} />
+
+#### API & Props
+
+Ajusta las props y prueba el resultado.
+
+<Controls of={Stories.Playground} />
+
+### Confirmación sin acciones
+
+Un resultado sencillo no necesita botones adicionales.
+
+<Canvas of={Stories.Success} />
+
+### Con una acción
+
+La acción «Deshacer» restaura el estado anterior y permite «Rehacer» los cambios. El botón permanece disponible para conservar el foco.
+
+<Canvas of={Stories.WithAction} />
+
+### Con cierre controlado
+
+Un control externo con etiqueta en español retira el aviso. La aplicación permite mostrarlo de nuevo.
+
+<Canvas of={Stories.Dismissible} />
+
+## Anatomía
+
+- **Icono opcional:** expresa la intención según `color`.
+- **Mensaje principal:** resume el resultado.
+- **Texto de apoyo opcional:** aporta detalles necesarios.
+- **Acciones opcionales:** una principal y una secundaria.
+- **Cierre opcional:** ejecuta `onClose`.
+
+</DocPanel>
+<DocPanel id="accessibility" label="Accessibility">
+
+## Accesibilidad
+
+El contenedor establece `role="status"` y `aria-live="polite"`. Mantén el mensaje comprensible sin depender del color y evita mover el foco al aparecer una confirmación.
+
+Las acciones son botones: se recorren con `Tab` y `Mayús + Tab` y se activan con `Enter` o `Espacio`. Al cerrar un aviso desde un control que vaya a desaparecer, la aplicación debe decidir dónde conservar o devolver el foco.
+
+Las acciones son botones. El botón de cierre tiene actualmente el nombre accesible fijo «Close»; no existe una prop específica para traducirlo. Si necesitas una interfaz completamente localizada, usa `isClosable={false}` y ofrece un control externo con la etiqueta adecuada. La aplicación debe decidir la duración y asegurar tiempo suficiente para leer e interactuar.
+
+</DocPanel>
+<DocPanel id="implementation" label="Implementation">
+
+## Implementación
+
+El cierre ejecuta `onClose`. Para animar la salida, mantén el componente montado y cambia `open` a `false`; el aviso se retira al terminar su transición CSS. `open` es `true` por defecto. Las acciones requieren sus callbacks. `primaryAction` y `secondaryAction` contienen etiquetas de ejemplo en inglés por defecto; pasa cadenas vacías para ocultarlas o define texto y manejadores reales.
+
+El color afecta al icono. Para un mensaje sin acciones ni cierre, configura las tres propiedades de forma explícita.
+
+`hasIcon={false}` oculta el icono; `supportingText` puede omitirse si el mensaje principal es suficiente. Ninguna acción oculta automáticamente el aviso. El cierre no ofrece una cuenta atrás ni un manejador de Escape. El cierre integrado define `type="button"` y no envía el formulario.
+
+```tsx
+import { Toast } from './src/components';
+
+export function Confirmacion() {
+  return (
+    <Toast
+      color="Success"
+      mainText="Cambios guardados"
+      supportingText="La configuración se actualizó."
+      primaryAction=""
+      secondaryAction=""
+      isClosable={false}
+    />
+  );
+}
+```
+
+Toast entra con desplazamiento, escala y blur. La salida queda inerte y se desmonta al terminar; con movimiento reducido, el cambio es inmediato. Consulta [Motion](?path=/docs/foundations-motion--docs).
+
+</DocPanel>
+<DocPanel id="resources" label="Resources">
+
+## Relacionados
+
+- [HelpText](?path=/docs/components-forms-helptext--docs): para ayuda o errores junto a un campo.
+- [Spinner](?path=/docs/components-feedback-spinner--docs): para comunicar una operación en curso.
+- [Button](?path=/docs/components-actions-button--docs): para las acciones de la interfaz.
+
+## Referencia
+
+[Ver Toast en Figma](https://www.figma.com/design/RVWrmLTShZ3UuEg2nzmqrg/?node-id=19989-4700).
+
+</DocPanel>
+</DocTabs>

@@ -34,7 +34,7 @@ export interface SelectableFieldProps extends React.ButtonHTMLAttributes<HTMLBut
 
 // Base container styles shared across all states
 const BASE_CONTAINER =
-  'group flex items-center gap-2 overflow-hidden w-full rounded-container-sm cursor-pointer text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-primary t-control-colors disabled:transition-none';
+  'group flex items-center gap-2 overflow-hidden w-full rounded-base cursor-pointer text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-effect-focus t-control-colors disabled:transition-none';
 
 /**
  * SelectableField — átomo para filas seleccionables dentro de Dropdown, Select
@@ -61,24 +61,24 @@ export const SelectableField = ({
   // ── Container background logic ──────────────────────────────────────────
   const containerBg = cn(
     // Disabled overrides everything
-    isDisabled && 'bg-neutral-bg-action-disabled cursor-not-allowed pointer-events-none',
+    isDisabled && 'bg-neutral-background-state-disabled cursor-not-allowed pointer-events-none',
     // Pressed wins over hover and active while the parent closes.
     isPressed && !isDisabled && (isActive
-      ? 'bg-primary-bg-action-soft-pressed'
-      : 'bg-neutral-bg-action-soft-pressed'),
+      ? 'bg-primary-background-soft'
+      : 'bg-neutral-background-soft'),
     // Active state (default): primary-tinted
-    !isPressed && isActive && !isDisabled && 'bg-primary-bg-subtle hover:bg-primary-bg-action-soft-hover',
+    !isPressed && isActive && !isDisabled && 'bg-primary-background-subtle hover:bg-primary-background-subtle',
     // Inactive state (default): transparent with hover
-    !isPressed && !isActive && !isDisabled && 'bg-transparent hover:bg-neutral-bg-action-soft-hover',
+    !isPressed && !isActive && !isDisabled && 'bg-transparent hover:bg-neutral-background-subtle',
     !isPressed && !isDisabled && (isActive
-      ? 'active:bg-primary-bg-action-soft-pressed'
-      : 'active:bg-neutral-bg-action-soft-pressed')
+      ? 'active:bg-primary-background-soft'
+      : 'active:bg-neutral-background-soft')
   );
 
   // ── Text colour logic ───────────────────────────────────────────────────
   const textColor = cn(
     isDisabled
-      ? 'text-neutral-text-action-disabled'
+      ? 'text-neutral-text-state-disabled'
       : isPressed
         ? isActive
           ? 'text-primary-text-default font-medium'
@@ -90,7 +90,7 @@ export const SelectableField = ({
 
   const iconColor = cn(
     isDisabled
-      ? 'text-neutral-text-action-disabled'
+      ? 'text-neutral-text-state-disabled'
       : isPressed
         ? isActive
           ? 'text-primary-text-default'
@@ -117,7 +117,7 @@ export const SelectableField = ({
     >
       {/* Leading image slot */}
       {image && (
-        <span className="flex-shrink-0 flex items-center justify-center p-2 rounded-container-md size-[34px] bg-neutral-bg-soft overflow-hidden">
+        <span className="flex-shrink-0 flex items-center justify-center p-2 rounded-base size-[34px] bg-neutral-background-soft overflow-hidden">
           {image}
         </span>
       )}
@@ -133,7 +133,7 @@ export const SelectableField = ({
       <span className="flex flex-col flex-1 min-w-0 items-start justify-center font-sans not-italic">
         <span
           className={cn(
-            'text-base leading-[20px] truncate w-full',
+            'text-body-base leading-[20px] truncate w-full',
             textColor
           )}
         >
@@ -148,7 +148,7 @@ export const SelectableField = ({
 
       {/* Trailing badge */}
       {!!badge && (
-        <span className="flex-shrink-0 flex items-center justify-center min-w-[18px] px-1 py-0.5 rounded-full bg-danger-bg-default">
+        <span className="flex-shrink-0 flex items-center justify-center min-w-[18px] px-1 py-0.5 rounded-full bg-danger-background-default">
           <span className="text-[12px] leading-[14px] text-neutral-text-contrast font-sans truncate">
             {badge}
           </span>

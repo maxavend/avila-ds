@@ -73,13 +73,13 @@ const CONTAINER_SIZE_STYLES: Record<PhoneNumberInputSize, string> = {
 };
 
 const STATE_STYLES: Record<PhoneNumberInputState, string> = {
-  Default: 'bg-neutral-bg-surface-level-2 border-neutral-border-soft shadow-none',
-  Hover: 'bg-neutral-bg-surface-level-2 border-neutral-border-soft shadow-card-overlay-s',
-  Pressed: 'bg-neutral-bg-surface-level-2 border-secondary-border-default shadow-card-active-ring',
-  Error: 'bg-neutral-bg-surface-level-2 border-danger-border-default shadow-none text-danger-text-default',
-  Success: 'bg-neutral-bg-surface-level-2 border-success-border-default shadow-none text-success-text-default',
-  ReadOnly: 'bg-neutral-bg-subtle border-neutral-border-action-disabled shadow-none',
-  Disabled: 'bg-neutral-bg-action-disabled border-neutral-border-action-disabled shadow-none cursor-not-allowed',
+  Default: 'bg-neutral-background-surface-level-0 border-neutral-border-soft shadow-none',
+  Hover: 'bg-neutral-background-surface-level-0 border-neutral-border-soft shadow-elevation-down-s',
+  Pressed: 'bg-neutral-background-surface-level-0 border-primary-border-default',
+  Error: 'bg-neutral-background-surface-level-0 border-danger-border-default shadow-none text-danger-text-default',
+  Success: 'bg-neutral-background-surface-level-0 border-success-border-default shadow-none text-success-text-default',
+  ReadOnly: 'bg-neutral-background-surface-level-0 border-neutral-border-state-disabled shadow-none',
+  Disabled: 'bg-neutral-background-surface-level-0 border-neutral-border-state-disabled shadow-none cursor-not-allowed',
 };
 
 const TEXT_STYLES: Record<PhoneNumberInputState, string> = {
@@ -89,7 +89,7 @@ const TEXT_STYLES: Record<PhoneNumberInputState, string> = {
   Error: 'text-neutral-text-default',
   Success: 'text-neutral-text-default',
   ReadOnly: 'text-neutral-text-default',
-  Disabled: 'text-neutral-text-action-disabled',
+  Disabled: 'text-neutral-text-state-disabled',
 };
 
 // ============================================================================
@@ -361,8 +361,8 @@ export const PhoneNumberInput = React.memo(({
         <label
           htmlFor={inputId}
           className={cn(
-            'flex items-center w-full font-sans font-medium text-base leading-[20px] overflow-hidden',
-            (isDisabled || isReadOnly) ? 'text-neutral-text-action-disabled' : 'text-neutral-text-headline'
+            'flex items-center w-full font-sans font-medium text-body-base leading-[20px] overflow-hidden',
+            (isDisabled || isReadOnly) ? 'text-neutral-text-state-disabled' : 'text-neutral-text-headline'
           )}
         >
           <span className="truncate">{label}</span>
@@ -376,11 +376,11 @@ export const PhoneNumberInput = React.memo(({
       <div
         ref={dropdownRef}
         className={cn(
-          't-input flex items-center w-full relative overflow-visible border border-solid rounded-input-default   group gap-2 self-stretch',
+          't-input flex items-center w-full relative overflow-visible border border-solid rounded-medium   group gap-2 self-stretch',
           CONTAINER_SIZE_STYLES[size],
           STATE_STYLES[finalState],
-          !isDisabled && !isReadOnly && '[&:hover:not(:focus-within)]:border-neutral-border-soft [&:hover:not(:focus-within)]:shadow-card-overlay-s focus-within:border-secondary-border-default focus-within:shadow-card-active-ring',
-          !isDisabled && !isReadOnly && isOpen && 'border-secondary-border-default shadow-card-active-ring',
+          !isDisabled && !isReadOnly && '[&:hover:not(:focus-within)]:border-neutral-border-soft [&:hover:not(:focus-within)]:shadow-elevation-down-s focus-within:border-primary-border-default',
+          !isDisabled && !isReadOnly && isOpen && 'border-primary-border-default',
           !isDisabled && !isReadOnly && 'active:shadow-none',
 
           (finalState === 'Pressed' || finalState === 'Hover' || isOpen) && 'z-20'
@@ -408,10 +408,10 @@ export const PhoneNumberInput = React.memo(({
           {/* Dropdown Icon Arrow */}
           {hasDropdown && !isDisabled && !isReadOnly && (
             <ChevronDown
+              data-open={isOpen}
               size={14}
               className={cn(
-                'text-neutral-text-soft  ',
-                isOpen && 'transform rotate-180'
+                't-chevron text-neutral-text-soft'
               )}
             />
           )}
@@ -432,10 +432,10 @@ export const PhoneNumberInput = React.memo(({
           aria-describedby={helpText ? helpTextId : undefined}
           className={cn(
             'flex-1 min-w-0 bg-transparent outline-none border-none p-0',
-            'font-sans font-normal text-base leading-[20px]',
+            'font-sans font-regular text-body-base leading-[20px]',
             TEXT_STYLES[finalState],
             'placeholder:text-neutral-text-soft',
-            (isDisabled || isReadOnly) && 'placeholder:text-neutral-text-action-disabled'
+            (isDisabled || isReadOnly) && 'placeholder:text-neutral-text-state-disabled'
           )}
           {...props}
         />
@@ -444,7 +444,9 @@ export const PhoneNumberInput = React.memo(({
         {isDropdownMounted && hasDropdown && (
             <div
               className={cn(
-                't-dropdown-surface absolute left-0 right-0 top-full mt-1 z-30 w-full',
+                transitionStatus !== 'starting' && !isDropdownClosing && 'is-open',
+                isDropdownClosing && 'is-closing',
+                't-dropdown t-dropdown-surface absolute left-0 right-0 top-full mt-1 z-30 w-full',
               )}
               data-origin="top-left"
               data-open={isOpen ? '' : undefined}
@@ -481,12 +483,12 @@ export const PhoneNumberInput = React.memo(({
 
       {/* HELP TEXT SLOT — CSS GRID TRANSITION */}
       <div
-        className="ds-disclosure-text t-stagger"
+        className="ds-disclosure-text t-acc-panel t-stagger"
         data-state={helpText ? 'open' : 'closed'}
         aria-hidden={!helpText}
         ref={helpTextPresence.disclosureRef}
       >
-        <div className="ds-disclosure-text__content">
+        <div className="ds-disclosure-text__content t-acc-panel-inner">
           {helpTextPresence.isMounted && (
             <HelpText id={helpTextId} state={helpTextPresence.state} className="mt-1">
               {helpTextPresence.children}

@@ -1,0 +1,63 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { DocHeader } from './docs/DocHeader';
+import { DocTable } from './docs/DocTable';
+
+<Meta title="Resources/Accessibility" />
+
+<DocHeader category="Resources" kind="Guía" title="Accessibility" description="Qué revisar al integrar los componentes: nombres, teclado, foco y mensajes de estado." />
+
+## Qué revisar en tu aplicación
+
+Antes de integrar un componente, revisa su pestaña Accessibility. Ahí se explica qué resuelve y qué debes completar en tu aplicación, como etiquetas, relaciones entre controles o manejo del foco.
+
+- Da un nombre accesible a cada control. Mantén etiquetas visibles en los campos y usa `aria-label` en las acciones que solo tienen un icono.
+- Asocia instrucciones y errores al control. El placeholder sirve como ejemplo, no como etiqueta.
+- Explica cómo corregir un error y comunica resultados asíncronos mediante una región de estado apropiada.
+- Mantén el foco visible y una secuencia lógica de navegación. Comprueba los atajos que necesita cada patrón.
+- Usa estructura HTML semántica y encabezados que representen la jerarquía del contenido.
+
+## Revisa una story
+
+1. Abre el ejemplo individual del componente y consulta el panel **Accessibility** para revisar los resultados automáticos.
+2. Completa el flujo con teclado: Tab, Shift+Tab, Enter, Espacio y flechas cuando el patrón lo requiera.
+3. Comprueba nombre, descripción y estado de los controles con un lector de pantalla.
+4. Repite con los cuatro temas, zoom, texto largo y un ancho estrecho.
+5. Activa la preferencia de movimiento reducido y comprueba que puedes entender los cambios de estado.
+
+El análisis automático cubre una parte de la revisión. La configuración actual de Storybook mantiene las comprobaciones de accesibilidad en estado pendiente (`todo`): la compilación no certifica accesibilidad ni bloquea todas las incidencias.
+
+## Revisa los estados del flujo
+
+<DocTable label="Accesibilidad por estado"
+  columns={["Estado", "Qué debe percibir y poder hacer la persona"]}
+  rows={[
+    ["Selección", "El valor visual coincide con checked, aria-checked, aria-pressed o aria-selected, según el control real. La etiqueta sigue identificando la misma opción."],
+    ["Loading", "El proceso tiene un nombre y un contexto. El indicador desaparece al terminar y el resultado se anuncia desde una región de estado."],
+    ["Error", "El problema se describe con texto y un camino para corregirlo. El valor ingresado se conserva y el mensaje se asocia al campo cuando corresponda."],
+    ["Disabled / Read only", "La integración distingue una opción no disponible de un dato que se puede leer. Revisa la posibilidad de descubrir el motivo del bloqueo."],
+    ["Cierre / Eliminación", "Al desaparecer un control o una superficie, el foco sigue en una posición útil durante la tarea."],
+    ["Reduced motion", "El estado se entiende sin depender de animación. Spinner conserva su nombre o texto de contexto aunque su giro se detenga."],
+  ]}
+/>
+
+## Límites que debes conocer
+
+<DocTable label="Límites que debes conocer"
+  columns={["Componente", "Revisión necesaria antes de integrarlo"]}
+  rows={[
+    [<><a target="_top" href="./?path=/docs/components-forms-phonenumberinput--docs">PhoneNumberInput</a></>, <>El selector de país actual requiere interacción de puntero. Si el país es fijo, usa <code>hasDropdown=&#123;false&#125;</code> y agrega el prefijo.</>],
+    [<><a target="_top" href="./?path=/docs/components-forms-datepicker--docs">DatePicker</a></>, "Revisa el nombre accesible del disparador y la asociación del mensaje de error."],
+    [<><a target="_top" href="./?path=/docs/components-forms-selectinput--docs">SelectInput</a></>, <>La etiqueta y la ayuda se asocian al control. Añade IDs de instrucciones externas con <code>aria-describedby</code> y revisa el flujo con lector de pantalla.</>],
+    [<><a target="_top" href="./?path=/docs/components-navigation-tabs--docs">Tabs</a></>, "La integración debe relacionar pestañas y paneles; el uso de hijos propios requiere completar sus roles e interacción."],
+    [<><a target="_top" href="./?path=/docs/components-navigation-bottomnavbar--docs">BottomNavbar</a></>, "La semántica actual usa pestañas. Revisa navegación por teclado y paneles; no lo uses directamente como navegación de enlaces."],
+    [<><a target="_top" href="./?path=/docs/components-data-display-tooltip--docs">Tooltip</a></>, "La integración controla el disparador, la relación descriptiva, la apertura y el cierre."],
+  ]}
+/>
+
+Estos son los límites de la implementación actual. Revisa los detalles en la página de cada componente. Registra por separado la comparación visual con Figma y las pruebas de accesibilidad.
+
+## Continúa
+
+- [Catálogo de componentes](?path=/docs/components-overview--docs).
+- [App Shell](?path=/docs/patterns-app-shell--docs).
+- [Contribuir](?path=/docs/resources-contributing--docs).

@@ -18,7 +18,7 @@ export function EmptyStateContent({
         className="text-primary-text-default flex-shrink-0"
         strokeWidth={1.5}
       />
-      <p className="text-base leading-[20px] text-neutral-text-default text-center font-sans max-w-[200px]">
+      <p className="text-body-base leading-[20px] text-neutral-text-default text-center font-sans max-w-[200px]">
         {text}
       </p>
     </div>

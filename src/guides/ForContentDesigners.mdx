@@ -1,0 +1,56 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { DocHeader } from '../docs/DocHeader';
+import { DocTable } from '../docs/DocTable';
+
+<Meta title="Get started/For content designers" />
+
+<DocHeader category="Get started" kind="Guide" title="For content designers" description="Cómo escribir etiquetas, ayudas y mensajes que expliquen qué hacer y qué pasó." />
+
+## Define qué necesita saber la persona
+
+Define qué necesita saber o hacer la persona en cada paso. Consulta [Principles](?path=/docs/get-started-principles--docs) para el criterio compartido y [Components](?path=/docs/components-overview--docs) para entender dónde aparecerá el contenido.
+
+Escribe como si le explicaras la tarea a alguien de tu equipo. Di qué puede hacer, qué pasó y cómo seguir. Si el producto habla de «proyectos», usa esa palabra también en las ayudas, errores y confirmaciones.
+
+## Mantén una escritura consistente
+
+Escribe títulos y etiquetas en estilo oración: «Guardar cambios» y «Preferencias de notificación». Usa mayúscula inicial y las que correspondan a nombres propios; evita convertir todas las palabras en títulos o escribir mensajes completos en mayúsculas.
+
+Los nombres técnicos de navegación del sistema permanecen en inglés, como Components, Overview e Implementation. Las explicaciones y los ejemplos de producto están en español. En el código, conserva exactamente los nombres de API y propiedades.
+
+### Nombra el resultado de una acción
+
+Comienza las acciones con un verbo y añade el objeto cuando aclare el resultado. En un contexto destructivo, «Eliminar proyecto» permite entender qué se perderá. Mantén esa misma acción en el mensaje que pide confirmación.
+
+Las opciones seleccionables necesitan una etiqueta estable. «Solo favoritos» sigue nombrando la misma opción al activarse y desactivarse; su estado lo comunica el control. En un botón que solo contiene un icono, el nombre accesible debe describir la acción: «Buscar», «Cerrar aviso» o «Agregar proyecto».
+
+## Qué decir en cada estado
+
+<DocTable label="Ejemplos de contenido por situación" columns={['Situación', 'Texto recomendado', 'Qué resuelve']} rows={[
+  ['Etiqueta de campo', 'Correo electrónico', 'Identifica el dato y permanece visible mientras se escribe.'],
+  ['Ayuda previa', 'Usa el correo con el que creaste tu cuenta.', 'Aclara el requisito antes del envío.'],
+  ['Error de formato', 'Ingresa un correo con este formato: nombre@ejemplo.com.', 'Explica cómo corregir un dato concreto.'],
+  ['Error de operación', 'No pudimos guardar. Tus cambios siguen aquí; inténtalo de nuevo.', 'Comunica el problema y permite recuperar la tarea sin culpar a la persona.'],
+  ['Carga', 'Guardando cambios…', 'Identifica la operación que está en curso.'],
+  ['Confirmación', 'Cambios guardados.', 'Confirma el resultado del servicio con una frase breve.'],
+  ['Sin resultados', 'No encontramos proyectos con estos filtros. Prueba con otros criterios.', 'Describe el estado y ofrece un siguiente paso.'],
+]} />
+
+Muestra «Cambios guardados» cuando el servicio confirme el guardado. Si ofreces reintentar, la acción debe funcionar y conservar los datos cuando sea posible.
+
+## Elige el lugar adecuado
+
+- Usa una etiqueta persistente para identificar el campo. El placeholder puede mostrar un ejemplo; la instrucción necesaria debe poder leerse después de escribir.
+- Coloca requisitos y errores cerca del control al que pertenecen. Help Text y las ayudas integradas de los campos permiten mantener ese contexto.
+- Reserva Tooltip para aclaraciones opcionales. Una instrucción necesaria debe permanecer visible y descubrirse sin depender del puntero.
+- Usa Toast para resultados breves. Si una información bloquea el avance, debe seguir disponible el tiempo necesario para resolverla.
+
+Lee también los textos dentro de [Patterns](?path=/docs/patterns-overview--docs). Revisa si las etiquetas y los mensajes siguen siendo claros al completar el flujo, no solo al leerlos por separado.
+
+## Revisa legibilidad y acceso
+
+Comprueba el texto con contenido real, zoom y un ancho estrecho. Una etiqueta truncada puede dejar de distinguir dos acciones. Verifica el contraste del texto y de sus estados sobre la superficie utilizada en cada tema; no uses un color de error o éxito como único mensaje.
+
+La etiqueta visible, el nombre accesible y el resultado deben transmitir la misma intención. Define cómo se anuncian los cambios y revisa su lectura junto con diseño y desarrollo. La guía [Accessibility](?path=/docs/resources-accessibility--docs) reúne lo que debe completar tu aplicación.
+
+Cuando cambies términos, revisa también ayudas, errores, estados vacíos, nombres accesibles y confirmaciones. Sigue [Contributing](?path=/docs/resources-contributing--docs) para mantener los ejemplos y la documentación alineados con el producto.

@@ -34,18 +34,18 @@ export interface ToggleButtonProps extends React.ButtonHTMLAttributes<HTMLButton
 // ============================================================================
 
 const SIZE_STYLES: Record<ToggleButtonSize, string> = {
-  L: "py-4 px-6 gap-2 rounded-container-base text-base leading-[--line-height-20]",
-  M: "py-3 px-6 gap-2 rounded-container-md text-base leading-[--line-height-20]",
-  S: "py-2 px-4 gap-2 rounded-container-sm text-sm leading-[--line-height-16]",
+  L: "py-4 px-6 gap-2 rounded-large text-body-base leading-[--line-height-20]",
+  M: "py-3 px-6 gap-2 rounded-base text-body-base leading-[--line-height-20]",
+  S: "py-2 px-4 gap-2 rounded-small text-body-small leading-[--line-height-16]",
 };
 
 const TOGGLE_BASE_STYLES: Record<ToggleButtonVariant, Record<'active' | 'inactive', string>> = {
   Default: {
-    active: "bg-secondary-bg-soft text-secondary-text-strong border border-transparent",
-    inactive: "bg-neutral-bg-subtle text-neutral-text-default border border-transparent",
+    active: "bg-primary-background-soft text-primary-text-strong border border-transparent",
+    inactive: "bg-neutral-background-subtle text-neutral-text-default border border-transparent",
   },
   Outline: {
-    active: "bg-secondary-bg-default text-neutral-text-contrast border border-transparent",
+    active: "bg-primary-background-default text-neutral-text-contrast border border-transparent",
     inactive: "bg-transparent text-neutral-text-default border border-solid border-neutral-border-soft",
   },
 };
@@ -104,18 +104,18 @@ export const ToggleButton = React.memo(({
         "font-sans font-medium text-center outline-none",
         TOGGLE_BASE_STYLES[variant][activeKey],
         " ",
-        "focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-focus-primary",
+        "focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-effect-focus",
         !isInactive && variant === 'Default' && isActive && cn(
-          isForcedHover ? 'bg-secondary-bg-action-soft-hover' : 'hover:bg-secondary-bg-action-soft-hover'
+          isForcedHover ? 'bg-primary-background-subtle' : 'hover:bg-primary-background-subtle'
         ),
         !isInactive && variant === 'Default' && !isActive && cn(
-          isForcedHover ? 'bg-neutral-bg-soft' : 'hover:bg-neutral-bg-soft'
+          isForcedHover ? 'bg-neutral-background-soft' : 'hover:bg-neutral-background-soft'
         ),
         !isInactive && variant === 'Outline' && !isActive && cn(
-          isForcedHover ? 'border-secondary-border-default text-secondary-border-default' : 'hover:border-secondary-border-default hover:text-secondary-border-default'
+          isForcedHover ? 'border-primary-border-default text-primary-border-default' : 'hover:border-primary-border-default hover:text-primary-border-default'
         ),
         isInactive
-          ? 'cursor-not-allowed pointer-events-none opacity-100 text-neutral-text-action-disabled bg-neutral-bg-action-disabled border border-transparent'
+          ? 'cursor-not-allowed pointer-events-none opacity-100 text-neutral-text-state-disabled bg-neutral-background-state-disabled border border-transparent'
           : 'cursor-pointer',
         className
       )}

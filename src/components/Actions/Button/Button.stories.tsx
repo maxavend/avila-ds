@@ -5,9 +5,9 @@ import { Button } from './Button';
 const meta = {
   title: 'Components/Actions/Button',
   component: Button,
-  tags: ['autodocs'],
+  tags: ['!autodocs'],
   parameters: { layout: 'centered' },
-  args: {"label": "Continuar", "variant": "Primary", "size": "L"},
+  args: { label: 'Guardar cambios', variant: 'Primary', size: 'L', type: 'button' },
 } satisfies Meta<typeof Button>;
 
 export default meta;
@@ -34,4 +34,35 @@ export const FigmaMatrix: Story = {
       ))}
     </div>
   ),
+};
+
+
+export const Primary: Story = {
+  name: 'Primary',
+  args: { label: 'Guardar cambios', variant: 'Primary' },
+};
+
+export const Secondary: Story = {
+  name: 'Secondary',
+  args: { label: 'Cancelar', variant: 'Secondary' },
+};
+
+export const Tertiary: Story = {
+  name: 'Tertiary',
+  args: { label: 'Ver detalles', variant: 'Tertiary' },
+};
+
+export const Destructive: Story = {
+  name: 'Destructive',
+  args: { label: 'Eliminar proyecto', variant: 'Destructive' },
+};
+
+export const Loading: Story = {
+  name: 'En carga',
+  args: { label: 'Guardando cambios', loading: true },
+};
+
+export const Disabled: Story = {
+  name: 'Deshabilitado',
+  args: { label: 'Guardar cambios', disabled: true },
 };

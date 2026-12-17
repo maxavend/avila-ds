@@ -13,8 +13,8 @@ export interface SpinnerProps extends React.HTMLAttributes<SVGSVGElement> {
 }
 
 const COLOR_STYLES: Record<SpinnerColor, string> = {
-  Primary: 'text-primary-bg-default',
-  Secondary: 'text-secondary-bg-default',
+  Primary: 'text-primary-background-default',
+  Secondary: 'text-primary-background-default',
   Neutral: 'text-neutral-text-soft',
   White: 'text-neutral-text-contrast',
 };

@@ -1,0 +1,132 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Controls } from '../../../docs/NativeControls';
+import { DocTable } from '../../../docs/DocTable';
+import { DocHeader } from '../../../docs/DocHeader';
+import { DocTabs, DocPanel } from '../../../docs/DocTabs';
+import * as Stories from './Dropdown.stories';
+
+<Meta of={Stories} />
+
+<DocHeader category="Formularios" title="Dropdown" description="Un panel desplegable para agrupar opciones o contenido." figmaUrl="https://www.figma.com/design/RVWrmLTShZ3UuEg2nzmqrg/?node-id=19989-1791" />
+
+<DocTabs>
+<DocPanel id="overview" label="Overview">
+
+## Uso
+
+Usa Dropdown como panel de un control que se encargue de abrirlo y cerrarlo. Si necesitas un selector con etiqueta y búsqueda, usa SelectInput. Para elegir fechas, usa DatePicker.
+
+Sustituye las filas de ejemplo con contenido real. Usa un estado vacío que explique qué ocurrió y cómo continuar, sin mostrar opciones ficticias en una integración.
+
+La superficie usa `Elevation/Down/M` mediante `shadow-elevation-down-m`. El efecto se adapta al tema y se comparte con el panel de Select Input.
+
+Cuando la lista tiene scroll, un fade de 16 px señala el contenido que queda por recorrer. Se retira en cada extremo al llegar a él; las listas que caben completas no muestran fade. La superficie y su sombra permanecen intactas.
+
+## Ejemplos
+
+### Playground
+
+Estas filas muestran la apariencia del panel, no una selección de negocio.
+
+<Canvas of={Stories.Playground} />
+
+#### API & Props
+
+Ajusta las props y prueba el resultado.
+
+<Controls of={Stories.Playground} />
+
+### Empty State
+
+Adapta emptyText al contexto de la búsqueda.
+
+<Canvas of={Stories.Empty} />
+
+### Many Results
+
+La superficie limita la altura y permite desplazamiento.
+
+<Canvas of={Stories.ManyResults} />
+
+### Custom
+
+El contenido propio determina la semántica de la superficie.
+
+<Canvas of={Stories.Custom} />
+
+### Auto Height
+
+La lista crece según el contenido que agrega la aplicación.
+
+<Canvas of={Stories.AutoHeight} />
+
+## Anatomía
+
+- **Superficie:** define fondo, borde redondeado y elevación.
+- **Radios e inset:** Large (24 px) en el panel, Base (16 px) en las cuatro esquinas de cada opción y Small (8 px) de separación por los cuatro lados. Las curvas quedan concéntricas y la primera y última opción mantienen la misma forma.
+- **Contenido:** incluye filas, un estado vacío o children propios.
+- **Área desplazable:** contiene listas extensas según variant.
+
+</DocPanel>
+<DocPanel id="accessibility" label="Accessibility">
+
+## Accesibilidad
+
+El rol predeterminado es `listbox`, pero el panel no implementa por su cuenta selección, foco activo ni navegación de opciones. Elige una semántica que corresponda al contenido: por ejemplo, `role="region"` y un nombre para un panel informativo.
+
+El control que lo contiene debe gestionar el disparador, la apertura, el cierre, la relación con el panel y el teclado. Usa roles de opción solo con el comportamiento de selección correspondiente.
+
+### Keyboard
+
+Dropdown no recibe foco automáticamente ni interpreta flechas o Escape. Un contenido informativo puede usar `role="region"`; una lista de selección necesita opciones y navegación acordes a `listbox`. El panel no bloquea ni restituye el foco al disparador por su cuenta.
+
+</DocPanel>
+<DocPanel id="implementation" label="Implementation">
+
+## Implementación
+
+`variant` admite `Few Results`, `Many Results`, `Auto Height`, `Empty State` y `Custom`. `children` reemplaza el contenido de ejemplo; no determina la apertura ni posiciona el panel. El siguiente ejemplo muestra una superficie informativa; su contenedor decide cuándo y dónde presentarla.
+
+### Variants & Sizes
+
+<DocTable
+  label="Dropdown — opciones de implementación"
+  columns={["variant", "Contenido y altura"]}
+  rows={[
+    [<><code>Few Results</code></>, "Lista con altura máxima; es el valor predeterminado."],
+    [<><code>Many Results</code></>, "Superficie con altura acotada y contenido desplazable."],
+    [<><code>Auto Height</code></>, "Deja crecer la lista según su contenido."],
+    [<><code>Empty State</code></>, <>Presenta <code>emptyText</code> o el contenido vacío personalizado.</>],
+    [<><code>Custom</code></>, <>Aloja <code>children</code> sin las filas de ejemplo.</>],
+  ]}
+/>
+
+`size` admite `L` (predeterminado) y `M` para las filas y el estado vacío. El panel no expone una prop de apertura ni un estado `Disabled`: esos valores pertenecen al control que lo contiene. Si omites `children`, las variantes de lista renderizan opciones de demostración; reemplázalas antes de integrar.
+
+```tsx
+import { Dropdown } from './src/components';
+
+export function SearchSummary() {
+  return <Dropdown variant="Custom" role="region" aria-label="Resumen de búsqueda">
+    <p>No encontramos proyectos. Prueba con otro nombre.</p>
+  </Dropdown>;
+}
+```
+
+La superficie aislada tiene entrada suave al montarse. Dentro de SelectInput, SearchInput, PhoneNumberInput o DatePicker, el wrapper controla entrada y salida; no desmontes manualmente un panel antes de completar su cierre. Las transiciones respetan la preferencia de movimiento reducido. Consulta [Motion](?path=/docs/foundations-motion--docs).
+
+</DocPanel>
+<DocPanel id="resources" label="Resources">
+
+## Relacionados
+
+- [Select Input](?path=/docs/components-forms-selectinput--docs): para elegir una opción desde una lista desplegable.
+- [Search Input](?path=/docs/components-forms-searchinput--docs): para introducir una consulta de búsqueda.
+- [Date Picker](?path=/docs/components-forms-datepicker--docs): para elegir una fecha desde un campo con calendario desplegable.
+
+## Referencia
+
+[Ver Dropdown en Figma](https://www.figma.com/design/RVWrmLTShZ3UuEg2nzmqrg/?node-id=19989-1791).
+
+</DocPanel>
+</DocTabs>

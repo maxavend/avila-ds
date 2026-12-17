@@ -1,0 +1,116 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Controls } from '../../../docs/NativeControls';
+import { DocHeader } from '../../../docs/DocHeader';
+import { DocTabs, DocPanel } from '../../../docs/DocTabs';
+import { DocTable } from '../../../docs/DocTable';
+import * as Stories from './Avatar.stories';
+
+<Meta of={Stories} />
+
+<DocHeader category="Presentación de datos" title="Avatar" description="Una foto o unas iniciales para identificar a una persona." figmaUrl="https://www.figma.com/design/RVWrmLTShZ3UuEg2nzmqrg/?node-id=19989-4691" />
+
+<DocTabs>
+<DocPanel id="overview" label="Overview">
+
+## Uso
+
+Usa Avatar en perfiles, listas o conversaciones. Acompáñalo con el nombre si necesitas distinguir a las personas. Para fotos de productos u otro contenido, usa Image.
+
+Para iniciales, usa `isFilled="Name"` y pasa una o dos letras en `initials`. Para una foto, usa `isFilled="Img"` con `src`. El componente muestra las iniciales que le entregas; no las calcula desde el nombre.
+
+### Contenido e identidad
+
+Mantén las mismas iniciales para cada persona. En fotos, revisa que el recorte circular conserve el rostro. Elige el tamaño según el lugar donde aparezca.
+
+No interpretes el color de fondo como disponibilidad, permisos o presencia: Avatar no incluye esos estados. Las iniciales y el icono de respaldo se muestran sin borde exterior en los cuatro temas.
+
+### Variantes y comportamiento
+
+<DocTable codeColumns={[1]}
+  label="Variantes y comportamiento de Avatar"
+  columns={["Contenido", "Propiedades", "Resultado"]}
+  rows={[["Iniciales", "isFilled=\"Name\" e initials", "Muestra exactamente el texto proporcionado."], ["Imagen", "isFilled=\"Img\" y src", "Recorta la imagen para llenar el círculo."], ["Respaldo", "Sin contenido para el modo elegido", "Muestra un icono de persona; no recupera imágenes rotas."]]}
+/>
+
+## Ejemplos
+
+### Iniciales
+
+Prueba los tamaños `L`, `M` y `S` en los controles.
+
+<Canvas of={Stories.Playground} />
+
+#### API & Props
+
+Cambia `isFilled` junto con `src` o `initials`; seleccionar `Img` sin una URL válida no produce una foto. Usa `size` para comparar la geometría y revisa el nombre accesible de la composición.
+
+<Controls of={Stories.Playground} />
+
+### Sin imagen ni iniciales
+
+Si no hay contenido, se muestra un icono de persona. Acompáñalo de una identidad textual.
+
+<Canvas of={Stories.Fallback} />
+
+### Imagen de perfil
+
+Usa una imagen con encuadre apropiado y un nombre accesible. Este recurso está embebido para que el ejemplo funcione sin red.
+
+<Canvas of={Stories.ProfileImage} />
+
+### Tamaños
+
+Compara los tamaños sin cambiar la identidad ni el significado.
+
+<Canvas of={Stories.Sizes} />
+
+## Anatomía
+
+- Contenedor circular: conserva el tamaño y recorta el contenido.
+- Contenido: imagen, iniciales o icono de respaldo.
+
+</DocPanel>
+<DocPanel id="accessibility" label="Accessibility">
+
+## Accesibilidad
+
+Para imágenes informativas, agrega `alt` con el nombre de la persona. Si el nombre ya aparece al lado, usa `alt=""` para evitar repetición. Las iniciales se renderizan como texto; cuando repitan el nombre adyacente, puedes ocultar el avatar con `aria-hidden="true"`. Si se presenta solo con iniciales o con el icono de respaldo, usa `role="img"` y `aria-label` con el nombre completo de la persona.
+
+El contenedor es un `div`, no un control interactivo. Para abrir un perfil, ofrece un enlace con nombre accesible en la composición. El icono de respaldo está oculto a tecnologías de asistencia.
+
+### Interacción
+
+Avatar no añade el elemento al recorrido de Tab ni administra foco o activación. Cuando forme parte de un enlace de perfil, deja que el enlace gestione esas interacciones y evita anunciar dos veces el mismo nombre.
+
+</DocPanel>
+<DocPanel id="implementation" label="Implementation">
+
+## Implementación
+
+Los tamaños son `L` (52 px), `M` (44 px) y `S` (32 px). Si el modo es `Img` pero falta `src`, se muestra el icono de respaldo. Una URL rota no activa un respaldo automático.
+
+```tsx
+import { Avatar } from './src/components';
+
+<div>
+  <Avatar isFilled="Name" initials="AP" aria-hidden="true" />
+  <span>Andrea Pérez</span>
+</div>
+```
+
+Las imágenes se revelan al cargar y conservan los píxeles anteriores al cambiar de URL. En dispositivos con hover, el avatar se eleva ligeramente. Las transiciones respetan la preferencia de movimiento reducido. Consulta [Motion](?path=/docs/foundations-motion--docs).
+
+</DocPanel>
+<DocPanel id="resources" label="Resources">
+
+## Relacionados
+
+- [Image](?path=/docs/components-data-display-image--docs): para imágenes de contenido.
+- [ItemList](?path=/docs/components-data-display-itemlist--docs): para acompañar la identidad con título y descripción.
+
+## Referencia
+
+[Ver Avatar en Figma](https://www.figma.com/design/RVWrmLTShZ3UuEg2nzmqrg/?node-id=19989-4691).
+
+</DocPanel>
+</DocTabs>
